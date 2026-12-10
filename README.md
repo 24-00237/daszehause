@@ -68,6 +68,16 @@ In 3D you can walk through every car: a supervised driver's cab, first-class sui
 
 **Live:** https://24-00237.github.io/daszehause/durchfahrt/
 
+## Endlich — Estate Plan Study
+
+Eighth study: the estate where every journey ends, built to be inherited down the generations. It sits on vineyard land in the Seewinkel, by Lake Neusiedl in Austria, outside the national park: the reed belt and the lake stay untouched. A ring of board-formed concrete is sunk into the plain, with the dug earth banked behind it against the north-west wind; it opens to the south-east, where a long gravel drive comes straight through the vines and the stair opens in the ground. das Zuhause sits half-sunk in the court, with its stair, colonnade, glass core and cistern; Denkraum is in the ring, and Heimweg has its garage at the ring's end.
+
+Concrete outside, classical inside: panelled hallways and halls with coffered ceilings and chandeliers, lit by day from the court glass, light wells and the glass core. Outside it keeps a dark sky, with only low amber lights on the boardwalks. Each of the other places has a small, useful building out in the vines and reeds: a sauna on the pond for Bergruhe, a stargazing pit for Sternweh, an earth cellar for Geborgenheit, a reed-thatched boathouse and canal for Fernweh, and a slip pod as a guest suite for Durchfahrt. A plot is kept for a chapel. Each generation adds a wing in the ring, a column of drawers in the archive hall and a row of vines with its own first vintage.
+
+It opens with an arrival at dusk: Heimweg up the drive and into its garage, then on foot down the stair and into the halls as the chandeliers come up. Under Show are two drawn sheets, an estate plan and a world map of where every place is (Natural Earth coastlines); tap anything on them to see it in 3D. The month sets the vines, reeds and lindens, with fog off the salt lakes, wind and snow, and the sky is drawn as it is at 47.8° north.
+
+**Live:** https://24-00237.github.io/daszehause/endlich/
+
 ## All studies and models
 
-The home page introduces the seven Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh and Durchfahrt) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://24-00237.github.io/daszehause/
+The home page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://24-00237.github.io/daszehause/
