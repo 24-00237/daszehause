@@ -15,7 +15,7 @@ const me=document.currentScript,STUDY=me&&me.dataset.study,REPO='24-00237/daszeh
 /* Revisions: [commit, folder the page lived in then, date, what changed]. The newest stop is always the live page. */
 const REG={
  zuhause:{t:'das Zuhause',s:'zuhauseS2',v:'zuhauseV',now:'The cistern view draws the house above as X-ray lines.',rev:[
-  ['5a62832bd35f125948c47b9fde0e88d4e6b578df','','24 Nov 2026','First version on GitHub. Your first two idea batches were already in: the colonnade, the diagonal pool, the cistern with its hanging glass chamber, the glass elevator core, the skylight and the roof solar.'],
+  ['5a62832bd35f125948c47b9fde0e88d4e6b578df','','24 Nov 2026','First version on GitHub. The first two idea batches were already in: the colonnade, the diagonal pool, the cistern with its hanging glass chamber, the glass elevator core, the skylight and the roof solar.'],
   ['1fd536dddb837be22a1aeee0fc1ae25851de22e5','','24 Nov 2026','Study E, the first-home version, with a rough cost. Railings, a staff wing, a water loop, heat control, a smart home and the phase timeline.'],
   ['78df6b62eed398d7dfc9014a6a659bec25835a2a','','24 Nov 2026','Light shaft, water channel, tea house, cinema, stargazing deck and cornerstone. Walk-through, compare and the sun study.'],
   ['e2a4fcb7f6a11d2b2f6009a77c815c47d651e8e1','','24 Nov 2026','Cellar, engawa, rain room, seasonal planting and the orchid desk. Time-lapse, rain mode and material cards.'],
