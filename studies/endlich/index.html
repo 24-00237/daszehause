@@ -473,6 +473,8 @@ function paintMoon(E){const g=MOONC.getContext('2d'),r=58;g.clearRect(0,0,128,12
  const f=(1-Math.cos(E))/2;if(f>.01){g.fillStyle='#f3efe2';g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2,false);const k=Math.cos(E);g.ellipse(0,0,r*Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k>0);g.fill();g.globalCompositeOperation='source-atop';g.fillStyle='rgba(120,120,110,.25)';for(const [x,y,s] of [[-14,-18,16],[10,-6,12],[-6,16,13],[18,22,8],[-24,6,9]]){g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
  g.restore();MOONT.needsUpdate=true}
 const pm=new THREE.PMREMGenerator(R),envS=new THREE.Scene();envS.add(new THREE.Mesh(skyG,skyM));const envGM=new THREE.MeshBasicMaterial({color:0x888888,side:THREE.DoubleSide});const envG=new THREE.Mesh(new THREE.CircleGeometry(9000,24),envGM);envG.rotation.x=-Math.PI/2;envG.position.y=-60;envS.add(envG);
+// a pale veil inside the sky, so the light the sky gives the stone in shade stays soft grey, not deep blue
+const envVM=new THREE.MeshBasicMaterial({color:0xe6e0d4,side:THREE.BackSide,transparent:true,opacity:.45,depthWrite:false,fog:false});envS.add(new THREE.Mesh(new THREE.SphereGeometry(8800,24,12),envVM));
 let envRT=null,envK='';
 function env(){const k=V.time.toFixed(1)+V.month+V.weather;if(envRT&&k===envK)return;envK=k;const rt=pm.fromScene(envS,0,.1,16000);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture}
 /* ---------- materials & helpers ---------- */
@@ -973,7 +975,7 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   for(const side of [1,-1])for(let k=0;;k++){const x=side*(x0+k*s);if(Math.abs(x)>150*kE)break;let run=null;const rk=.9+vr()*.2;
    for(let z=zMin;z<zMax-1;z+=segL){const zc=z+segL/2;if(ok(x,zc)&&ok(x,z+1)&&ok(x,z+segL-1)){const cr=[x,0,zc,0,1,.9+vr()*.2,tint(rk)];COR.push([x,.75,zc]);
      if(NZ(x,zc)){const c=chunk(x,zc);c.can.push(cr);c.x0=Math.min(c.x0,x);c.x1=Math.max(c.x1,x);c.z0=Math.min(c.z0,z);c.z1=Math.max(c.z1,z+segL);PST.push([x,.95,z]);
-      for(let i=0;i<11;i++){const vz=z+.45+i*.9,sc=.88+vr()*.24;c.wood.push([x,0,vz,vr()<.5?0:Math.PI,1,1,tint(1)]);c.leaf.push([x,0,vz,0,sc,sc,tint(rk)]);c.gr.push([x,0,vz,vr()<.5?0:Math.PI])}}
+      for(let i=0;i<11;i++){const vz=z+.45+i*.9,sc=.88+vr()*.24;c.wood.push([x,0,vz,vr()<.5?0:Math.PI,1,1,tint(1)]);c.leaf.push([x,0,vz,vr()<.5?0:Math.PI,sc,sc,tint(rk)]);c.gr.push([x,0,vz,vr()<.5?0:Math.PI])}}
      else(side>0?CAZ:CAW).push(cr);
      if(run)run[2]=z+segL;else{run=[x,z,z+segL];rows.push(run)}}else run=null}}
   // the canopy of 10 m of row: two leafy sides leaning out from the wire, uneven at the top, and a band of leaves over them
@@ -988,7 +990,7 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
    woodG=mergeG([tube([[0,0,0],[.035,.2,-.02],[-.03,.42,.035],[.025,.6,-.015],[0,.73,0]],.032,6,4),
     tube([[0,.71,0],[.012,.765,.1],[-.008,.755,.26],[0,.75,.44]],.019,4,4),tube([[0,.71,0],[-.01,.76,-.12],[.01,.757,-.27],[0,.75,-.44]],.019,4,4)]),
    card=(w,h,x,y,z,ry,rx)=>{const p=new THREE.PlaneGeometry(w,h);if(rx)p.rotateX(rx);p.rotateY(ry);p.translate(x,y,z);return p},
-   leafG=mergeG([card(.62,.58,.07,1.04,-.2,Math.PI/2),card(.6,.56,-.07,1,.22,Math.PI/2),card(.66,.62,.02,1.37,-.1,Math.PI/4),card(.62,.6,-.02,1.31,.25,-Math.PI/4),card(.56,.55,0,1.14,.02,0),card(.64,.58,0,1.62,.05,.4,-1.2)]),
+   leafG=mergeG([card(1.12,.62,.08,1.02,-.06,Math.PI/2),card(1.08,.6,-.08,.98,.08,Math.PI/2),card(1.1,.64,.06,1.4,.04,Math.PI/2),card(1.04,.62,-.06,1.44,-.06,Math.PI/2),card(.62,.6,0,1.22,.02,0),card(.9,.42,0,1.72,0,Math.PI/2)]),
    bun=(x,y,z,k)=>{const c=new THREE.ConeGeometry(.055*k,.17*k,6,3);c.rotateX(Math.PI);const p=c.attributes.position;for(let i=0;i<p.count;i++){const f=1+.16*Math.sin(i*2.3);p.setX(i,p.getX(i)*f);p.setZ(i,p.getZ(i)*f)}c.translate(x,y-.085*k,z);c.computeVertexNormals();return c},
    grG=mergeG([bun(.07,.71,-.2,1),bun(-.065,.71,.22,.9)]),
    vwood=m.trunk.clone(),
@@ -1132,8 +1134,8 @@ function setScene(){xLines();const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=
  else{scene.background=hs;scene.fog=fog?new THREE.Fog(hs,30,a>0?520:300):snow?new THREE.Fog(hs,60,2200):new THREE.Fog(hs,a>0?500:800,a>0?9000:11000);
   if(a>0){sun.position.copy(dir).multiplyScalar(220);sun.intensity=(.4+2.3*Math.min(1,a*2.6))*(fog?.3:snow?.55:1);sun.color.set('#ffa66a').lerp(new THREE.Color('#fff4e6'),Math.min(1,a*3.2))}else{sun.position.copy(mUp?md:V3(.3,1,.2)).multiplyScalar(220);sun.intensity=mUp?.04+.4*sk.lit:0;sun.color.set('#a9bde0')}
   sun.castShadow=!(V.perf==='light'||(V.perf==='auto'&&SLOW))&&(a>0||(mUp&&sk.lit>.15))&&!fog;sun.position.add(sun.target.position);
-  if(a>0){hemi.color.copy(p.top);hemi.groundColor.copy(C('#b08a5e')).multiplyScalar(Math.max(.1,Math.min(1,a*3+.2)));hemi.intensity=(.2+.32*cl(a*3+.3))*(fog?1.4:1)}else{hemi.color.set('#46588c');hemi.groundColor.set('#2a2420');hemi.intensity=.1+.28*mw}
-  envGM.color.copy(C('#6f6a50')).multiplyScalar(Math.max(.05,cl(a*3+.3)));env();G.expT=1+.4*dark;
+  if(a>0){hemi.color.copy(p.top).lerp(C('#e6e0d4'),.6);hemi.groundColor.copy(C('#b08a5e')).multiplyScalar(Math.max(.1,Math.min(1,a*3+.2)));hemi.intensity=(.2+.32*cl(a*3+.3))*(fog?1.4:1)}else{hemi.color.set('#46588c');hemi.groundColor.set('#2a2420');hemi.intensity=.1+.28*mw}
+  envGM.color.copy(C('#6f6a50')).multiplyScalar(Math.max(.05,cl(a*3+.3)));envVM.color.copy(C('#e6e0d4')).multiplyScalar(Math.max(.03,cl(a*3+.1)));env();G.expT=1+.4*dark;
   if(DRAWV.includes(V.view)&&dark>.3){hemi.intensity=.6;hemi.color.set('#d4d9e6');hemi.groundColor.set('#8a7a6a');G.expT=1.1}
   if(DARKV.includes(V.view)&&dark>.3)G.expT=1+1.1*dark}
  // the season and the weather on the ground
