@@ -967,8 +967,8 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
    ok=(x,z)=>{const r=Math.hypot(x,z);if(r<rL+3.5)return false;const qx=x-PD[0],qz=z-PD[1],q1=qx*dC[0]+qz*dC[1],q2=qx*pC[0]+qz*pC[1];if((q1/32)**2+(q2/24)**2<1)return false;if(q1>18&&q1<200&&Math.abs(q2)<12)return false;
     for(const [c,rr] of circles)if(Math.hypot(x-c[0],z-c[1])<rr)return false;if(x>SF[0]-4&&x<SF[1]+4&&z>SF[2]-4&&z<SF[3]+4)return false;for(const p of spurs)for(let i=0;i<p.length-1;i++)if(dSeg(x,z,p[i],p[i+1])<2.8)return false;return true};
   // the rows near the drive and the house have real vines (drawn when you come close); the rest is a soft leafy canopy along each wire
-  const NZ=(x,zc)=>(Math.abs(x)<48&&zc<rC+250)||Math.abs(x)<22,CH={},vw=V.mode==='white',vr=rnd0(57),VCOL=new THREE.Color(),
-   chunk=(x,zc)=>{const side=Math.sign(x),k=Math.floor(x/12.5)+':'+Math.floor(zc/25);return CH[k]||(CH[k]={z:side>0,can:[],wood:[],leaf:[],gr:[],x0:1e9,x1:-1e9,z0:1e9,z1:-1e9})},
+  const NZ=(x,zc)=>(Math.abs(x)<48&&zc<rC+250)||Math.abs(x)<22,VCH={},vw=V.mode==='white',vr=rnd0(57),VCOL=new THREE.Color(),
+   chunk=(x,zc)=>{const side=Math.sign(x),k=Math.floor(x/12.5)+':'+Math.floor(zc/25);return VCH[k]||(VCH[k]={z:side>0,can:[],wood:[],leaf:[],gr:[],x0:1e9,x1:-1e9,z0:1e9,z1:-1e9})},
    tint=rk=>{const k=rk*(.86+vr()*.24),h=(vr()-.5)*.14;return [k*(1+h),k,k*(1-h*1.4)]};
   for(const side of [1,-1])for(let k=0;;k++){const x=side*(x0+k*s);if(Math.abs(x)>150*kE)break;let run=null;const rk=.9+vr()*.2;
    for(let z=zMin;z<zMax-1;z+=segL){const zc=z+segL/2;if(ok(x,zc)&&ok(x,z+1)&&ok(x,z+segL-1)){const cr=[x,0,zc,0,1,.9+vr()*.2,tint(rk)];COR.push([x,.75,zc]);
@@ -993,7 +993,7 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
    grG=mergeG([bun(.07,.71,-.2,1),bun(-.065,.71,.22,.9)]),
    IM=(geo,mat,list,sh)=>{const im=inst(geo,mat,list,house);im.frustumCulled=false;im.castShadow=!!sh;im.receiveShadow=true;if(!vw&&list.length&&list[0][6]){list.forEach((p,i)=>im.setColorAt(i,VCOL.setRGB(p[6][0],p[6][1],p[6][2])));im.instanceColor.needsUpdate=true}return im};
   G.vf={z:IM(canG,m.canZ,CAZ,1),w:IM(canG,m.canW,CAW,1)};G.vc=[];house.updateMatrixWorld(true);
-  for(const c of Object.values(CH))G.vc.push({z:c.z,b:new THREE.Box3(V3(c.x0-.6,0,c.z0),V3(c.x1+.6,2.2,c.z1)).applyMatrix4(house.matrixWorld),
+  for(const c of Object.values(VCH))G.vc.push({z:c.z,b:new THREE.Box3(V3(c.x0-.6,0,c.z0),V3(c.x1+.6,2.2,c.z1)).applyMatrix4(house.matrixWorld),
    can:IM(canG,c.z?m.canZ:m.canW,c.can,1),wood:IM(woodG,m.trunk,c.wood,1),leaf:IM(leafG,c.z?m.vlZ:m.vlW,c.leaf,1),gr:IM(grG,c.z?m.grapeZ:m.grapeW,c.gr,0)});
   inst(new THREE.BoxGeometry(.05,.05,segL),m.trunk,COR,house);inst(new THREE.BoxGeometry(.08,1.9,.08),m.post,PST,house);
   G.plan.rows=rows;G.vineLen=rows.reduce((t,r)=>t+r[2]-r[1],0);
