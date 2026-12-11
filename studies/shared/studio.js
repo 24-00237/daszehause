@@ -1,12 +1,13 @@
 /* Design Studies: shared tools for every study page.
    Load it in <head>, before the page's own scripts:
      <script src="../shared/studio.js" data-study="zuhause"></script>
-   It adds two chips after "Save image" in the page's Show menu:
+   It adds three chips after "Save image" in the page's Show menu:
    - Share this setup: copies a link that carries the page's saved design (S) and scene (V).
      Opening that link puts that setup in place and keeps the visitor's own to go back to.
    - Revisions: a timeline of the study's past versions, loaded straight from this repo's
      git history (raw.githubusercontent.com) into a live, sealed-off frame.
-   A new study: add it to REG below (its localStorage keys, title, revisions) and add the tag. */
+   It also adds "Design notes": a short "Why it's built this way" panel from WHY below.
+   A new study: add it to REG below (its localStorage keys, title, revisions), its notes to WHY, and add the tag. */
 (function(){
 'use strict';
 if(window.__studioRev)return; // inside a revision frame: stay out of the way
@@ -123,7 +124,18 @@ html.stu-full,html.stu-full body{overflow:hidden!important}
 html.stu-full #stage{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:99990!important}
 html.stu-full #stage>:not(canvas,svg,#labs,#dims,.vig,.flash,.load,.titlecard,.cap,.stu-fs){display:none!important}
 html.stu-full .stu-fs{opacity:.55;right:env(safe-area-inset-right,0px)}html.stu-full .stu-fs:hover,html.stu-full .stu-fs:focus-visible{opacity:1}
-@media (max-width:600px){.stu-fs{width:26px;height:44px}}`;
+@media (max-width:600px){.stu-fs{width:26px;height:44px}}
+.stu-why{position:fixed;right:16px;top:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;width:min(380px,calc(100vw - 32px));background:var(--panel,#f8f3ea);color:var(--ink,#221d18);border:1px solid var(--line,#cbbfac);border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.22);font:15px/1.5 Archivo,system-ui,sans-serif}
+.stu-why header{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--line,#cbbfac)}
+.stu-why header div{flex:1}.stu-why h2{margin:0;font:700 17px/1.25 Archivo,system-ui,sans-serif;font-stretch:115%;letter-spacing:.01em}
+.stu-why header p{margin:2px 0 0;color:var(--mute,#6d6457);font-size:13px}
+.stu-why-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 18px;-webkit-overflow-scrolling:touch}
+.stu-why-lead{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.stu-why dl{margin:0}.stu-why dl div{padding:10px 0 10px 12px;border-left:3px solid var(--acc,var(--fig,#b5742a));margin:0 0 8px}
+.stu-why dt{font:700 11.5px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:0 0 3px}
+.stu-why dd{margin:0;font-size:14px;line-height:1.5;color:var(--ink,#221d18)}
+.stu-why-more{margin:14px 0 0}
+@media (max-width:600px){.stu-why{left:0;right:0;top:auto;bottom:0;width:auto;max-height:72vh;max-height:72dvh;border-radius:12px 12px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.stu-why header{padding:12px 12px 10px 16px}.stu-why-body{padding:12px 16px 16px}}`;
 function whenReady(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f,{once:true}):f()}
 whenReady(()=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)});
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
@@ -156,7 +168,7 @@ async function source(r){if(cache.has(r[0]))return cache.get(r[0]);
  let h=await res.text();const head=`<base href="${SITE}${r[1].replace(/^studies\//,'')}" target="_top">`+shim;
  h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+head):head+h;cache.set(r[0],h);return h}
 function revisions(){
- if(sheet){sheet.remove();sheet=null}
+ closeNotes();if(sheet){sheet.remove();sheet=null}
  const stops=R.rev.concat([null]),n=stops.length,L=i=>i===n-1?'Now':String.fromCharCode(65+i);
  sheet=el('div','stu-rev',`<header><div><h2>Revisions · ${esc(R.t)}</h2><p>Every version on GitHub, rebuilt from the repository's history. Each one is live: orbit it, open its menus, try its options.</p></div><button class="stu-b" type="button" data-stx="close">Close</button></header>
 <div class="stu-stage"><iframe title="Past revision" sandbox="allow-scripts allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe><div class="stu-msg"></div></div>
@@ -181,6 +193,85 @@ function revisions(){
  ['keyup','keypress','wheel','pointerdown','click'].forEach(ev=>sheet.addEventListener(ev,e=>e.stopPropagation()));
  document.body.appendChild(sheet);show(0);sheet.querySelector('[data-stx=close]').focus()}
 
+/* ---------- Why it's built this way: short design notes for each study ----------
+   [lead, [label, note]…]. Keep each note to a sentence or two that reads on a phone, and draw it from what the study itself shows. */
+const WHY={
+ zuhause:['A residence in tropical brutalism, with mid-century and Japanese influences, entered by one wide stone stair lit at every step.',[
+  ['Arrival','The house stands on a raised plinth, so the way in is the stair itself: you climb out of the street and into the light.'],
+  ['Structure','Board-formed concrete carries the plinth, walls, cistern and roof slabs. Smooth white pillars and arches in the colonnade, after Niemeyer, keep the mass from feeling heavy.'],
+  ['Climate','Deep roofs, a timber louvre screen and a breeze-block wall shade the rooms and let the wind through, the old tropical way of keeping cool without closing up.'],
+  ['Storms','The glass is impact-rated and laminated, and steel roller shutters drop over every door and window when a typhoon comes.'],
+  ['Water','Rain runs down chains (kusari-doi) into a cistern below ground, where a glass chamber hangs and a light shaft lets the sunrise reach it.'],
+  ['Core','Twin glass elevators rise in one core through every floor, so the house reads from inside as one tall space and glows at night.']]],
+ fernweh:['An explorer yacht built to go far on little fuel, and to dock at das Zuhause’s jetty.',[
+  ['Sail assist','Rigid wing sails turn to the wind and push the yacht along, so the engines work less. In a typhoon they furl to bare masts.'],
+  ['Hull','A dark gloss hull with a raked bow. An ice-class bow and belt can be added for polar trips.'],
+  ['Power','Solar panels lie flush on the top roofs, where they take nothing from the decks or the view.'],
+  ['The sea, close','A beach-club garage in the transom and a swim platform bring guests down to the water, and a limousine tender carries them ashore.'],
+  ['Kin to the house','A glass elevator core runs through every deck, the same idea as das Zuhause’s core, so the two read as one family.'],
+  ['Materials','Teak on the decks and walnut inside: warm, plain woods against the dark hull and the grey of the sea.']]],
+ bergruhe:['A modern Alpine cabin set into the slope above the valley, built for deep winter.',[
+  ['Base','A concrete base is dug into the slope and carries the timber house above it, so the hill takes the weight and the cold.'],
+  ['Cladding','Charred larch: burning the surface helps the timber shed rain and rot, and it turns a quiet black against the snow.'],
+  ['Roof','A diagonal roof rises toward the valley to open the view, with deep eaves over the deck. A horizontal or gable roof can be tried for comparison.'],
+  ['The view','A glass room cantilevers out over the valley on struts, so you sit in the air above it.'],
+  ['Warmth','A hearth column runs up through every floor in place of das Zuhause’s glass core. A wood-fired sauna, a cold plunge and a hot tub make the warm-and-cold round.'],
+  ['Snow','Avalanche fences on the slope above, a bridge over a snow moat at the door, and a cistern that fills with snowmelt under a glass floor.']]],
+ heimweg:['An electric off-roader drawn as a minimal monolith: the car that travels between the places.',[
+  ['Form','One calm block with a dark glass canopy that narrows a little toward the roof, and a hairline of warm light. Nothing is added for show.'],
+  ['Stance','It stands 2.75 m tall and 2.52 m wide on 1.2 m tyres under flared arches, for clearance over rough ground and a steep approach angle.'],
+  ['Kit that works','The snorkel, winch, spare wheel and high-lift jack are drawn as real working gear, placed where you would reach for them.'],
+  ['Camp mode','An awning, a pop-up sleeping loft and a pull-out kitchen turn it into a shelter anywhere. It kneels when the doors open to let you in.'],
+  ['Light','A warm, full-width signature with a “welcome home” sweep in front, and rear lights drawn as the driver behind sees them.'],
+  ['At every place','It parks at Bergruhe, charges in Denkraum’s garage and Geborgenheit’s bay, parks itself at Sternweh and drives into its garage at Endlich.']]],
+ denkraum:['A quiet studio for design and real estate work, high in a Manila tower, built around a vault.',[
+  ['The vault','Deeds, drawings and data stay in one fire-rated room behind a round steel door, set in a wall of locking narra drawers.'],
+  ['Data stays home','The server rack, a local AI and a NAS sit inside the vault, so client data never leaves the room.'],
+  ['One room, five zones','A model bench on the north glass, a meeting table with a screen, a lounge, a reading nook and a nap corner share one room.'],
+  ['Quiet','The studio is built as a box inside a box against noise, and you reach it by a hidden door from a private lift lobby.'],
+  ['Heat and storms','Deep concrete fins and a sun ledge shade the glass from the Manila sun, and steel shutters close it for typhoons.'],
+  ['Materials','Board-formed concrete and narra wood, with one jade light from the vault’s status lamps.']]],
+ geborgenheit:['A retreat set into the wall of a river gorge in the Bukidnon highlands, Mindanao, able to shelter a family for about a year.',[
+  ['Held by rock','The rooms are carved into the north wall of the gorge, so the rock itself is the shelter and only a long window and a carved door face the river.'],
+  ['Floods','The floors sit 10 m above the river, 2 m clear of an 8 m surge like Sendong in 2011. The dock, river stop and turbine are treated as things the river may take.'],
+  ['Light underground','An underground garden lies under a light well cut up through the rock, and the rooms open into one another under 3.8 m ceilings, so it feels open, not closed in.'],
+  ['Enough for a year','Stored food, garden greens, river water and river power. Rain runs through open channels to a cistern, the garden and back to the river.'],
+  ['Panic mode','Shutters close in order, lowest first, and every one has a hand crank inside. Fire or bad air overrides them.'],
+  ['Materials','Stone, narra and woven walls of T’nalak, Inaul or Dagmay bring the region’s own crafts inside. Only uplights and lamps, never ceiling lights.']]],
+ sternweh:['A home under the stars in the Atacama, sunk into the desert so only one shallow lens of glass shows.',[
+  ['Out of sight','Only the glass rises above the ground, so the house leaves the horizon and the dark sky whole.'],
+  ['Arrival','You come only at night, on foot, along low shielded amber lights, so your eyes are ready for the stars before you step under the glass.'],
+  ['The lens','A steel grid with fine glass fins, laminated and walkable. Clear panes over the star room and the bed’s pillow leave the sky there unframed.'],
+  ['Heat','By day a woven alpaca textile draws under the glass to hold the sun’s heat up against it, where vents in the rim let it out.'],
+  ['Light','The stars light most rooms. Lamps belong to the panelled hallways and the kitchen only, with tiny amber markers on the steps.'],
+  ['Water and power','Fog catchers take water from the camanchaca, an underground cistern stores it, and a solar field sits about 400 m out behind a low rise.']]],
+ durchfahrt:['A non-stop electric train across the Philippines, built to keep the islands joined when a typhoon stops flights and ferries.',[
+  ['Never stopping','Cars slip off at speed and pods latch on while it moves, so the express keeps its pace and each town still gets its train.'],
+  ['Crossings','Bridges for short straits and undersea tunnels for the wide ones, measured over the water on real coastlines.'],
+  ['The lifeline','In a typhoon the stripes turn orange, economy turns into bunks, the medical car becomes a field hospital, and the train waits out the eye in Maasin’s storm-shelter station.'],
+  ['Guarding the line','A fence, cameras and radar every 250 m and a sensing fibre in the slab, with a sweep pod sent out after storms.'],
+  ['Colour','Orange is kept for rescue mode and nothing else, so on the map and on the train it always means the same thing.']]],
+ endlich:['The estate where every journey ends, by Lake Neusiedl in Austria, built to be inherited.',[
+  ['The ring','A ring of board-formed concrete is sunk into the plain, with the dug earth banked behind it against the north-west wind.'],
+  ['The lake','It sits on vineyard land outside the national park, so the reed belt and the lake stay untouched.'],
+  ['Concrete outside, classical inside','das Zuhause stands in the court in pale Leitha limestone. Its rooms grow, but doors, steps and furniture stay their real size.'],
+  ['Ground water','The water table is shallow and salty, so the whole is one watertight concrete box inside secant-pile walls, held down by thick slabs and tension piles.'],
+  ['Power','An east-facing solar field, batteries for the evening, and six tall turbines on the north and south flanks, clear of the field.'],
+  ['Generations','Each generation gets a suite in the house, a column of drawers in the archive hall and a row of vines with its own first vintage.']]]
+};
+let notes=null;
+function closeNotes(){if(notes){notes.remove();notes=null}}
+function why(){
+ const W=WHY[STUDY];if(!W)return;if(notes){closeNotes();return}
+ notes=el('aside','stu-why',`<header><div><h2>Why it's built this way</h2><p>Design notes · ${esc(R.t)}</p></div><button class="stu-b" type="button" data-why="close">Close</button></header>
+<div class="stu-why-body"><p class="stu-why-lead">${esc(W[0])}</p><dl>${W[1].map(n=>`<div><dt>${esc(n[0])}</dt><dd>${esc(n[1])}</dd></div>`).join('')}</dl>
+<p class="stu-why-more"><button class="stu-b" type="button" data-why="rev">See how it got here</button></p></div>`);
+ notes.setAttribute('role','dialog');notes.setAttribute('aria-label','Why '+R.t+' is built this way');
+ notes.addEventListener('click',e=>{const x=e.target.closest('[data-why]');if(!x)return;closeNotes();if(x.dataset.why==='rev')revisions()});
+ ['keydown','keyup','keypress','wheel','pointerdown','pointerup','mousedown','touchstart','click','dblclick'].forEach(ev=>notes.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=='keydown'}));
+ document.body.appendChild(notes);notes.querySelector('[data-why=close]').focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.isTrusted&&e.key==='Escape'&&notes&&!sheet){e.preventDefault();e.stopImmediatePropagation();closeNotes()}},true);
+
 /* ---------- Full screen: a tab on the right edge of the view ---------- */
 const D=document,H=D.documentElement;
 const fsEl=()=>D.fullscreenElement||D.webkitFullscreenElement||null;
@@ -198,7 +289,7 @@ async function enter(){
 function leave(){setFull(false);if(fsEl())try{(D.exitFullscreen||D.webkitExitFullscreen).call(D)}catch(e){}}
 function onFsChange(){if(fsEl())setFull(true);else if(full)setFull(false)}
 D.addEventListener('fullscreenchange',onFsChange);D.addEventListener('webkitfullscreenchange',onFsChange);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!sheet)leave()},true); // browsers usually take Escape themselves in true full screen; this covers the rest
+addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!sheet&&!notes)leave()},true); // browsers usually take Escape themselves in true full screen; this covers the rest
 function addFs(){const st=D.getElementById('stage');if(!st||(fsBtn&&st.contains(fsBtn)))return;
  if(!fsBtn){fsBtn=el('button','stu-fs');fsBtn.type='button';fsBtn.dataset.stu='fs';
   fsBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();full?leave():enter()});
@@ -214,7 +305,7 @@ function addChips(){for(const b of document.querySelectorAll('button')){
  const nx=b.nextElementSibling;if(nx&&nx.dataset.stu)continue;
  const mk=(label,fn)=>{const c=document.createElement('button');c.type='button';c.className=b.className.replace(/\bon\b/,'').trim();c.dataset.stu='1';c.textContent=label;
   c.addEventListener('click',e=>{e.preventDefault();closeMenus();fn()});return c};
- b.after(mk('Share this setup',share),mk('Revisions',revisions))}}
+ b.after(mk('Share this setup',share),mk('Revisions',revisions),mk('Design notes',why))}}
 let q=0;whenReady(()=>{addChips();new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;addChips();addFs()})}).observe(document.body,{childList:true,subtree:true})});
-window.STUDIO={share,revisions,fullscreen:on=>on===undefined?(full?leave():enter()):on?enter():leave()};
+window.STUDIO={share,revisions,why,fullscreen:on=>on===undefined?(full?leave():enter()):on?enter():leave()};
 })();

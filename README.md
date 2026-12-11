@@ -86,11 +86,12 @@ The Design Studies page introduces the eight Design Studies (the places: das Zuh
 
 The site lives at https://parrocho.org/, a short home page with the name and a way into Design Studies. The old addresses (https://24-00237.github.io/daszehause/ and the study folders at the root) forward to the new ones, shared setups included.
 
-## Sharing a setup, revisions and full screen
+## Sharing a setup, revisions, design notes and full screen
 
-Every study and model has two more entries under **Show**:
+Every study and model has three more entries under **Show**:
 
 - **Share this setup** copies a link that carries your design and scene choices. Whoever opens it sees the study exactly as you had it, and a small bar lets them keep it or go back to their own setup.
 - **Revisions** steps through the study's past versions, rebuilt live from this repository's history: das Zuhause from its first version on GitHub (24 Nov 2026, with the first two idea batches already in) to now, Fernweh through its base redesign and idea batches, and so on. Versions from before the repository began are not in it.
+- **Design notes** opens a short panel, *Why it's built this way*, on the thinking behind the study: its site, structure, materials, light and how it copes with weather, water and power. It sits beside the view on a computer and slides up from the bottom on a phone, and links on to the Revisions.
 
 A small tab on the right edge of every 3D view turns **full screen** on and off. In full screen the menus and the panel are hidden so the model fills the display; the same tab, Escape or the browser's own exit bring them back. Browsers that allow no true full screen for a page, such as Safari on iPhone, fill the browser window instead.
