@@ -768,7 +768,7 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   const entab=(x0,x1,zf,d,y,mt,mtD,tw,g=house)=>{const Lx=x1-x0,xc=(x0+x1)/2,zc=zf-d/2,T=[],Mc=[];box(Lx,.7,d,mt,xc,y+.35,zc,g);box(Lx,.85,d-.12,mt,xc,y+1.125,zc-.06,g);
    const n=Math.max(2,Math.round(Lx/tw)),st2=Lx/n;for(let k=0;k<=n;k++){const tx=x0+k*st2;T.push([.5,.85,.1,tx,y+1.125,zf-.06]);for(const g of [-.12,.12])T.push([.06,.75,.04,tx+g,y+1.1,zf+.0])}
    for(let k=0;k<n;k++){const mx=x0+(k+.5)*st2;for(const [gx,gy] of [[-.12,.18],[0,.18],[.12,.18],[-.06,.04],[.06,.04],[0,-.1]])Mc.push([mx+gx,y+1.125+gy,zf-.08]);T.push([.04,.16,.04,mx,y+1.125+.33,zf-.1])}
-   merged(T,mtD);inst(new THREE.SphereGeometry(.075,10,8),mtD,Mc,house);box(Lx+.7,.2,d+.7,mt,xc,y+1.65,zc);box(Lx+.9,.22,d+.9,mt,xc,y+1.86,zc);return y+1.97};
+   merged(T,mtD,g);inst(new THREE.SphereGeometry(.075,10,8),mtD,Mc,g);box(Lx+.7,.2,d+.7,mt,xc,y+1.65,zc,g);box(Lx+.9,.22,d+.9,mt,xc,y+1.86,zc,g);return y+1.97};
   const pedi=(xc,zf,d,w,h,y,mt)=>{const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.lineTo(-w/2,0);const g=new THREE.Group();g.position.set(xc,y,zf-d);house.add(g);extr(sh,d,mt,g);const g2=new THREE.Group();g2.position.set(xc,y+.02,zf+.06);house.add(g2);const ln=Math.hypot(w/2,h),an=Math.atan2(h,w/2);for(const sx of [-1,1]){const c=box(ln+.3,.22,.35,mt,sx*w/4,h/2+.1,0,g2);c.rotation.z=-sx*an}};
   // the facade on the court: Leitha limestone, a rusticated base, pilasters with deep-set windows between them, a carved frieze and cornice along the roof line
   {const zf=HZ,yR=F0+2.6,RU=[],PI=[],RV=[];const piers=[[-HX,-15.6],[-13.2,-12],[-9.6,-8.4],[-6,-4.8],[-2.4,-1.25],[1.25,2.4],[4.8,6],[8.4,9.6],[12,13.2],[15.6,HX]];
