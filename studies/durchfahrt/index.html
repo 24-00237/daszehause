@@ -76,11 +76,17 @@ body.story .sctl{display:flex}body.story .ov,body.story .clock,body.story .tb,bo
 body.rescue .sctl .prog i{background:var(--orange)}
 /* How it runs: the guided tour. The card gets a dark backing and one big figure; sentence labels point at the things it explains */
 body.guided .cap{background:rgba(18,20,23,.86);padding:14px 18px 14px;border-radius:8px;text-shadow:none}body.guided .cap .rule{display:none}
-.cap .fig{display:none;align-items:baseline;gap:10px;margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(242,237,228,.18)}body.guided .cap .fig{display:flex}
+.cap .fig{display:none;align-items:baseline;flex-wrap:wrap;column-gap:10px;row-gap:2px;margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(242,237,228,.18)}body.guided .cap .fig{display:flex}
 .cap .fig b{font-size:34px;line-height:1;font-stretch:118%;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}.cap .fig span{font-size:13.5px;color:#c9c3b8}
 body.rescue .cap .fig b{color:var(--orange)}
 .sctl .snum{display:none;font:600 13px Archivo,sans-serif;color:#f2ede4;font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
 body.guided .sctl .snum{display:inline-block}body.guided #sPlay,body.guided #sSnd{display:none}#sAct{display:none}body.guided #sAct.has{display:inline-flex}
+/* the opening's chapters: three tabs under the controls, one tap anywhere moves on */
+.chtabs{position:absolute;left:22px;top:64px;z-index:8;display:none;gap:4px}body.chain.story .chtabs{display:flex}
+.chtabs button{all:unset;cursor:pointer;font:600 12.5px Archivo,sans-serif;color:#d9d3c8;padding:6px 10px;border-radius:14px;background:rgba(18,20,23,.55)}.chtabs button.on{background:var(--acc);color:#1d2024}body.rescue .chtabs button.on{background:var(--orange)}
+.chtabs button:focus-visible{outline:2px solid var(--acc)}
+.cap .nx{display:none;margin-top:8px;font:600 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bdb6aa}body.guided .cap .nx{display:block}
+body.build #tc{display:none}body.chain.story #stage{cursor:pointer}
 #glabs{position:absolute;inset:0;pointer-events:none;z-index:6;display:none}body.guided #glabs{display:block}
 .gl{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s ease;will-change:transform}.gl.on{opacity:1}
 .gl i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px rgba(29,32,36,.85)}
@@ -165,7 +171,7 @@ section.shut>:not(h2){display:none!important}section.shut{padding-bottom:0}
 .mobw{display:none}.deskw{display:contents}
 @media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.stage{height:68vh;height:68svh;min-height:440px;margin:10px}.tl{left:12px;right:12px;top:12px}.bl{left:12px;right:12px;bottom:12px;max-width:none}.pop{width:calc(100vw - 44px);max-height:52vh}.tb{display:none}.pexit{right:12px;top:12px}.tour{bottom:118px}.hint{display:none}
  .clock{right:12px;top:auto;bottom:12px}.status{right:12px;top:auto;bottom:60px}.status span:not(.res):not(.off){display:none}.legend{display:none}.card{left:14px!important;right:14px;top:auto!important;bottom:62px;width:auto}
- .mobw{display:contents}.deskw{display:none}.stage .ov .chip,.st,.btn,.sw,.studynav a,.fold,.swap{min-height:44px}.cap{bottom:10px;width:calc(100% - 20px);background:rgba(18,20,23,.88);padding:10px 12px 12px;border-radius:8px;text-shadow:none}.cap h2{font-size:21px}.cap p{font-size:13.5px}.sctl{left:10px;right:10px;top:10px;gap:4px}.sctl .chip{padding:0 10px}body.guided .cap{padding:10px 12px 11px}.cap .fig{margin-top:7px;padding-top:6px}.cap .fig b{font-size:24px}.cap .fig span{font-size:12.5px}.gl span{max-width:150px;font-size:12px;padding:4px 7px}.gl::before{height:18px}.gl span{bottom:22px}.load i{max-width:86%;text-align:center;font-size:13.5px}}
+ .mobw{display:contents}.deskw{display:none}.stage .ov .chip,.st,.btn,.sw,.studynav a,.fold,.swap{min-height:44px}.cap{bottom:10px;width:calc(100% - 20px);background:rgba(18,20,23,.88);padding:10px 12px 12px;border-radius:8px;text-shadow:none}.cap h2{font-size:21px}.cap p{font-size:13.5px}.sctl{left:10px;right:10px;top:10px;gap:4px}.sctl .chip{padding:0 10px}body.guided .cap{padding:10px 12px 11px}.cap .fig{margin-top:7px;padding-top:6px}.cap .fig b{font-size:24px}.cap .fig span{font-size:12.5px}.gl span{max-width:150px;font-size:12px;padding:4px 7px}.chtabs{left:10px;top:60px}.chtabs button{font-size:11.5px;padding:5px 8px}.cap .nx{margin-top:5px;font-size:11px}.gl::before{height:18px}.gl span{bottom:22px}.load i{max-width:86%;text-align:center;font-size:13.5px}}
 body.story aside{opacity:.5;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.hint{transition:none}.load{transition:opacity .3s}.load.ready .enter,.load .ln::after{animation:none}.load.done{transform:none;filter:none}.fold::after{transition:none}}
 </style>
@@ -192,7 +198,8 @@ body.story aside{opacity:.5;pointer-events:none}
     <div class="sask" id="sAsk" role="dialog" aria-label="Sound for the story"><b>The story run</b><p>Luzon to Mindanao in about two and a half minutes, with a typhoon on the way. Play it with sound?</p><div class="bar"><button class="btn pri" id="sYes" type="button">With sound</button><button class="btn" id="sNo" type="button">Silent</button></div></div>
     <div class="ohud" id="ohud" aria-live="polite"></div>
     <div id="glabs" aria-hidden="true"></div>
-    <div class="cap" id="cap" aria-live="polite"><span class="t" id="capT"></span><h2 id="capH"></h2><p id="capP"></p><span class="rule"></span><div class="fig" id="capF"></div></div>
+    <div class="chtabs" id="chtabs" role="tablist" aria-label="Chapters"><button type="button">How it runs</button><button type="button">The typhoon</button><button type="button">Build-out</button></div>
+    <div class="cap" id="cap" aria-live="polite"><span class="t" id="capT"></span><h2 id="capH"></h2><p id="capP"></p><span class="rule"></span><div class="fig" id="capF"></div><span class="nx" id="capN"></span></div>
     <div class="snap" id="snap"><div class="snapBox"><img id="snapImg" alt="Snapshot of Durchfahrt"><div class="bar"><a class="btn pri" id="snapDl" href="#" download="durchfahrt.png">Download image</a><button class="btn" id="snapX" type="button">Close</button></div><p class="note">If the download doesn’t start, right-click or long-press the image to save it.</p></div></div>
     <div class="ov bl" id="bl"></div>
     <div class="tb">
@@ -216,7 +223,7 @@ body.story aside{opacity:.5;pointer-events:none}
       <div class="bar"><button class="btn pri" id="jRide" type="button">Ride it on the map</button></div>
     </section>
     <section><h2>How it runs</h2><p class="why">The express never stops. Everything that comes and goes does it at speed.</p>
-      <div class="bar"><button class="btn pri" id="guideGo" type="button">Step through how it runs</button></div>
+      <div class="bar"><button class="btn pri" id="guideGo" type="button">Replay the opening</button></div>
       <table><tr><td>Destination cars<small>Whole cars for the big cities ride at the back. Before each one’s station, its passengers are already aboard; it lets go, drops back and brakes alone onto the side track.</small></td></tr>
       <tr><td>Mixed slip pods<small>Shorter cars with all three classes above and a freight hold below. They slip off at the smaller stops, which alternate expresses serve in pairs.</small></td></tr>
       <tr><td>Catch-up pods<small>A pod waits on a side track several kilometres long. As the express nears, it runs up to the same speed beside it, crosses over behind, and latches on to the last car.</small></td></tr>
@@ -583,7 +590,7 @@ function onZoom(){MAPDIRTY=true;const W=stage.clientWidth||800;const upp=VB.w/W;
  const sc=(g,k=sk)=>g.setAttribute('transform',`translate(${g._p[0].toFixed(1)} ${g._p[1].toFixed(1)}) scale(${(upp*k).toFixed(3)})`);
  for(const g of G.sts){sc(g,Math.max(.8,sk));g._t.style.display=(g._big||z>1.7||g.classList.contains('sel')||g._id===V.from||g._id===V.to)&&V.names!==false?'':'none'}
  for(const g of G.isls)sc(g);for(const g of G.seas){sc(g);g.style.display=z<2.6&&W>500?'':'none'}for(const g of G.trk)sc(g);for(const g of G.pw)sc(g);
- for(const g of G.xl){sc(g);g.style.display=z>(g._k<6?4.5:2.4)?'':'none'}
+ for(const g of G.xl){sc(g);g.style.display=z>(g._k>=20?1:2.4)?'':'none'}
  if(G.rts)for(const g of G.rts)sc(g);
  G.belt.style.display=V.belt?'':'none';G.tracks.style.display=V.tracks?'':'none';G.xg.style.display=V.xings?'':'none';G.power.style.display=V.power?'':'none';G.isl.style.display=V.isl?'':'none'}
 function lineColours(){MAPDIRTY=true;for(const lg of NET.legs)lg.el.setAttribute('stroke',V.rescue?ORANGE:LINES[lg.line].c);G.col.setAttribute('filter',V.rescue?'url(#glow)':'');document.body.classList.toggle('rescue',!!V.rescue);
@@ -1160,7 +1167,7 @@ function scene3(){const T=T3;if(!T)return;const W=T.world,p=PRE3[V.tod]||PRE3.da
  W.stn.userData.light.intensity=sn?2.2:0;
  T.mats.glass.emissiveIntensity=(tu||sn?.9:p.win)*.5+(st?.4:0);
  T.amb.intensity=WALKING?(tu?.55:V.tod==='night'?.5:.25):0;
- drawArt();T.scene.background=null}
+ drawArt();T.scene.background=null;xStage()}
 function drawArt(){const T=T3;if(!T)return;const a=T.world.art,g=a.c.getContext('2d'),w=a.c.height,h=a.c.width;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,a.c.width,a.c.height);g.setTransform(0,1,-1,0,a.c.width,0);
  const c=V.rescue?ORANGE:LINES[trainLine()].c;g.strokeStyle=c;g.fillStyle=c;g.lineCap='round';g.lineJoin='round';g.shadowColor=c;g.shadowBlur=14;
  // a running figure in light: each panel is one frame of the stride, so at the train's speed the panels flick past like a zoetrope and the figure runs
@@ -1202,6 +1209,110 @@ function walkAll(){const T=T3;if(!T)return;const pts=[];const cs=T.cars;
   pts.push(new THREE.Vector3(c.x0+c.L-.6,y,-.1),new THREE.Vector3(c.x0+c.L/2,y,c.k==='first'?-1.15:0),new THREE.Vector3(c.x0+.6,y,-.1))}
  const cu=new THREE.CatmullRomCurve3(pts,false,'centripetal',.2);V.tview='walk';WALKING=true;vis3();scene3();T.ctl.enabled=false;FLY={cu,s:performance.now(),d:Math.max(30000,cu.getLength()/6*1000)};$('tbView').textContent='Archipelago train study · Walking the train';chips()}
 
+/* ===== The opening's drawings: two cut-away sections, a coupler, and the junction where the branch dives under ===== */
+let XST=null,JCT=null,CPL=null;const XX=4000,JSW=-40;// the sections stand far down the line in a plain paper setting; the junction's switch is at x = JSW
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+function hatchMat(bg,ink,gap){return new THREE.MeshStandardMaterial({roughness:.95,map:canvasTex(64,64,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle=ink;g.lineWidth=2;for(let i=-64;i<128;i+=gap){g.beginPath();g.moveTo(i,h);g.lineTo(i+h,0);g.stroke()}})})}
+// a profile drawn in (z, y) and run along +x for len metres; the face at x = len is the cut, drawn hatched
+function sect(pts,holes,len,cut,side){const s=new THREE.Shape(pts.map(([z,y])=>new THREE.Vector2(-z,y)));for(const h of holes||[]){const p=new THREE.Path();if(h.r)p.absarc(-h.z,h.y,h.r,0,Math.PI*2,true);else p.setFromPoints(h.map(([z,y])=>new THREE.Vector2(-z,y)));s.holes.push(p)}
+ const g=new THREE.ExtrudeGeometry(s,{depth:len,bevelEnabled:false,curveSegments:40});g.rotateY(Math.PI/2);const m=new THREE.Mesh(g,[cut,side]);m.castShadow=m.receiveShadow=true;return m}
+const rectP=(z0,z1,y0,y1)=>[[z0,y0],[z1,y0],[z1,y1],[z0,y1]];
+const circP=(z,y,r,n=48)=>Array.from({length:n},(_,k)=>[z+Math.cos(k/n*Math.PI*2)*r,y+Math.sin(k/n*Math.PI*2)*r]);
+const ringM=(z,y,r0,r1,len,cut,side)=>sect(circP(z,y,r1),[{z,y,r:r0}],len,cut,side);
+function buildX(T){if(T.x)return T.x;const {scene,M,mats:mt}=T,X=T.x={paper:new THREE.Color('#efe9df').convertSRGBToLinear()};
+ const conc=M('#a9a49a',{roughness:.95}),concC=hatchMat('#d8d1c4','#8f887b',12),steel=mt.steel||M('#8d949b',{metalness:.6,roughness:.4}),steelC=M('#6d757d',{metalness:.5,roughness:.4}),dark=M('#3d4247',{roughness:.7}),
+  rockC=hatchMat('#7b7466','#57514a',9),rock=M('#6a6458',{roughness:1}),orange=new THREE.MeshBasicMaterial({color:0xff7a1a,toneMapped:false}),gold=new THREE.MeshBasicMaterial({color:0xd9a21b,toneMapped:false});
+ // the track, cut across: base, slab, two rails, kerbs, the covered power rail, the fibre and the drain; a bogie above in outline
+ const tk=new THREE.Group();tk.position.set(XX,0,0);scene.add(tk);X.track=tk;const L=14;
+ tk.add(sect([[-3.7,-1.95],[3.7,-1.95],[2.95,-.68],[-2.95,-.68]],[{z:0,y:-1.25,r:.17}],L,concC,conc));
+ tk.add(sect(rectP(-2.6,2.6,-.68,-.18),[{z:-1.9,y:-.42,r:.05}],L,concC,conc));
+ tk.add(sect(circP(-1.9,-.42,.05,16),null,L,orange,orange));
+ tk.add(sect(circP(0,-1.25,.17),[{z:0,y:-1.25,r:.13}],L,steelC,dark));
+ for(const z of[-.7175,.7175]){tk.add(sect([[z-.075,-.18],[z+.075,-.18],[z+.075,-.15],[z+.012,-.13],[z+.012,-.05],[z+.036,-.04],[z+.036,0],[z-.036,0],[z-.036,-.04],[z-.012,-.05],[z-.012,-.13],[z-.075,-.15]],null,L,steelC,steel))}
+ for(const z of[-1.07,1.07])tk.add(sect(rectP(z-.06,z+.06,-.18,.02),null,L,concC,conc));
+ tk.add(sect(rectP(1.61,1.71,-.18,-.02),null,L,steelC,steel));
+ tk.add(sect([[1.48,.05],[1.92,.05],[1.92,-.18],[1.88,-.18],[1.88,.01],[1.48,.01]],null,L,dark,dark));
+ {const gold0=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,7.6),gold);gold0.position.set(L+.03,-1.97,0);tk.add(gold0)}
+ // a bogie: two wheelsets on the rails, the frame, and the shoe reaching under the cover
+ const bg=new THREE.Group();bg.position.set(L-3.2,0,0);tk.add(bg);
+ for(const x of[-1.35,1.35]){for(const z of[-.7175,.7175]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.13,28),steel);w.rotation.x=Math.PI/2;w.position.set(x,.45,z);bg.add(w)}const ax=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.7,12),dark);ax.rotation.x=Math.PI/2;ax.position.set(x,.45,0);bg.add(ax)}
+ {const fr=new THREE.Mesh(new THREE.BoxGeometry(3.6,.32,2.1),dark);fr.position.y=.82;bg.add(fr);const arm=new THREE.Mesh(new THREE.BoxGeometry(.12,.75,.1),steel);arm.position.set(1.8,.42,1.5);bg.add(arm);const sh=new THREE.Mesh(new THREE.BoxGeometry(.5,.04,.2),steel);sh.position.set(1.8,.0,1.66);bg.add(sh)}
+ {const car=new THREE.Mesh(new THREE.BoxGeometry(12,3.3,3.3),new THREE.MeshStandardMaterial({color:0xc9ccd0,transparent:true,opacity:.18,depthWrite:false}));car.position.set(L-6,2.75,0);tk.add(car);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(car.geometry),new THREE.LineBasicMaterial({color:0x5b5f63}));e.position.copy(car.position);tk.add(e);
+  const st=new THREE.Mesh(new THREE.BoxGeometry(12,.12,.02),gold);st.position.set(L-6,2.3,1.66);tk.add(st)}
+ tk.visible=false;
+ // a deep crossing, cut across: two running bores and a service bore in the rock, the sea floor, and water above
+ const tn=new THREE.Group();tn.position.set(XX,0,200);scene.add(tn);X.tunnel=tn;const TL=30;
+ const B=[[-9,0,5.6],[9,0,5.6],[0,-2.2,2.8]];
+ tn.add(sect(rectP(-24,24,-14,14),B.map(([z,y,r])=>({z,y,r})),TL,rockC,rock));
+ for(const [z,y,r] of B)tn.add(ringM(z,y,r-.4,r,TL,concC,conc));
+ tn.add(sect(rectP(-24,24,14,15),null,TL,hatchMat('#b59a6a','#8a7148',7),M('#a68c5c',{roughness:1})));
+ {const w=new THREE.Mesh(new THREE.BoxGeometry(TL,12,48),new THREE.MeshStandardMaterial({color:0x3f7d92,transparent:true,opacity:.35,depthWrite:false}));w.position.set(TL/2,21,0);tn.add(w)}
+ for(const z of[-9,9]){tn.add(sect(rectP(z-3.6,z+3.6,-5.2,-4.1),null,TL,concC,conc));tn.add(sect(rectP(z+3.4,z+4.6,-4.1,-3.3),null,TL,concC,conc))}
+ tn.add(sect(rectP(-1.9,1.9,-4.6,-4.2),null,TL,concC,conc));
+ {const pr=[[-1.6,-3.9],[1.6,-3.9],[1.65,-.6],[1.2,.2],[-1.2,.2],[-1.65,-.6]].map(([z,y])=>[z-9,y]);tn.add(sect(pr,null,TL-6,M('#c9ccd0',{roughness:.35,metalness:.25}),M('#c9ccd0',{roughness:.35,metalness:.25})));
+  const st=new THREE.Mesh(new THREE.BoxGeometry(TL-6,.14,.02),gold);st.position.set((TL-6)/2,-1.6,-9+1.66);tn.add(st)}
+ {const g0=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,48),gold);g0.position.set(TL+.03,-14.02,0);tn.add(g0)}
+ tn.visible=false;
+ // the coupler, drawn: two car ends in outline over a piece of track, the heads solid; the pod's end slides in until the jaws lock
+ const cp=new THREE.Group();cp.position.set(XX,0,-200);scene.add(cp);X.cpl=cp;const cpR=new THREE.Group();cp.add(cpR);X.cpR=cpR;
+ {const gh=new THREE.MeshStandardMaterial({color:0xc9ccd0,transparent:true,opacity:.16,depthWrite:false}),eM=new THREE.LineBasicMaterial({color:0x5b5f63});
+  for(const s of[-1,1]){const par=s<0?cp:cpR,b=new THREE.Mesh(new THREE.BoxGeometry(6,3.6,3.3),gh);b.position.set(s*3.8,2.6,0);par.add(b);const e=new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry),eM);e.position.copy(b.position);par.add(e);
+   const st=new THREE.Mesh(new THREE.BoxGeometry(6,.12,.02),gold);st.position.set(s*3.8,2.2,1.66);par.add(st);const h=cplHead(-s);h.position.set(s*.8,1.05,0);h.scale.setScalar(1.5);par.add(h)}
+  {const sl=sect(rectP(-2.6,2.6,-.68,-.18),null,14,concC,conc);sl.position.x=-7;cp.add(sl)}for(const z of[-.7175,.7175]){const r=new THREE.Mesh(new THREE.BoxGeometry(14,.17,.07),steel);r.position.set(0,-.085,z);cp.add(r)}}
+ cp.visible=false;
+ // the junction: the main line rides an embankment and a bridge; the branch drops beside it and dives under the bridge to the far side
+ const j=new THREE.Group();scene.add(j);X.jct=j;const G0=-10.5;
+ {const gr=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),M('#7f9a68',{roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.y=G0;gr.receiveShadow=true;j.add(gr)}
+ const em=M('#8a7f6a',{roughness:1}),gA=JSW+330,gB=JSW+430;
+ for(const [a,b] of[[-1100,gA],[gB,800]]){const e=new THREE.Mesh(new THREE.BoxGeometry(b-a,-.68-G0,7),em);e.position.set((a+b)/2,(G0-.68)/2,0);e.receiveShadow=true;j.add(e)}
+ {const dk=new THREE.Mesh(new THREE.BoxGeometry(gB-gA+2,1.4,7.4),conc);dk.position.set((gA+gB)/2,-1.38,0);dk.castShadow=dk.receiveShadow=true;j.add(dk);
+  const pi=new THREE.Mesh(new THREE.BoxGeometry(3,-2.1-G0,5),conc);pi.position.set(JSW+405,(G0-2.1)/2,0);pi.castShadow=true;j.add(pi);
+  for(const x of[gA,gB]){const ab=new THREE.Mesh(new THREE.BoxGeometry(2,-.7-G0,9),conc);ab.position.set(x,(G0-.7)/2,0);j.add(ab)}}
+ const cu=new THREE.CatmullRomCurve3([[0,0,0],[100,-.6,4.4],[200,-3.6,10],[290,-8,9],[330,-9.5,2],[360,-9.5,-5],[420,-9.5,-14],[560,-9.5,-30],[760,-9.5,-50]].map(([x,y,z])=>new THREE.Vector3(JSW+x,y,z)),false,'centripetal');
+ X.cu=cu;X.cuL=cu.getLength();
+ {const N=Math.ceil(X.cuL/4),o=new THREE.Object3D(),slab=new THREE.InstancedMesh(new THREE.BoxGeometry(4.3,.5,4.6),conc,N),rail=new THREE.InstancedMesh(new THREE.BoxGeometry(4.3,.17,.07),mt.rail||steel,N*2),wall=new THREE.InstancedMesh(new THREE.BoxGeometry(4.3,1,4),em,N),edge=new THREE.InstancedMesh(new THREE.BoxGeometry(4.3,.18,.12),M(LINES.E.c,{roughness:.6}),N);
+  for(let k=0;k<N;k++){const u=(k+.5)/N,p=cu.getPointAt(u),t=cu.getTangentAt(u);o.position.copy(p);o.position.y-=.43;o.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),t);o.scale.set(1,1,1);o.updateMatrix();slab.setMatrixAt(k,o.matrix);
+   const n=new THREE.Vector3(-t.z,0,t.x).normalize();for(const [s,q] of[[-.7175,0],[.7175,1]]){o.position.copy(p).addScaledVector(n,s);o.position.y-=.085;o.updateMatrix();rail.setMatrixAt(k*2+q,o.matrix)}
+   o.position.copy(p).addScaledVector(n,2.35);o.position.y-=.2;o.updateMatrix();edge.setMatrixAt(k,o.matrix);
+   const hh=Math.max(.05,p.y-.68-G0);o.position.copy(p);o.position.y=G0+hh/2;o.scale.set(1,hh,1);o.updateMatrix();wall.setMatrixAt(k,o.matrix);o.scale.set(1,1,1)}
+  for(const m of[slab,rail,wall,edge]){m.receiveShadow=true;j.add(m)}}
+ j.visible=false;return X}
+// switch the scene to a drawing (track or tunnel section), the junction, or back; scene3 calls this last, so it holds
+function xStage(){const T=T3;if(!T||!T.x&&!XST)return;const X=buildX(T),W=T.world,k=XST,sec=k==='track'||k==='tunnel'||k==='cpl';
+ X.track.visible=k==='track';X.tunnel.visible=k==='tunnel';X.cpl.visible=k==='cpl';X.jct.visible=k==='jct';if(T.train)T.train.visible=!sec;
+ if(sec){for(const o of[W.ground,W.emb,W.palms.T,W.palms.F,W.hills,W.sea,W.via,W.tun,W.stn,W.wind,W.posts.m,W.posts.led,W.fence,W.rain.m,W.sky,W.track])o.visible=false;
+  T.scene.background=X.paper;T.scene.fog.near=1e4;T.scene.fog.far=2e4;T.sun.intensity=1.15;T.hemi.intensity=1}
+ else if(k==='jct'){for(const o of[W.ground,W.emb,W.palms.T,W.palms.F,W.fence,W.posts.m,W.posts.led,W.wind,W.sea,W.via])o.visible=false;W.track.visible=true}
+ else if(W.track)W.track.visible=true;T.dirty=true}
+// the coupler: a head on each side of the last gap, shown with the cars cut away as the pod latches on
+function cplHead(dir){const M=T3.M,st=M('#dfe3e7',{metalness:.35,roughness:.3}),dk=new THREE.MeshBasicMaterial({color:0xff7a1a,toneMapped:false}),gd=new THREE.MeshBasicMaterial({color:0xd9a21b,toneMapped:false}),g=new THREE.Group();
+ const bar=new THREE.Mesh(new THREE.BoxGeometry(.36,.16,.16),st);bar.position.x=dir*.18;g.add(bar);const hd=new THREE.Mesh(new THREE.BoxGeometry(.2,.36,.46),st);hd.position.x=dir*.44;g.add(hd);
+ const jw=new THREE.Mesh(new THREE.BoxGeometry(.05,.2,.18),dk);jw.position.set(dir*.555,0,dir*.09);g.add(jw);const cb=new THREE.Mesh(new THREE.BoxGeometry(.18,.16,.36),st);cb.position.set(dir*.45,-.3,0);g.add(cb);const ln=new THREE.Mesh(new THREE.BoxGeometry(.02,.04,.34),gd);ln.position.set(dir*.545,-.3,0);g.add(ln);return g}
+function cplOn(){const T=T3;cplOff();const n=T.cars.length;if(n<2)return;const a=T.cars[n-2],b=T.cars[n-1],M=T.M,st=M('#dfe3e7',{metalness:.35,roughness:.3}),dk=new THREE.MeshBasicMaterial({color:0xff7a1a,toneMapped:false}),gd=new THREE.MeshBasicMaterial({color:0xd9a21b,toneMapped:false});
+ const head=s=>{const g=new THREE.Group();const bar=new THREE.Mesh(new THREE.BoxGeometry(.5,.16,.16),st);bar.position.x=s*.25;g.add(bar);const hd=new THREE.Mesh(new THREE.BoxGeometry(.22,.36,.46),st);hd.position.x=s*.05;g.add(hd);
+  const jw=new THREE.Mesh(new THREE.BoxGeometry(.06,.2,.2),dk);jw.position.set(s*-.07,0,s*.08);g.add(jw);const cb=new THREE.Mesh(new THREE.BoxGeometry(.2,.16,.36),dk);cb.position.set(s*.02,-.28,0);g.add(cb);const ln=new THREE.Mesh(new THREE.BoxGeometry(.02,.03,.36),gd);ln.position.set(s*-.11,-.28,0);g.add(ln);return g};
+ const ha=head(1);ha.position.set(-.22,1.05,0);ha.scale.setScalar(1.5);a.g.add(ha);const hb=head(-1);hb.position.set(b.L+.22,1.05,0);hb.scale.setScalar(1.5);b.g.add(hb);CPL=[[a.g,ha],[b.g,hb]];T.dirty=true}
+function cplOff(){if(!CPL)return;for(const [p,h] of CPL)p.remove(h);CPL=null;if(T3)T3.dirty=true}
+// the junction run: the train comes through; the cars for the eastern branch take the curve down and under, the rest carry on
+function jctStart(){const T=T3;jctEnd();const X=buildX(T),cs=T.cars;let k=cs.length;while(k>1&&cs[k-1].line==='E')k--;if(k===cs.length||k<1)k=Math.max(1,cs.length-2);
+ JCT={s:performance.now(),d:15000,blk:cs.slice(k),gi:k-1,X};const blue=new THREE.MeshBasicMaterial({color:new THREE.Color(LINES.E.c),toneMapped:false});for(const c of JCT.blk)if(c.stripe){c._sm=c.stripe.material;c.stripe.material=blue}T.dirty=true}
+function jctStep(now){const J=JCT,T=T3,X=J.X,f=Math.min(1,(now-J.s)/J.d),ox=lerp(-60,640,f);T.train.position.x=ox;let split=false;
+ for(const c of J.blk){const s=c.x0+c.L/2+ox-JSW;if(s<=0){c.g.position.set(c.x0,0,0);c.g.quaternion.identity();continue}split=true;
+  const u=Math.min(1,s/X.cuL),p=X.cu.getPointAt(u),t=X.cu.getTangentAt(u);c.g.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),t);c.g.position.copy(p).addScaledVector(t,-c.L/2);c.g.position.x-=ox}
+ for(let q=J.gi;q<T.gws.length;q++)T.gws[q].visible=!split;T.dirty=true}
+function jctEnd(){const J=JCT;if(!J)return;const T=T3;T.train.position.x=0;for(const c of J.blk){c.g.position.set(c.x0,0,0);c.g.quaternion.identity();if(c._sm){c.stripe.material=c._sm;c._sm=null}}for(let q=J.gi;q<T.gws.length;q++)T.gws[q].visible=true;JCT=null;T.dirty=true}
+/* Build-out: each leg's planned phase, from its crossing or from where it lies */
+const XPH={verde:2,semirara:2,iloilostr:3,guimaras:3,tanon:3,mactan:3,bohol:3,canigao:4,panaon:4,surigao:4,sanjuanico:5,mindoro:6,coronpass:6,culion:6,linapacan:6};
+function legPh(lg){if(lg.ph)return lg.ph;let p;if(lg.x&&XPH[lg.x])p=XPH[lg.x];else if(lg.line==='E')p=5;else if(lg.line==='W')p=6;else{const mx=(lg.a.x+lg.b.x)/2,my=(lg.a.y+lg.b.y)/2,lon=mx/(MK*MC)+LON0,lat=LAT1-my/MK;
+  p=lat>13.55?1:lon<122.7&&lat>10.66?2:lon<124.6?3:4}return lg.ph=p}
+function buildPhase(n){MAPDIRTY=true;for(const lg of NET.legs){const e=lg.el;if(e._w==null)e._w=e.getAttribute('stroke-width');
+  if(n==null){e.removeAttribute('stroke-dasharray');e.removeAttribute('opacity');e.removeAttribute('filter');e.setAttribute('stroke-width',e._w);continue}
+  const p=legPh(lg),c=V.rescue?ORANGE:LINES[lg.line].c;
+  if(p<n||n>6){e.setAttribute('stroke',c);e.setAttribute('opacity','.75');e.removeAttribute('stroke-dasharray');e.removeAttribute('filter');e.setAttribute('stroke-width',e._w)}
+  else if(p===n){e.setAttribute('stroke',c);e.setAttribute('opacity','1');e.removeAttribute('stroke-dasharray');e.setAttribute('filter','url(#glow)');e.setAttribute('stroke-width',+e._w*1.6)}
+  else{e.setAttribute('stroke','#c9c3b8');e.setAttribute('opacity','.4');e.setAttribute('stroke-dasharray','6 7');e.removeAttribute('filter');e.setAttribute('stroke-width',e._w)}}
+ if(n==null)lineColours()}
 /* watch a pod latch on or slip off, from the side track */
 let DEMO=null;
 function demoEnd(){const D=DEMO;if(!D)return;D.c.g.position.set(D.c.x0,0,0);{const l=T3.labels[T3.cars.indexOf(D.c)];if(l)l.p.set(D.c.x0+D.c.L/2,6.4,0)}D.gw.visible=true;T3.world.demo.visible=false;DEMO=null;T3.dirty=true}
@@ -1261,7 +1372,7 @@ function chips(){const tl=$('tl'),bl=$('bl');tl.innerHTML='';bl.innerHTML='';con
   else{plab(p,'Outside');for(const id of['q3','nose','side','whole','above','pods'].concat(V.env==='station'?['hall','platform']:[]))p.append(chip(VIEWS3[id][0],V.tview===id,()=>{view3(id);closePops()}));plab(p,'Inside every car (drag to look around)');for(const id of[...WALKV,'hold'])if(carOf(VIEWS3[id][1]))p.append(chip(VIEWS3[id][0],V.tview===id,()=>{view3(id);closePops()}))}}));
  tl.append(pop('Show',p=>{p.append(chip('The story run: a typhoon, Luzon to Mindanao',false,()=>{closePops();story.start()}));
   if(tr)p.append(chip('Walk the whole train',V.tview==='walk',()=>{closePops();walkAll()}),chip('Watch a pod latch on',false,()=>{closePops();demo('latch')}),chip('Watch a pod slip off',false,()=>{closePops();demo('slip')}),chip('Watch it stop for a fallen tree',false,()=>{closePops();obstacle()}));else p.append(chip('Ride your journey',false,()=>{closePops();startRide()}));
-  p.append(chip('How it runs, step by step',false,()=>{closePops();story.start('guide')}),chip('Present',false,()=>{closePops();document.body.classList.add('present');resize()}),chip('Save image',false,()=>{closePops();snap()}),chip('Quick tour',false,()=>{closePops();tour(0)}))}));
+  p.append(chip('Present',false,()=>{closePops();document.body.classList.add('present');resize()}),chip('Save image',false,()=>{closePops();snap()}),chip('Quick tour',false,()=>{closePops();tour(0)}))}));
  if(tr){const st=[['render','Render'],['white','White model'],['cut','Cutaway']];
   if(isPhone())bl.append(pop('Style',p=>st.forEach(([k,n])=>p.append(chip(n,V.style===k,()=>{V.style=k;vis3();chips();save()})))));
   else st.forEach(([k,n])=>bl.append(chip(n,V.style===k,()=>{V.style=k;vis3();chips();save()})))}
@@ -1307,7 +1418,7 @@ function buildPanel(){const box=$('ctrls');box.innerHTML='';
  const f=$('jFrom'),t=$('jTo');const opts=STN.slice().sort((a,b)=>ST[a][0].localeCompare(ST[b][0])).map(id=>`<option value="${id}">${ST[id][0]} · ${ST[id][1]}</option>`).join('');f.innerHTML=opts;t.innerHTML=opts;
  f.onchange=()=>{V.from=f.value;jSync()};t.onchange=()=>{V.to=t.value;jSync()};$('jSwap').onclick=()=>{[V.from,V.to]=[V.to,V.from];jSync()};
  const ja=$('jAt');let o='';for(let m=0;m<1440;m+=10)o+=`<option value="${m}">${fmtT(m)}</option>`;ja.innerHTML=o;ja.onchange=()=>{V.at=Math.floor(SIM.t/1440)*1440+(+ja.value);jSync()};
- $('obsGo').onclick=()=>obstacle();$('guideGo').onclick=()=>{story.start('guide');if(innerWidth<=860)stage.scrollIntoView({behavior:'smooth',block:'start'})};$('jNow').onclick=()=>{V.at=Math.round(SIM.t/10)*10;jSync()};$('jRide').onclick=startRide}
+ $('obsGo').onclick=()=>obstacle();$('guideGo').onclick=()=>{story.start('opening');if(innerWidth<=860)stage.scrollIntoView({behavior:'smooth',block:'start'})};$('jNow').onclick=()=>{V.at=Math.round(SIM.t/10)*10;jSync()};$('jRide').onclick=startRide}
 function push(){HIST.push(JSON.stringify(S));if(HIST.length>60)HIST.shift();$('undo').disabled=false}
 function set(k,v,isV){if(isV){if(k==='rescue'){setRescue(v);chips();return}V[k]=v;if(k==='env')V.moving=v!=='station';scene3();sync();chips();save();return}
  push();S[k]=v;changed(['eco','dest','pods','obs','med','lower','nose','podF'].includes(k))}
@@ -1384,9 +1495,9 @@ const story=(()=>{let i=0,t0=0,paused=false,pauseAt=0,saved=null,dep=0,K=0,on=fa
  const ln=()=>{const k=K;return ['baybay','ormoc','tacloban','catbalogan','calbayog','allen'].filter(id=>serves(id,k)).slice(0,3).map(id=>ST[id][0])};
  const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
  const mapTo=(b,f,b2)=>{const a=fitBox(b),c=b2?fitBox(b2):a;const e=ease(cl(f));setVB({x:lerp(a.x,c.x,e),y:lerp(a.y,c.y,e),w:lerp(a.w,c.w,e),h:lerp(a.h,c.h,e)})};
- const cam=(p0,q0,p1,q1,f,inside)=>{const T=T3;const e=ease(cl(f));const p=[lerp(p0[0],p1[0],e),lerp(p0[1],p1[1],e),lerp(p0[2],p1[2],e)],q=[lerp(q0[0],q1[0],e),lerp(q0[1],q1[1],e),lerp(q0[2],q1[2],e)];
+ const cam=(p0,q0,p1,q1,f,inside)=>{const half=inside===false;if(half)inside=0;const T=T3;const e=ease(cl(f));const p=[lerp(p0[0],p1[0],e),lerp(p0[1],p1[1],e),lerp(p0[2],p1[2],e)],q=[lerp(q0[0],q1[0],e),lerp(q0[1],q1[1],e),lerp(q0[2],q1[2],e)];
   // on a tall phone screen, step outside shots back so the train still fits
-  const a=T.cam.aspect||1.5;if(!inside&&a<1){const k=Math.min(2.2,1.2/a);for(let j=0;j<3;j++)p[j]=q[j]+(p[j]-q[j])*k}
+  const a=T.cam.aspect||1.5;if(!inside&&a<1){const k=half?Math.min(1.5,.9/a):Math.min(2.2,1.2/a);for(let j=0;j<3;j++)p[j]=q[j]+(p[j]-q[j])*k}
   T.cam.position.set(...p);T.ctl.target.set(...q);T.dirty=true};
  const tr=o=>{Object.assign(V,o);if(T3){scene3();vis3()}};
  const once=(k,f,c,fn)=>{if(f>=c&&!fx[k]){fx[k]=1;fn()}};
@@ -1424,85 +1535,133 @@ const story=(()=>{let i=0,t0=0,paused=false,pauseAt=0,saved=null,dep=0,K=0,on=fa
    on(){SND.thump();SND.mix({rail:.6,wind:.3,rain:.2,crowd:0,inside:0})},up(f){mapTo([123.2,126.4,8.0,12.0],f,[123.5,126.4,6.8,10.4]);STORM.ll=[lerp(124.4,123.0,f),lerp(11.2,11.35,f)];SIM.t=pass('surigao')-20+f*70}},
   {m:'map',d:13,s:[1,0,1],t:()=>fmtT(pass('davao'))+' · Davao',h:'The lifeline',p:()=>`Luzon to Mindanao in ${fmtD(pass('davao')-dep)}, through a typhoon, with one stop to shelter. Every person carried out, every crate carried in, while the planes and the ferries waited for the storm to pass.`,
    on(){SND.close();SND.mix({rail:0,wind:0,rain:0,crowd:0,inside:0,slow:1})},up(f){mapTo([117.0,127.4,5.0,19.0],0);STORM.ll=[lerp(122.2,119.8,f),lerp(11.6,12.0,f)];STORM.r=lerp(1,.8,f);SIM.t=pass('davao')-20+f*40}}];
- /* How it runs: eight steps at your own pace, after the San Francisco cable car guides. Each step sets up a view, points at what it explains
-    with short sentence labels (map anchors in map units, 3D anchors in metres), and gives one big figure. g: [text, anchor(), from, to] */
+ /* The opening, in three chapters, after the San Francisco cable car guides: How it runs (ten steps at your own pace, from the train),
+    then the typhoon story (the scenes above, timed), then Build-out (seven steps on the map). One tap anywhere moves on.
+    Paced steps set up a view, point at what they explain with short sentence labels (map anchors in map units, 3D anchors in metres)
+    and give one big figure. g: [text, anchor(), from, to] */
  const sN=id=>{const n=NET.byId[id];return n?[n.x,n.y]:null};
  const sX=id=>{const a=NET.legs.filter(l=>l.x===id),l=a[Math.floor(a.length/2)];return l?[(l.a.x+l.b.x)/2,(l.a.y+l.b.y)/2]:null};
  const xT=id=>{const k=xLen(id),n=XS[id][0],l=k<10?k.toFixed(1)+' km':fmtK(k);return /tunnel|bridge/i.test(n)?`${n}, ${l}`:`${n}: ${XS[id][1]==='T'?'tunnel':'bridge'}, ${l}`};
  const tail=()=>{const c=T3&&T3.cars[T3.cars.length-1];return c&&c.k==='pod'?c:null};
  const podAt=(dy)=>{const c=tail();return c&&[c.g.position.x+c.L/2,c.fl+dy,c.g.position.z]};
- const gap=()=>{const c=tail();return c&&[c.x0+c.L+.45,c.fl+2.6,0]};
+ const gap=(y)=>{const c=tail();return c&&[c.x0+c.L+.45,y==null?c.fl+2.6:y,0]};
  const post=()=>{const T=T3;if(!T)return null;const P=T.world.posts,tx=T.ctl.target.x;let b=null,bd=1e9;for(let j=0;j<P.n;j++){const x=((j*250-P.s)%2000+2000)%2000-1150;const d=tx+6-x;if(d>=0&&d<bd){bd=d;b=x}}return b==null?null:[b+.36,2.4,P.z]};// the nearest post in front of the camera
  const field=o=>tr(Object.assign({env:'fields',tod:'day',wx:'clear',moving:true,style:'render'},o));
+ const stg=k=>{XST=k;scene3()};
+ const SWX=JSW,XT=XX;// the junction's switch, and where the section drawings stand
  const GD=[
+  {m:'train',d:6,s:[0,1,0],h:'It never stops',p:'From one end of the Philippines to the other, the express keeps its speed. It drives itself, with a driver in the cab to supervise. Cars come and go while it runs, never at a stop.',
+   f:()=>[S.v+' km/h','all the way, as set in the panel'],
+   g:[['The train drives itself; a driver supervises from the cab',()=>{const c=carOf('lead');return c&&[c.x0+22,c.fl+2.5,0]}],['Gold stripe: a train of the central spine',()=>{const c=carOf('first');return c&&[c.x0+13,c.fl+1.2,1.75]},.25]],
+   on(){field();view3('q3',true)},up(f){cam([40,9.5,15],[6,1.4,0],[28,8,18],[-12,1.2,0],f)}},
+  {m:'train',d:5,s:[0,1,0],h:'The track, cut away',p:'The train runs on a concrete slab with no ballast to fly up at speed. Power comes from a covered rail at ground level, so there are no overhead wires for a typhoon to tear down, and a fibre in the slab feels anything that lands on the line.',
+   f:()=>['0','overhead wires on the whole line'],
+   g:[['Cut away here',()=>[XT+14,-1.9,3.4]],['Covered power rail; a shoe on the bogie slides beneath the cover',()=>[XT+14,.1,1.72],.15],['Sensing fibre in the slab',()=>[XT+14,-.42,-1.9],.3],['Drain under the slab',()=>[XT+14,-1.25,0],.45]],
+   on(){field({moving:false});stg('track')},up(f){cam([XT+33,6.5,13],[XT+11,-1.3,.4],[XT+29,5,10.5],[XT+11.5,-1.2,.4],f,innerWidth>860)}},
+  {m:'train',d:9,s:[0,1,0],h:'Slip off at speed',p:'Before its station the last pod lets go, drops back and brakes alone onto a side track, then rolls into the platform. The express never slows down.',
+   f:()=>{const v=S.v/3.6;return[(v*v/1.4/1000).toFixed(1)+' km','for a pod to brake to a stop from full speed']},a:'Watch again',
+   g:[['The pod lets go here',gap,0,.4],['It drops back and brakes alone',()=>podAt(3),.3,.75],['Onto the side track, beside the line',()=>podAt(3),.62,.97]],
+   on(){field();if(tail())demo('slip');else view3('pods',true)},up(){}},
+  {m:'train',d:12,s:[0,1,0],h:'Latch on at speed',p:'A catch-up pod waits on a side track several kilometres long. As the express nears, it runs up to the same speed beside it, crosses over behind, and closes the last metres slowly until the couplers meet: the jaws lock, and power and data connect.',
+   f:()=>[Math.round(latchMin()*60)+' s','for a pod to run up to the express’s speed'],a:'Watch again',
+   g:[['A pod runs up on its own track',()=>podAt(3),0,.36],['It crosses over behind the last car',()=>podAt(3),.36,.66],['Coupler, cut away: the jaws lock, power and data connect',()=>[XT,1.3,-200],.9,1]],
+   on(){field();if(tail())demo('latch');else view3('pods',true)},
+   up(f){if(f<.8||!tail())return;once('cpl',f,.8,()=>{demoEnd();stg('cpl')});const k=(f-.8)/.2;T3.x.cpR.position.x=lerp(2.4,0,ease(k));cam([XT+7,4.6,-200+12],[XT,-.2,-200],[XT+3.4,3.3,-200+8.4],[XT,-.35,-200],k,1)}},
+  {m:'train',d:16,s:[0,1,0],h:'The train splits on the move',p:'At Maasin the express divides without stopping. The blue cars for Leyte and Samar let go and take the branch, which drops and dives under the main line, so neither train ever crosses the other’s path. Gold carries on south.',
+   f:()=>['2 junctions','both passed at full speed, Maasin and Bongabong'],a:'Watch again',
+   g:[['Blue cars let go here',()=>[SWX,2.2,0],.05],['Gold stays on top',()=>[SWX+380,.9,0],.3],['The branch dives underneath',()=>[SWX+340,-5,0],.5],['Out to Leyte and Samar',()=>[SWX+560,-6.5,-31],.72]],
+   on(){field({moving:false});stg('jct');jctStart()},up(f){cam([SWX+300,38,-120],[SWX+210,-4,0],[SWX+470,26,-92],[SWX+372,-5,-4],f)}},
   {m:'map',d:6,s:[0,1,0],h:'One line through the islands',p:()=>`The express runs ${fmtK(P0().K)} from Clark in Luzon to Davao in Mindanao. A branch goes east to Leyte and Samar, another west to Palawan. Bridges cross the short straits, tunnels the wide ones.`,
    f:()=>[fmtK(lineLen('C')+lineLen('E')+lineLen('W')),'of line, on three lines'],
    g:[['Clark: the northern end',()=>sN('clark')],['Davao: the southern end',()=>sN('davao')],['Blue: the branch to Leyte and Samar',()=>sN('catbalogan')],['Green: the branch to Palawan',()=>sN('taytay')]],
    on(){},up(f){mapTo(MVIEWS.arch[1],0);SIM.t=dep+50+f*30}},
-  {m:'train',d:6,s:[0,1,0],h:'It never stops',p:'From one end to the other the express keeps its speed. It drives itself, with a driver in the cab to supervise, and takes its power from a covered rail at ground level: no overhead wires for a typhoon to tear down.',
-   f:()=>[S.v+' km/h','all the way, as set in the panel'],
-   g:[['The train drives itself; a driver supervises from the cab',()=>{const c=carOf('lead');return c&&[c.x0+22,c.fl+2.5,0]}],['Power from a covered rail at ground level',()=>[T3.ctl.target.x+4,.1,1.75],.3]],
-   on(){field();view3('q3',true)},up(f){cam([40,9.5,15],[6,1.4,0],[28,8,18],[-12,1.2,0],f)}},
-  {m:'train',d:9,s:[0,1,0],h:'Slip off at speed',p:'Before its station the last pod lets go, drops back and brakes alone onto a side track, then rolls into the platform. The express never slows down.',
-   f:()=>{const v=S.v/3.6;return[(v*v/1.4/1000).toFixed(1)+' km','for a pod to brake to a stop from full speed']},a:'Watch again',
-   g:[['The pod lets go here',gap,0,.4],['It drops back and brakes alone',()=>podAt(3),.3,.75],['Onto the side track, beside the line',()=>podAt(3),.62,.97]],
-   on(){field();demoEnd();if(tail())demo('slip');else view3('pods',true)},up(){}},
-  {m:'train',d:11,s:[0,1,0],h:'Latch on at speed',p:'A catch-up pod waits on a side track several kilometres long. As the express nears, it runs up to the same speed beside it, crosses over behind, and closes the last metres slowly until the couplers meet.',
-   f:()=>[Math.round(latchMin()*60)+' s','for a pod to run up to the express’s speed'],a:'Watch again',
-   g:[['A pod runs up on its own track',()=>podAt(3),0,.42],['It crosses over behind the last car',()=>podAt(3),.42,.78],['Latched on: one train again',gap,.86,1]],
-   on(){field();demoEnd();if(tail())demo('latch');else view3('pods',true)},up(){}},
-  {m:'map',d:14,s:[0,1,0],h:'The train splits on the move',p:'At the junctions the express divides without stopping. At Maasin the blue cars for Leyte and Samar let go and swing north-east while the gold train carries on south; at Bongabong the green cars for Palawan do the same.',
-   f:()=>['2 junctions','both passed at full speed'],
-   g:[['Maasin: the blue cars let go here',()=>sN('maasin')],['Blue runs on to Tacloban and Samar',()=>sN('ormoc')],['Gold carries on to Mindanao',()=>sN('surigao')]],
-   on(){},up(f){mapTo([123.4,126.2,7.8,11.3],0);SIM.t=pass('maasin')-14+f*40}},
-  {m:'map',d:8,s:[0,1,0],h:'Under the sea, over the straits',p:'Short, shallow straits get low bridges. Deep water, busy shipping lanes and protected seas get tunnels, so ships and storms pass overhead. The deepest runs about 550 m under the Semirara Sea.',
+  {m:'map',d:8,s:[0,1,0],h:'Under the sea, over the straits',p:'Short, shallow straits get low bridges. Deep water, busy shipping lanes and protected seas get tunnels, so ships and storms pass overhead. Every crossing is marked on the map with its length.',
    f:()=>{let k=0;for(const id in XS)if(XS[id][1]==='T')k+=xLen(id);return[fmtK(k),'of the line under the sea']},
    g:['verde','semirara','guimaras','surigao'].map(id=>[xT(id),()=>sX(id)]),
    on(){},up(f){mapTo([119.4,126.9,6.9,14.4],0);SIM.t=dep+140+f*30}},
-  {m:'train',d:7,s:[0,1,0],h:'The line watches itself',p:'The whole line is fenced, with no level crossings. Cameras and radar on low posts every 250 m look along the track both ways, and a fibre in the slab feels anything that lands on it, so the block ahead closes long before the train could see the trouble.',
+  {m:'train',d:6,s:[0,1,0],h:'Inside a tunnel, cut away',p:'The deep crossings run in two bores, one each way, with a smaller service tunnel between them. Doors every 250 m lead into it, so there is always a way out that isn’t the track. The deepest, under the Semirara Sea, lies about 550 m down.',
+   f:()=>['≈ 550 m','under the surface at the deepest crossing'],
+   g:[['Cut away here',()=>[XT+30,-13.6,200-22]],['One bore each way',()=>[XT+30,5.8,200+9],.1],['The service tunnel: the way out, with doors every 250 m',()=>[XT+30,1,200],.25],['Sea floor; about 550 m of water above (not to scale)',()=>[XT+30,15.2,200-12],.4]],
+   on(){field({moving:false});stg('tunnel')},up(f){cam([XT+140,12,200+40],[XT+30,-9,200],[XT+128,8,200+24],[XT+30,-10,200],f,innerWidth>860)}},
+  {m:'train',d:7,s:[0,1,0],h:'The line watches itself',p:'The whole line is fenced, with no level crossings. Cameras and radar on low posts every 250 m look along the track both ways, and the fibre in the slab feels anything that lands on it, so the block ahead closes long before the train could see the trouble.',
    f:()=>[$('wPosts').textContent,'camera and radar posts along the line'],a:'Watch it stop for a fallen tree',act(){stop();setTimeout(obstacle,80)},
-   g:[['Cameras and radar every 250 m',post],['A fence on both sides',()=>[T3.ctl.target.x-12,1,-5.6],.2],['A fibre in the slab feels what falls on it',()=>[T3.ctl.target.x+6,-.2,-1.4],.4]],
+   g:[['Cameras and radar every 250 m',post],['A fence on both sides',()=>[T3.ctl.target.x-12,1,-5.6],.2],['The fibre in the slab feels what falls on it',()=>[T3.ctl.target.x+6,-.2,-1.4],.4]],
    on(){field({moving:false});view3('q3',true);T3.world.posts.s=120/* a post just ahead, at x = -20 */},up(f){cam([30,9,-17],[4,.8,-1.5],[18,8,-19],[-8,.8,-1.5],f)}},
   {m:'map',d:10,s:[1,0,1],h:'In a typhoon, the lifeline',p:'When flights and ferries stop, every stripe turns orange. Seats fold into bunks, pods carry supplies in and people out, and storm-shelter stations hold the express while the eye passes.',
-   f:()=>['3,000','people sheltered on Maasin’s deck, above the surge'],a:'Play the typhoon story',act(){stop();setTimeout(()=>start(),80)},
+   f:()=>['3,000','people sheltered on Maasin’s deck, above the surge'],next:'Tap to watch it happen',
    g:[['Maasin: the express shelters inside',()=>sN('maasin')],['Tacloban: where Haiyan’s surge came ashore',()=>sN('tacloban')],['Squares are storm-shelter stations',()=>sN('calbayog')]],
    on(){STORM.r=1.1},up(f){mapTo([122.2,127.8,8.6,13.4],0);STORM.ll=[lerp(127.4,126.4,f),lerp(10.6,10.9,f)];SIM.t=dep+300+f*30}}];
- let SET=SH,GL=[],gv=null;
+ /* Build-out: the line in six planned phases, the map recoloured at each */
+ const kmTo=n=>{let k=0;for(const lg of NET.legs)if(legPh(lg)<=n)k+=lg.km;return k},kmAll=()=>kmTo(9);
+ const ph=(n,h,p,box,g)=>({m:'map',d:4,s:[0,1,0],h,p,f:()=>[fmtK(kmTo(n)),`built of ${fmtK(kmAll())}`],g,on(){buildPhase(n)},up(f){mapTo(box,0)}});
+ const GB=[
+  ph(1,'Phase 1: the Luzon trunk','It starts where most people already are: Clark, Manila and down to Batangas. Under Manila the line runs in a sealed box, and the first storm-shelter stations open.',[119.6,122.4,13.0,15.7],
+   [['Clark: the northern end',()=>sN('clark')],['Manila: under the city in a sealed box',()=>sN('manila')],['Batangas: the last stop on Luzon',()=>sN('batangas')]]),
+  ph(2,'Phase 2: across to Mindoro and Panay','The first two sea crossings: a tunnel under the Verde Island Passage to Mindoro, then the long Semirara tunnels to Panay and down to Iloilo.',[119.4,123.6,10.2,14.2],
+   [[xT('verde'),()=>sX('verde')],[xT('semirara'),()=>sX('semirara')],['Iloilo: Panay’s city',()=>sN('iloilo')]]),
+  ph(3,'Phase 3: Negros, Cebu and Bohol','The Visayan straits: a long low bridge to Negros, a deep tunnel under the Tañon Strait, and on under the sea from Mactan to Bohol. Cebu becomes the switchboard of the Visayas.',[121.9,125.0,9.3,11.4],
+   [[xT('guimaras'),()=>sX('guimaras')],[xT('tanon'),()=>sX('tanon')],['Cebu: pods latch on north and south all day',()=>sN('cebu')]]),
+  ph(4,'Phase 4: on to Mindanao','From Bohol to Southern Leyte, across the Panaon Strait, and under the Surigao Strait into Mindanao, south of the typhoon belt, all the way to Davao.',[123.0,126.6,6.6,10.9],
+   [[xT('surigao'),()=>sX('surigao')],['Davao: the southern end',()=>sN('davao')]]),
+  ph(5,'Phase 5: the eastern branch','From Maasin north through Leyte and over the San Juanico Strait to Samar: the coast Haiyan hit hardest, and the one that needs the line most in a storm.',[123.6,126.0,9.8,12.8],
+   [['Maasin: the eastern junction',()=>sN('maasin')],['Tacloban',()=>sN('tacloban')],['Allen: the eastern end',()=>sN('allen')]]),
+  ph(6,'Phase 6: the western branch','From Bongabong across Mindoro, under the Mindoro Strait to the Calamian Islands and down Palawan to Puerto Princesa: the longest tunnels last.',[117.9,122.4,9.2,13.4],
+   [['Bongabong: the western junction',()=>sN('bongabong')],[xT('mindoro'),()=>sX('mindoro')],['Puerto Princesa: the western end',()=>sN('pp')]]),
+  {m:'map',d:4,s:[0,1,0],h:'Rescue-ready',p:'With every phase built, no island on the line is more than a few hours from the others, and every storm-shelter station can hold a train and an evacuation centre through the worst of a typhoon.',
+   f:()=>[String(STN.filter(id=>ST[id][6].includes('s')).length),'storm-shelter stations along the line'],next:'Tap to explore on your own',
+   g:[['Maasin',()=>sN('maasin')],['Ormoc',()=>sN('ormoc')],['Caticlan',()=>sN('caticlan')],['Coron',()=>sN('coron')]],
+   on(){buildPhase(9)},up(){mapTo(MVIEWS.arch[1],0)}}];
+ const CH=[['How it runs',GD,1],['The typhoon',SH,0],['Build-out',GB,1]];
+ let SET=SH,GL=[],gv=null,ci=1,chain=false;
  function glab(s){const box=$('glabs');box.innerHTML='';GL=(s.g||[]).map(([t,a,f0,f1])=>{const el=document.createElement('div');el.className='gl';el.innerHTML='<i></i><span></span>';el.lastChild.textContent=t;box.append(el);return{el,a,f0:f0||0,f1:f1==null?1:f1}})}
- function glUpd(f){if(!GL.length)return;const w=stage.clientWidth,h=stage.clientHeight,top=window.innerWidth<=860?58:72,bot=$('cap').offsetTop-6,tm=document.body.classList.contains('m-train');
+ function glUpd(f){if(!GL.length)return;const w=stage.clientWidth,h=stage.clientHeight,top=(chain?44:0)+(window.innerWidth<=860?58:72),bot=$('cap').offsetTop-6,tm=document.body.classList.contains('m-train');
   if(tm&&!gv&&window.THREE)gv=new THREE.Vector3();
-  const placed=[];GL.forEach((g,j)=>{let p=null,x=0,y=0;try{p=g.a()}catch(e){}let ok=!!p&&f>=g.f0+j*.06&&f<=g.f1+(g.f1>=1?1:0);
+  const placed=[];GL.forEach((g,j)=>{let p=null,x=0,y=0;try{p=g.a()}catch(e){}let ok=!!p&&f>=Math.min(1,g.f0+j*.06)&&f<=g.f1+(g.f1>=1?1:0);
    if(ok){if(p.length===3){if(!tm||!gv){ok=false}else{gv.set(p[0],p[1],p[2]).project(T3.cam);ok=gv.z<1;x=(gv.x+1)/2*w;y=(1-gv.y)/2*h}}else{[x,y]=m2s(p[0],p[1])}}
    ok=ok&&x>8&&x<w-8&&y>top+50&&y<bot;
    // a label that would cover one already placed tries the other side, then waits its turn
    if(ok){const sp=g.el.lastChild,sw=sp.offsetWidth,sh=sp.offsetHeight,lift=parseFloat(getComputedStyle(sp).bottom)||28,b0=y-lift,t0=b0-sh;let side=x>w*.58?'l':'r',fit=false;
     for(const sd of[side,side==='l'?'r':'l']){const l0=sd==='r'?x-10:x+10-sw,r0=l0+sw;if(l0<2||r0>w-2)continue;if(!placed.some(q=>l0<q[2]&&r0>q[0]&&t0<q[3]&&b0>q[1])){side=sd;fit=true;placed.push([l0,t0,r0,b0]);break}}ok=fit;if(ok)g.el.classList.toggle('l',side==='l')}
    g.el.classList.toggle('on',ok);if(ok)g.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`})}
- function show(n){demoEnd();i=cl(n,0,SET.length-1);const s=SET[i];t0=performance.now();paused=false;held=false;fx={};$('sPlay').textContent='Pause';
-  const m=s.m==='train';if(m&&!init3D()){if(G){stop();return}next();return}
+ // undo whatever a step set up: a demo, the junction run, the coupler, a section drawing, a cutaway style
+ function clean(){demoEnd();jctEnd();cplOff();if(XST){XST=null;scene3()}if(V.style!=='render'&&on){V.style='render';vis3()}}
+ function show(n){clean();i=cl(n,0,SET.length-1);const s=SET[i];t0=performance.now();paused=false;held=false;fx={};$('sPlay').textContent='Pause';
+  const m=s.m==='train';if(m&&!init3D()){if(G){next();return}next();return}
   const [r,a,sto]=s.s;if(!!V.rescue!==!!r)setRescue(!!r);AIR=!!a;STORM.on=!!sto;status();if(T3&&m){T3.res=r?1:0;applyRes(T3,true)}
   document.body.classList.toggle('m-train',m);if(m){T3.build();resize()}MAPDIRTY=true;
-  s.on();$('capT').textContent=G?`How it runs · ${i+1} of ${SET.length}`:s.t();$('capH').textContent=s.h;$('capP').textContent=typeof s.p==='function'?s.p():s.p;
+  s.on();$('capT').textContent=G?`${CH[ci][0]} · ${i+1} of ${SET.length}`:s.t();$('capH').textContent=s.h;$('capP').textContent=typeof s.p==='function'?s.p():s.p;
+  const b=$('sAct');b.classList.toggle('has',!!(G&&s.a));
   if(G){const fg=s.f();$('capF').innerHTML='<b></b><span></span>';$('capF').firstChild.textContent=fg[0];$('capF').lastChild.textContent=fg[1];$('sNum').textContent=`${i+1} / ${SET.length}`;
-   const b=$('sAct');b.classList.toggle('has',!!s.a);b.textContent=s.a||'';b.onclick=()=>s.act?s.act():show(i);$('sNext').setAttribute('aria-label',i<SET.length-1?'Next step':'Finish');glab(s);glUpd(0)}
+   b.textContent=s.a||'';b.onclick=()=>s.act?s.act():show(i);$('sNext').setAttribute('aria-label',i<SET.length-1?'Next step':'Next chapter');glab(s);glUpd(0)}
+  $('capN').textContent=G?(s.next||(TOUCH?'Tap anywhere to continue':'Click anywhere or press → to continue')):'';
+  if(chain)document.querySelectorAll('#chtabs button').forEach((t,j)=>t.classList.toggle('on',j===ci));
   const c=$('cap');if(!RM&&c.animate)c.animate([{opacity:0,transform:'translate(-50%,10px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:700,easing:'ease-out'})}
- function next(){if(i<SET.length-1)show(i+1);else stop()}
+ // move to a chapter without handing the page back in between
+ function chapter(n){clean();G=false;lift();if(ci===2&&n!==2)buildPhase(null);ci=n;SET=CH[n][1];G=!!CH[n][2];GL=[];$('glabs').innerHTML='';$('capF').textContent='';document.body.classList.toggle('guided',G);document.body.classList.toggle('build',n===2);
+  $('sExit').querySelector('.deskw').textContent=chain?'Leave the opening':G?'Leave the tour':'Leave the story';
+  if(G)need3D().then(()=>show(0),()=>show(0));else begin(V.sound!==false)}
+ function next(){if(i<SET.length-1)show(i+1);else if(chain&&ci<CH.length-1)chapter(ci+1);else{if(chain)try{localStorage.setItem('durchfahrtTour','1')}catch(e){}stop()}}
  function begin(snd){$('sAsk').style.display='none';SND.set(snd);V.sound=snd;need3D().then(()=>show(0),()=>show(0))}
- function start(kind){if(on)return;on=true;G=kind==='guide';SET=G?GD:SH;document.body.classList.toggle('guided',G);$('sExit').querySelector('.deskw').textContent=G?'Leave the tour':'Leave the story';$('tour').style.display='none';document.querySelector('aside').inert=true;saved={V:Object.assign({},V),t:SIM.t,vb:Object.assign({},VB)};closeCard();closePops();RIDE=null;V.reach=0;drawReach();
+ function start(kind){if(on)return;on=true;chain=kind==='opening';document.body.classList.toggle('chain',chain);$('tour').style.display='none';document.querySelector('aside').inert=true;saved={V:Object.assign({},V),t:SIM.t,vb:Object.assign({},VB)};closeCard();closePops();RIDE=null;V.reach=0;drawReach();V.xings=true;
   let k=Math.ceil((1440+330)/S.hw);while(!serves('batangas',k))k++;K=k;dep=k*S.hw;
   document.body.classList.add('story');document.body.classList.remove('present');mapTo([119.9,122.3,13.3,15.6],0);SIM.t=dep-6;$('capT').textContent='';$('capH').textContent='';$('capP').textContent='';
-  if(G){$('capF').textContent='';need3D().then(()=>show(0),()=>show(0))}else begin(V.sound!==false)}
- function stop(){if(!on)return;on=false;demoEnd();G=false;SET=SH;GL=[];$('glabs').innerHTML='';document.body.classList.remove('guided');document.querySelector('aside').inert=false;document.body.classList.remove('story');$('sAsk').style.display='none';STORM.on=false;SND.set(false);const sv=saved.V,snd=V.sound;Object.assign(V,sv);V.sound=snd;setRescue(sv.rescue);AIR=!sv.rescue;status();SIM.t=saved.t;
-  if(T3){T3.res=V.rescue?1:0;applyRes(T3,true);scene3()}setMode(sv.mode);setVB(saved.vb);if(V.mode==='train')view3(V.tview==='walk'?'q3':V.tview,true);chips();save();try{if(!localStorage.getItem('durchfahrtTour'))setTimeout(()=>tour(0),600)}catch(e){}}
+  chapter(chain?0:kind==='guide'?0:kind==='build'?2:1)}
+ function stop(){if(!on)return;clean();on=false;lift();buildPhase(null);G=false;chain=false;SET=SH;GL=[];$('glabs').innerHTML='';document.body.classList.remove('guided','chain','build');document.querySelector('aside').inert=false;document.body.classList.remove('story');$('sAsk').style.display='none';STORM.on=false;SND.set(false);const sv=saved.V,snd=V.sound;Object.assign(V,sv);V.sound=snd;setRescue(sv.rescue);AIR=!sv.rescue;status();SIM.t=saved.t;
+  if(T3){T3.res=V.rescue?1:0;applyRes(T3,true);vis3();scene3()}setMode(sv.mode);setVB(saved.vb);if(V.mode==='train')view3(V.tview==='walk'?'q3':V.tview,true);chips();save();try{if(!localStorage.getItem('durchfahrtTour'))setTimeout(()=>tour(0),600)}catch(e){}}
  function tick(){if(!on||$('sAsk').style.display==='flex')return;const s=SET[i];const el=performance.now()-t0;const f=paused?pauseAt:Math.min(1,el/(s.d*1000));if(!paused)pauseAt=f;
-  // the guided tour holds on each step once its move is done, and hands the view back to you
-  if(G){if(!held){s.up(f);if(f>=1)held=true}glUpd(f);$('sProg').style.width=((i+1)/SET.length*100).toFixed(1)+'%';return}
+  // a paced step holds once its move is done, and hands the view back to you
+  if(G){if(!held){s.up(f);if(f>=1)held=true}lift();glUpd(f);$('sProg').style.width=((i+1)/SET.length*100).toFixed(1)+'%';return}
   s.up(f);SND.gust(performance.now()/1000);
   $('sProg').style.width=((i+f)/SET.length*100).toFixed(1)+'%';if(f>=1&&!paused)next()}
- $('sPrev').onclick=()=>show(i-1);$('sNext').onclick=()=>next();$('sExit').onclick=()=>stop();
+ // on a phone the card covers the lower half, so a paced 3D step draws its picture shifted up by half the card
+ function lift(){const T=T3;if(!T)return;const W=stage.clientWidth,H=stage.clientHeight,want=on&&G&&innerWidth<=860&&document.body.classList.contains('m-train')?Math.round($('cap').offsetHeight*.5):0;
+  if(want===(T._lift||0))return;T._lift=want;if(want)T.cam.setViewOffset(W,H,0,want,W,H);else T.cam.clearViewOffset();T.dirty=true}
+ function tap(){if(!on||$('sAsk').style.display==='flex')return;next()}
+ $('sPrev').onclick=()=>{if(i>0)show(i-1);else if(chain&&ci>0)chapter(ci-1)};$('sNext').onclick=()=>next();$('sExit').onclick=()=>stop();
+ document.querySelectorAll('#chtabs button').forEach((t,j)=>t.onclick=()=>{if(on)chapter(j)});
  $('sPlay').onclick=()=>{if(paused){paused=false;t0=performance.now()-pauseAt*SET[i].d*1000;$('sPlay').textContent='Pause'}else{paused=true;$('sPlay').textContent='Play'}};
  $('sSnd').onclick=()=>{V.sound=!SND.on;SND.set(V.sound);try{const v=JSON.parse(localStorage.getItem(VK)||'{}');v.sound=V.sound;localStorage.setItem(VK,JSON.stringify(v))}catch(e){}};$('sYes').onclick=()=>begin(true);$('sNo').onclick=()=>begin(false);
- return{start,stop,tick,drawX,hides:D=>D.leaf==='clark'&&D.k===K,get on(){return on}}})();
+ return{start,stop,tick,tap,next,prev:()=>$('sPrev').onclick(),drawX,hides:D=>D.leaf==='clark'&&D.k===K,get on(){return on}}})();
 
 /* ===== Tour ===== */
 const TOUR=[['The map is the home view','Gold is the central spine, blue the eastern branch to Leyte and Samar, green the western branch to Palawan. Squares are storm-shelter stations. Drag and pinch to move.'],
@@ -1513,9 +1672,15 @@ function tour(n){const t=$('tour');if(n>=TOUR.length){t.style.display='none';try
 
 /* ===== Running it ===== */
 function resize(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;MAPDIRTY=true;if(T3)T3.dirty=true;sizeTc();if(VB.w){const cx=VB.x+VB.w/2,cy=VB.y+VB.h/2,h=VB.w*H/W;setVB({x:cx-VB.w/2,y:cy-h/2,w:VB.w,h})}
- if(T3){T3.R.setSize(W,H,false);T3.cam.aspect=W/H;T3.cam.fov=W/H<.8?58:42;T3.cam.updateProjectionMatrix()}}
+ if(T3){T3._lift=-1;T3.R.setSize(W,H,false);T3.cam.aspect=W/H;T3.cam.fov=W/H<.8?58:42;T3.cam.updateProjectionMatrix()}}
 addEventListener('resize',()=>{resize();chips()});
 $('pexit').onclick=()=>{document.body.classList.remove('present');resize()};
+// in the opening, a tap or click anywhere on the stage that isn't a drag moves on; it doesn't reach the map or the train below
+{let pd=null;const skip=e=>e.target.closest('.chip,.btn,.sctl,.chtabs,.card,.sask,.stu-fs,button,a,select,input');
+ stage.addEventListener('pointerdown',e=>{pd=story.on&&!skip(e)?{x:e.clientX,y:e.clientY,t:performance.now()}:null},true);
+ stage.addEventListener('pointerup',e=>{const q=pd;pd=null;if(!q||!story.on)return;if(Math.hypot(e.clientX-q.x,e.clientY-q.y)<6&&performance.now()-q.t<450)story.tap()},true);
+ stage.addEventListener('click',e=>{if(story.on&&!skip(e)){e.stopPropagation();e.preventDefault()}},true)}
+addEventListener('keydown',e=>{if(story.on&&!e.target.closest('input,select,textarea')){if(e.key==='ArrowRight'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();story.next();return}if(e.key==='ArrowLeft'){e.preventDefault();story.prev();return}}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(story.on)story.stop();document.body.classList.remove('present');closeCard();closePops();resize()}});
 $('undo').onclick=()=>{if(!HIST.length)return;S=JSON.parse(HIST.pop());$('undo').disabled=!HIST.length;changed(true)};$('undo').disabled=true;
 $('reset').onclick=()=>{push();S=Object.assign({},DEF);changed(true)};
@@ -1543,7 +1708,7 @@ function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.
    if(st&&!RM&&Math.random()<dt*.12){T.hemi.intensity+=2.5;setTimeout(()=>scene3(),90)}}
   W.tunL.intensity=W.tun.visible?1.2:0;
   if(W.stn.visible){const u=W.stn.userData,c=T.cam.position;u.wP.visible=c.z<20;u.wN.visible=c.z>-20;u.roof.visible=c.y<18}
-  if(DEMO)demoStep(now);
+  if(DEMO)demoStep(now);if(JCT)jctStep(now);
   if(W.tun.visible){const o=new THREE.Object3D();W.rings.__s=(W.rings.__s||0)+dx;for(let i=0;i<48;i++){const x=((i*30-W.rings.__s)%1440+1440)%1440-1000;o.position.set(x,2.2,0);o.rotation.set(0,Math.PI/2,0);o.updateMatrix();W.rings.setMatrixAt(i,o.matrix)}W.rings.instanceMatrix.needsUpdate=true}
   T.sun.target.position.copy(T.ctl.target);T.sun.position.copy(T.ctl.target).add(tmpV.copy(T.sun.position).sub(T.sun.target.position).normalize().multiplyScalar(300));
   if(TW){const f=Math.min(1,(now-TW.s)/TW.d),e=ease(f);T.cam.position.lerpVectors(TW.p0,TW.p,e);T.ctl.target.lerpVectors(TW.t0,TW.t,e);if(f>=1)TW=null}
@@ -1552,7 +1717,7 @@ function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.
   if(T.labels.length&&V.lab&&!WALKING&&!story.on&&V.tview!=='hall'&&V.tview!=='platform'){const w=stage.clientWidth,h=stage.clientHeight,placed=[];const ls=T.labels.map(l=>{tmpV.copy(l.p).project(T.cam);return{l,x:(tmpV.x+1)/2*w,y:(1-tmpV.y)/2*h,z:tmpV.z,d:T.cam.position.distanceTo(l.p)}}).sort((a,b)=>a.d-b.d);
    for(const q of ls){let vis=q.z<1&&q.x>-40&&q.x<w+40&&q.y>0&&q.y<h;if(vis)for(const p of placed)if(Math.abs(p.x-q.x)<(p.l.w+q.l.w)/2&&Math.abs(p.y-q.y)<22){vis=false;break}if(vis)placed.push(q);q.l.el.style.display=vis?'block':'none';if(vis)q.l.el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translate(-50%,-50%)`}}
   else for(const l of T.labels)l.el.style.display='none';
-  const busy=V.moving||TW||FLY||DEMO||OBS||W.rain.m.visible||story.on||Math.abs(T.res-(V.rescue?1:0))>.001||T.dirty;if(busy){render3();T.dirty=false}}}
+  const busy=V.moving||TW||FLY||DEMO||OBS||JCT||W.rain.m.visible||story.on||Math.abs(T.res-(V.rescue?1:0))>.001||T.dirty;if(busy){render3();T.dirty=false}}}
 
 /* ===== Start ===== */
 buildMap();buildPanel();sizeTc();
@@ -1562,7 +1727,10 @@ jSync();sync();chips();status();
 setMode('map');
 requestAnimationFrame(()=>{resize();setVB(fitBox(MVIEWS[V.view][1]));drawReach()});
 loop();
-{const ld=$('load');ld.classList.add('ready');$('loadMsg').textContent=(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' to start the story';const go=()=>{if(ld.classList.contains('done'))return;ld.classList.add('done');story.start();setTimeout(()=>ld.remove(),1200)};/* the study opens on the story; the tap also lets the browser play its sound */ld.onclick=go;ld.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go()};setTimeout(()=>{if(document.contains(ld)&&!RM)ld.querySelector('.enter').textContent=(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' to start the story'},10)}
+{const ld=$('load'),msg=(TOUCH?'Tap':'Click')+' to begin';ld.classList.add('ready');$('loadMsg').textContent=msg;let going=false;
+ /* the study opens on the opening: How it runs from the train, then the typhoon story, then Build-out. It waits for the train, so the first thing you see is the train */
+ const go=()=>{if(going)return;going=true;ld.querySelector('.enter').textContent='Loading the train…';const run=()=>{ld.classList.add('done');story.start('opening');setTimeout(()=>ld.remove(),1200)};need3D().then(run,run)};
+ ld.onclick=e=>{e.stopPropagation();go()};ld.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go()}};setTimeout(()=>{if(document.contains(ld)&&!RM&&!going)ld.querySelector('.enter').textContent=msg},10)}
 setTimeout(()=>{const h=$('hint');if(h)h.style.opacity=0},9000);
 setTimeout(()=>{if(!window.THREE)need3D().catch(()=>{})},4000);// fetch the 3D engine once the map is up
 

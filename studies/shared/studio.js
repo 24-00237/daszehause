@@ -51,11 +51,12 @@ const REG={
   ['4e546439113ee2b0d1f6df4b992bb814a2e0ab64','sternweh/','28 Nov 2026','First critique: structure, heat, floods, circulation, light and views.'],
   ['0091cdaf87a42fc2f2b3cea55d37e29ff216c5e6','sternweh/','28 Nov 2026','Second critique: glass sizes, heat, light locks, the arrival and water.'],
   ['bacd6aafa1de728ebc3ce75245c2b8e32e0eeb44','sternweh/','28 Nov 2026','Third critique: a lighter lens, a clean sky, doors, fire and floods.']]},
- durchfahrt:{t:'Durchfahrt',plan:false,s:'durchfahrtS',v:'durchfahrtV',now:'Installs as a home-screen app.',rev:[
+ durchfahrt:{t:'Durchfahrt',plan:false,s:'durchfahrtS',v:'durchfahrtV',now:'Opens on the train, one tap per step: How it runs with cutaways and the junction, the typhoon story, then Build-out.',rev:[
   ['01a8167e8730fd676d24b05e7f5c6006a41e03ac','durchfahrt/','28 Nov 2026','First drawing: the network map, the journey timer, the 3D train and the typhoon story run.'],
   ['c5572c3f1e34fa08344fb01d183793eadd331bb0','durchfahrt/','28 Nov 2026','First critique: water-only crossings, slip order, the cab, the pods, a sectioned station and sound.'],
   ['17fb003fbd42898f89d0de72c891ec5d8c9b2e4d','durchfahrt/','28 Nov 2026','Second critique: a route true to the land, timer changes, orange stripes and the story express.'],
-  ['f452820b760112f0024bb395bea34b61573cd0c4','durchfahrt/','28 Nov 2026','Keeping the line clear, and the third critique: cab screens with real slip times.']]},
+  ['f452820b760112f0024bb395bea34b61573cd0c4','durchfahrt/','28 Nov 2026','Keeping the line clear, and the third critique: cab screens with real slip times.'],
+  ['60fdb4c1034701b82cdf3a79fe22fcbd65733bfe','studies/durchfahrt/','12 Dec 2026','Opened on the typhoon story; a first How it runs tour under Show.']]},
  endlich:{t:'Endlich',s:'endlichS',v:'endlichV',now:'The vines drawn as vines: real plants with trunks and grapes near the drive, a leafy canopy beyond, swaying in the wind.',rev:[
   ['8ab48468daffbe2f12c4a440315451af501de348','endlich/','11 Dec 2026','First drawing: the ring sunk into the vineyards by Lake Neusiedl, an embassy for each place, and the two drawn sheets.'],
   ['e690f43ad33b05209630720dd23d9e147ded8663','endlich/','11 Dec 2026','Warm afternoon light, wider windows, a planted roof, a limestone court and colonnade options.'],
