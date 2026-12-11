@@ -145,7 +145,7 @@ section.shut>:not(h2){display:none!important}section.shut{padding-bottom:0}
       <textarea id="code" spellcheck="false" aria-label="Design code"></textarea>
       <div class="bar" style="margin-top:8px"><button class="btn pri" id="copy" type="button">Copy code</button><button class="btn" id="loadC" type="button">Load</button></div>
       <p class="note" id="msg"></p></details>
-    <section><h2>About</h2><p class="why">Endlich is the estate plan by Andre Parrocho, made in December 2026 as the eighth of the Design Studies: the endgame, an estate to be inherited down the generations, where every journey ends. das Zuhause is re-sited here, half-sunk into the plain with its stair, glass core and cistern, and dressed in Leitha limestone, with a freestanding colonnade framing it from a terrace; Denkraum is in the ring, and Heimweg has its garage at the ring’s end. The other places each send a small, useful building: Bergruhe a sauna, Sternweh a stargazing pit, Geborgenheit an storm cellar, Fernweh a boathouse, Durchfahrt a slip pod. A chapel will come later; its plot is kept.</p><p class="note">It’s a design exploration, not a construction drawing. Areas, power, water and wine figures are rough estimates from the model’s shape. The estate sits on vineyard land outside the national park; the reed belt and the lake stay untouched. The model doesn’t check the structure, the ground water, planning rules or the protected landscape’s guidelines.</p><p class="note"><a href="https://24-00237.github.io/daszehause/zuhause/" style="color:inherit">das Zuhause</a> · <a href="https://24-00237.github.io/daszehause/heimweg/" style="color:inherit">Heimweg</a> · <a href="https://24-00237.github.io/daszehause/" style="color:inherit">All studies and models</a></p></section>
+    <section><h2>About</h2><p class="why">Endlich is the estate plan by Andre Parrocho, made in December 2026 as the eighth of the Design Studies: the endgame, an estate to be inherited down the generations, where every journey ends. das Zuhause is re-sited here at four times its size, sunk into the plain with its stair, glass core and cistern, and dressed in Leitha limestone, with a freestanding colonnade framing it from a terrace; Denkraum is in the ring, and Heimweg has its garage at the ring’s end. The other places each send a small, useful building: Bergruhe a sauna, Sternweh a stargazing pit, Geborgenheit an storm cellar, Fernweh a boathouse, Durchfahrt a slip pod. A chapel will come later; its plot is kept.</p><p class="note">It’s a design exploration, not a construction drawing. Areas, power, water and wine figures are rough estimates from the model’s shape. The estate sits on vineyard land outside the national park; the reed belt and the lake stay untouched. The model doesn’t check the structure, the ground water, planning rules or the protected landscape’s guidelines.</p><p class="note"><a href="https://24-00237.github.io/daszehause/zuhause/" style="color:inherit">das Zuhause</a> · <a href="https://24-00237.github.io/daszehause/heimweg/" style="color:inherit">Heimweg</a> · <a href="https://24-00237.github.io/daszehause/" style="color:inherit">All studies and models</a></p></section>
   </aside>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -266,22 +266,22 @@ if(o.steps!==false)for(const s of [-1,1]){const x0s=xr+ra+.1,x1s=xf-ra-.1,L=x1s-
 </script>
 <script>
 {
-const DEF={ring:64,sink:3.6,berm:5,open:72,cols:true,colN:5,pool:true,core:'glass',cis:6,chamber:true,chand:'crystal',mill:'#e9e0d0',oak:'#a57b52',gens:3,sauna:true,pit:true,cellar:true,boat:true,pod:true,drive:600,rowSp:2.5,pathSp:9,solar:60,roofPV:false,wind:true,batt:300,conc:'#b9b2a6'};
-const STUDIES={'Endlich · base':{},'First generation':{gens:1},'Six generations':{gens:6},'Wide ring':{ring:76,open:84},'Close ring':{ring:56,open:60},'Shallow':{sink:3,berm:4},'The long drive':{drive:900},'Smoke':{oak:'#7d5a3c',mill:'#d8cdbd'},'Pale concrete':{conc:'#cfc9bd'}};
+const DEF={ring:100,sink:3.6,berm:5,open:72,cols:true,colN:5,pool:true,core:'glass',cis:220,chamber:true,chand:'crystal',mill:'#e9e0d0',oak:'#a57b52',gens:3,sauna:true,pit:true,cellar:true,boat:true,pod:true,drive:600,rowSp:2.5,pathSp:9,solar:60,roofPV:false,wind:true,batt:300,conc:'#b9b2a6'};
+const STUDIES={'Endlich · base':{},'First generation':{gens:1},'Six generations':{gens:6},'Wide ring':{ring:116,open:84},'Close ring':{ring:94,open:62},'Shallow':{sink:3,berm:4},'The long drive':{drive:900},'Smoke':{oak:'#7d5a3c',mill:'#d8cdbd'},'Pale concrete':{conc:'#cfc9bd'}};
 const CTRL=[
- ['The ring','A ring of board-formed concrete sunk into the plain, with the dug earth banked behind it against the north-west wind. It opens to the east, toward the drive and the morning sun. The rooms in the ring look into the sunken court.',[{t:'r',k:'ring',l:'Sunken court across',min:56,max:80,st:1,u:'L'},{t:'r',k:'sink',l:'Sunk below the plain',min:3,max:4.2,st:.1,u:'L'},{t:'r',k:'berm',l:'Earth bank on the windward side',min:3,max:7,st:.25,u:'L'},{t:'r',k:'open',l:'Opening toward the drive',min:50,max:110,st:2,u:'X',x:'°'}]],
- ['das Zuhause','The residence, re-sited half-sunk in the middle of the court: the same wide stair, glass core and cistern, rebuilt for cold winters behind thick walls. Outside it is openly neoclassical in pale Leitha limestone, quarried round the lake: a rusticated base, pilasters with deep-set windows, a carved frieze, and a Doric portico where the stair meets the court. The arched colonnade stands apart, on a raised terrace at the head of the stair: from there the house sits in its middle arch.',[{t:'b',k:'cols',l:'Freestanding colonnade on a terrace'},{t:'r',k:'colN',l:'Arches in the colonnade',min:3,max:7,st:2,u:'X',x:''},{t:'b',k:'pool',l:'Reflecting pool on the axis'},{t:'o',k:'core',l:'The core',op:[['glass','Twin glass lifts'],['stone','Solid core']]},{t:'r',k:'cis',l:'Cistern depth below the house',min:4,max:9,st:.5,u:'L'},{t:'b',k:'chamber',l:'Glass chamber hung in the cistern'}]],
- ['Inside','Limestone outside, classical inside: panelled walls, coffered ceilings in the hallways and the three main halls (the entry, the living hall and the dining room), and chandeliers of silver and crystal. The entry hall rises two storeys. By day the light comes down the light wells and the glass core; the chandeliers come on at dusk.',[{t:'c',k:'mill',l:'Panelling',sw:[['#e9e0d0','Warm cream'],['#d8cdbd','Greige'],['#cfd3c6','Sage grey']]},{t:'c',k:'oak',l:'Oak floors',sw:[['#a57b52','Natural oak'],['#7d5a3c','Smoked oak'],['#c4a27a','Pale oak']]}]],
- ['Succession','An estate built to be inherited. Each generation adds a wing in the ring, a column of drawers in the archive hall, and a row of vines with its own first vintage.',[{t:'r',k:'gens',l:'Generations so far',min:1,max:6,st:1,u:'X',x:''}]],
+ ['The ring','A ring of board-formed concrete sunk into the plain, with the dug earth banked behind it against the north-west wind. It opens to the east, toward the drive and the morning sun. The rooms in the ring look into the sunken court.',[{t:'r',k:'ring',l:'Sunken court across',min:92,max:124,st:1,u:'L'},{t:'r',k:'sink',l:'Sunk below the plain',min:3,max:4.2,st:.1,u:'L'},{t:'r',k:'berm',l:'Earth bank on the windward side',min:3,max:7,st:.25,u:'L'},{t:'r',k:'open',l:'Opening toward the drive',min:50,max:110,st:2,u:'X',x:'°'}]],
+ ['das Zuhause','The residence, re-sited in the middle of the sunken court and grown to four times its floor area: five bays on the court floor (the archive hall, the dining room, the two-storey entry hall, the living hall and the kitchen) and six family suites above. The rooms grow; doors, steps, sills and furniture stay their real size. The same glass core and cistern, rebuilt for cold winters behind thick walls. Outside it is openly neoclassical in pale Leitha limestone, quarried round the lake: a rusticated base, pilasters with deep-set windows, a carved frieze, and a Doric portico where the stair meets the court. The arched colonnade stands apart, on a raised terrace at the head of the stair: from there the house sits in its middle arch. Below it, in one watertight box: the underground chamber, where the twin lifts stop and a stone stair comes down round them, and a level below that the cistern, in two cells.',[{t:'b',k:'cols',l:'Freestanding colonnade on a terrace'},{t:'r',k:'colN',l:'Arches in the colonnade',min:3,max:7,st:2,u:'X',x:''},{t:'b',k:'pool',l:'Reflecting pool on the axis'},{t:'o',k:'core',l:'The core',op:[['glass','Twin glass lifts'],['stone','Solid core']]},{t:'r',k:'cis',l:'Cistern, two cells',min:140,max:320,st:10,u:'X',x:' m³'},{t:'b',k:'chamber',l:'Glass window in the chamber floor, over the cistern'}]],
+ ['Inside','Limestone outside, classical inside: panelled walls, coffered ceilings in the hallways, the three main halls (the entry, the living hall and the dining room) and the archive, and chandeliers of silver and crystal. The coffers are the concrete waffle slabs that span the big halls; Doric columns carry the suites above. The entry hall rises two storeys. By day the light comes down the light wells and the glass core; the chandeliers come on at dusk.',[{t:'c',k:'mill',l:'Panelling',sw:[['#e9e0d0','Warm cream'],['#d8cdbd','Greige'],['#cfd3c6','Sage grey']]},{t:'c',k:'oak',l:'Oak floors',sw:[['#a57b52','Natural oak'],['#7d5a3c','Smoked oak'],['#c4a27a','Pale oak']]}]],
+ ['Succession','An estate built to be inherited. Each generation moves into a suite of its own in das Zuhause, adds a column of drawers in its archive hall, and plants a row of vines with its own first vintage.',[{t:'r',k:'gens',l:'Generations so far',min:1,max:6,st:1,u:'X',x:''}]],
  ['Embassies','Each of the other places has a small, useful building here, out in the vines and the reeds, joined to the ring by raised boardwalks.',[{t:'b',k:'sauna',l:'Bergruhe: a sauna on the pond'},{t:'b',k:'pit',l:'Sternweh: a stargazing pit'},{t:'b',k:'cellar',l:'Geborgenheit: an storm cellar'},{t:'b',k:'boat',l:'Fernweh: a boathouse and canal'},{t:'b',k:'pod',l:'Durchfahrt: a slip-pod guest suite'}]],
  ['Vineyard & arrival','A working vineyard: Zweigelt on the right of the drive, Welschriesling on the left. You arrive by a long gravel drive through the vines; at its end the stair opens in the ground.',[{t:'r',k:'drive',l:'Drive through the vines',min:300,max:900,st:20,u:'L'},{t:'r',k:'rowSp',l:'Vine row spacing',min:2.2,max:3,st:.1,u:'L'},{t:'r',k:'pathSp',l:'Path light spacing',min:6,max:14,st:1,u:'L'}]],
- ['Power & water','Sun and wind, with batteries. The whole estate is turned so the solar field faces east, to the morning sun; the batteries carry the late afternoon and the evening. Six tall three-blade turbines, like the wind parks nearby, stand in two rows of three on the north and south flanks, so their shadows never cross the solar field. Rain from the roofs runs to the cistern.',[{t:'b',k:'roofPV',l:'Solar on the house roof (else a planted roof)'},{t:'r',k:'solar',l:'Solar, on the bank and at the field edge',min:20,max:120,st:5,u:'X',x:' kWp'},{t:'b',k:'wind',l:'Six wind turbines on the flanks'},{t:'r',k:'batt',l:'Battery store',min:100,max:600,st:20,u:'X',x:' kWh'}]],
+ ['Power & water','Sun and wind, with batteries. The whole estate is turned so the solar field faces east, to the morning sun; the batteries carry the late afternoon and the evening. Six tall three-blade turbines, like the wind parks nearby, stand in two rows of three on the north and south flanks, so their shadows never cross the solar field. Rain from the roofs and the court runs to the cistern. The pumps, the lifts and the ventilation are on the battery circuit.',[{t:'b',k:'roofPV',l:'Solar on the house roof (else a planted roof)'},{t:'r',k:'solar',l:'Solar, on the bank and at the field edge',min:20,max:120,st:5,u:'X',x:' kWp'},{t:'b',k:'wind',l:'Six wind turbines on the flanks'},{t:'r',k:'batt',l:'Battery store',min:100,max:600,st:20,u:'X',x:' kWh'}]],
  ['Colours & materials','',[{t:'c',k:'conc',l:'Board-formed concrete',sw:[['#b9b2a6','Plain grey'],['#cfc9bd','Pale'],['#b8a58c','Warm sand']]}]],
  ['Sky & scene','Time, month, moon and weather. These don’t change the design. The Seewinkel lies at 47.8° north on the flat Pannonian plain: long summer evenings, short winter days, and fog off the salt lakes in autumn. The month also sets the vines and the reeds.',[{t:'p'},{t:'r',k:'time',v:1,l:'Time',min:0,max:23.95,st:.05,u:'H'},{t:'r',k:'month',v:1,l:'Month',min:0,max:11,st:1,u:'M'},{t:'o',k:'moon',v:1,l:'Moon',op:[['new','New'],['crescent','Crescent'],['half','Half'],['gibbous','Gibbous'],['full','Full']]},{t:'o',k:'weather',v:1,l:'Weather',op:[['clear','Clear'],['fog','Fog off the salt lakes'],['wind','North-west wind'],['snow','Snow']]},{t:'b',k:'door',v:1,l:'Front door open'}]]];
 const PRESETS=[['Summer evening',{time:20.2,month:6,moon:'crescent',weather:'clear'}],['Harvest morning',{time:9,month:8,moon:'half',weather:'clear'}],['Autumn fog',{time:8.4,month:9,moon:'half',weather:'fog'}],['October vines',{time:15.5,month:9,moon:'gibbous',weather:'clear'}],['Winter dusk',{time:16.6,month:0,moon:'half',weather:'clear'}],['Snow',{time:11,month:0,moon:'new',weather:'snow'}],['Spring noon',{time:12.5,month:3,moon:'new',weather:'clear'}],['August night',{time:23,month:7,moon:'new',weather:'clear'}],['North-west wind',{time:14,month:4,moon:'new',weather:'wind'}]];
 const VIEWS=[['approach','The drive'],['colv','From the colonnade'],['hero','Cutaway'],['aerial','The estate from above'],['section','Section along the axis'],['plan','Plan'],['power','Wind and sun'],['lake','Toward the lake']];
 const EMBV=[['pond','Pond, sauna and boathouse'],['pitv','Stargazing pit'],['cellarv','Storm cellar'],['podv','Slip-pod guest suite'],['rowsv','The generation rows']];
-const WALKS=[['stair','Down the stair'],['court','The sunken court'],['entry','Entry hall'],['living','Living hall'],['dining','Dining room'],['hall','The ring hallway'],['archive','Archive hall'],['denk','Denkraum'],['wing','A family wing'],['cistern','The cistern'],['chamber','Glass chamber'],['wine','Wine cellar'],['sauna','In the sauna'],['boat','In the boathouse'],['look','Lie in the pit and look up']];
+const WALKS=[['stair','Down the stair'],['court','The sunken court'],['entry','Entry hall'],['living','Living hall'],['dining','Dining room'],['hall','The ring hallway'],['archive','Archive hall'],['wing','A family suite'],['corest','The stair round the core'],['chamber','The underground chamber'],['cistern','The cistern'],['denk','Denkraum'],['wine','Wine cellar'],['sauna','In the sauna'],['boat','In the boathouse'],['look','Lie in the pit and look up']];
 const ALLV=[...VIEWS,...EMBV,...WALKS],isWalk=v=>WALKS.some(x=>x[0]===v);
 const CUTV=['hero','plan'],SECTV={section:'ax'},DRAWV=['hero','plan','section','aerial'],DARKV=['look','pitv'];
 const S=Object.assign({},DEF);
@@ -560,7 +560,7 @@ function buildWorld(m){const k=V.mode;if(k===worldK)return;worldK=k;site.travers
   site.userData.turb=tb;site.userData.av=av;labs.push(['Wind park on the Parndorf plain, ≈ 15 km north',V3(0,160,-15500)])}
  // fog off the salt lakes: low soft layers over the plain
  {const fl=[];for(const [y,op] of [[1.2,1],[4,.75],[9,.5]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000),m.fogS.clone());p.material.map=T.fog.clone();p.material.map.needsUpdate=true;p.material.map.repeat.set(10,10);p.userData.op=op;p.rotation.x=-Math.PI/2;p.position.y=y;p.renderOrder=2;p.visible=false;site.add(p);fl.push(p)}site.userData.fog=fl}
- {const u=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshBasicMaterial({color:0x2a231d}));u.rotation.x=-Math.PI/2;u.position.y=-16;u.userData.under=1;u.visible=false;site.add(u)}
+ {const u=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshBasicMaterial({color:0x2a231d}));u.rotation.x=-Math.PI/2;u.position.y=-40;u.userData.under=1;u.visible=false;site.add(u)}
 }
 
 /* ---------- build ---------- */
@@ -571,10 +571,10 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   hb=a=>{const w=Math.pow((1+Math.cos(a-Math.PI/2))/2,1.3),b=RT+.6;return Math.max(b,b+(S.berm-b)*w)},
   SW=6.7,hw=SW/2+.5,NST=Math.max(16,Math.round(S.sink/.172)),rise=S.sink/NST,run=.33,Lst=NST*run,zT=rC+Lst,
   xg=rO*Math.sin(oh)+3.3*hb(a0)+4.5,gz0=rC+2,gz1=rC+12,xE=xg+4.5,zF=rC+22,rL=Math.max(rO+3.3*S.berm+4,Math.hypot(xE,zF)+4),
-  CT=F0-.6,CB=CT-S.cis,CE=CT-2.75,yBr=CT-1.3,
-  PD=[-92,-62],dC=LWEST,pC=[-LWEST[1],LWEST[0]],at=(p,d,s,q=0)=>[p[0]+d[0]*s+pC[0]*q,p[1]+d[1]*s+pC[1]*q],
-  SA=at(PD,dC,-28),BH=at(PD,dC,21),PT=[80,-68],CEL=[90,22],POD=[-76,48],CH=[0,-(rL+26)],SF=[110,148,-44,2],HX=17,HZ=7,GF=F0+6,UF=GF+.45,UB=UF+3.6,UR=UB+.45,BZ0=-7,BZ1=1;
- G={m,figs:[],labs:[],lights:[],chand:[],crowns:[],rC,F0,HT,RT,rD,rH,rO,rm,oh,a0,a1,span,hb,rL,xg,gz0,gz1,zF,zT,Lst,SW,NST,CT,CB,CE,yBr,PD,dC,pC,SA,BH,PT,CEL,POD,CH,SF,HX,HZ,GF,UF,UB,UR,plan:{}};
+  B1F=F0-4.6,CE=B1F,CT=B1F-2,CB=CT-3.4,CZ=-7,kE=rL/72.6,
+  PD=[-92*kE,-62*kE],dC=LWEST,pC=[-LWEST[1],LWEST[0]],at=(p,d,s,q=0)=>[p[0]+d[0]*s+pC[0]*q,p[1]+d[1]*s+pC[1]*q],
+  SA=at(PD,dC,-28),BH=at(PD,dC,21),PT=[80*kE,-68*kE],CEL=[90*kE,22*kE],POD=[-76*kE,48*kE],CH=[0,-(rL+26)],SF=[110+rL-72.6,148+rL-72.6,-44,2],HX=34,HZ=14,GF=F0+6,UF=GF+.45,UB=UF+3.6,UR=UB+.45,BZ0=-14,BZ1=2,EX=9;
+ G={m,figs:[],labs:[],lights:[],chand:[],crowns:[],rC,F0,HT,RT,rD,rH,rO,rm,oh,a0,a1,span,hb,rL,xg,gz0,gz1,zF,zT,Lst,SW,NST,CT,CB,CE,B1F,CZ,kE,PD,dC,pC,SA,BH,PT,CEL,POD,CH,SF,HX,HZ,GF,UF,UB,UR,BZ0,BZ1,plan:{}};
  const earthG=new THREE.Group(),roofG=new THREE.Group(),hroofG=new THREE.Group();house.add(earthG,roofG,hroofG);Object.assign(G,{earthG,roofG,hroofG});buildWorld(m);
  const L=(t,x,y,z)=>G.labs.push([t,W(x,y,z)]),Lp=(t,r,a,y)=>{const p=P2(r,a);L(t,p[0],y,p[1])},D=d=>d*D2R,ang=(w,r)=>w/2/r;
  const PL=(x,y,z,col,i,dist,kind)=>{const p=new THREE.PointLight(col,0,dist,2);p.position.set(x,y,z);house.add(p);G.lights.push({p,i,kind});return p};
@@ -595,9 +595,9 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   for(const [sa,sb] of segs){const len=sb-sa;if(len<.25)continue;P(.025,yb,yb+.14,sa,sb);P(.012,yb+.14,yt-.3,sa,sb);P(.05,yb+.9,yb+1,sa,sb);const n=Math.max(1,Math.round(len/1.25)),pw=len/n;for(let i=0;i<n;i++){const a=sa+i*pw+.13,b=sa+(i+1)*pw-.13;if(b-a<.14)continue;P(.03,yb+.26,yb+.78,a,b);P(.045,yb+.33,yb+.71,a+.06,b-.06);P(.03,yb+1.14,yt-.46,a,b);P(.045,yb+1.22,yt-.54,a+.06,b-.06)}}
   P(.03,yt-.3,yt,u0,u1);P(.07,yt-.2,yt,u0,u1);P(.12,yt-.1,yt,u0,u1)};
  // coffered ceilings: beams across and along, two deep, with a frieze round the edge
- const CF=[],CF2=[],coffers=(x0,x1,z0,z1,yT)=>{const nx=Math.max(2,Math.round((x1-x0)/1.8)),nz=Math.max(2,Math.round((z1-z0)/1.8)),dx=(x1-x0)/nx,dz=(z1-z0)/nz;
-  for(let i=1;i<nx;i++){const x=x0+i*dx;CF.push([.18,.3,z1-z0,x,yT-.15,(z0+z1)/2]);CF2.push([.36,.15,z1-z0,x,yT-.075,(z0+z1)/2])}
-  for(let j=1;j<nz;j++){const z=z0+j*dz;CF.push([x1-x0,.3,.18,(x0+x1)/2,yT-.15,z]);CF2.push([x1-x0,.15,.36,(x0+x1)/2,yT-.075,z])}
+ const CF=[],CF2=[],coffers=(x0,x1,z0,z1,yT)=>{const sp=(x1-x0)>9?2.3:1.8,bd=(x1-x0)>9?.48:.3,nx=Math.max(2,Math.round((x1-x0)/sp)),nz=Math.max(2,Math.round((z1-z0)/sp)),dx=(x1-x0)/nx,dz=(z1-z0)/nz;
+  for(let i=1;i<nx;i++){const x=x0+i*dx;CF.push([.2,bd,z1-z0,x,yT-bd/2,(z0+z1)/2]);CF2.push([.4,.16,z1-z0,x,yT-.08,(z0+z1)/2])}
+  for(let j=1;j<nz;j++){const z=z0+j*dz;CF.push([x1-x0,bd,.2,(x0+x1)/2,yT-bd/2,z]);CF2.push([x1-x0,.16,.4,(x0+x1)/2,yT-.08,z])}
   for(const [w,d,x,z] of [[x1-x0,.4,(x0+x1)/2,z0+.2],[x1-x0,.4,(x0+x1)/2,z1-.2],[.4,z1-z0,x0+.2,(z0+z1)/2],[.4,z1-z0,x1-.2,(z0+z1)/2]])CF.push([w,.34,d,x,yT-.17,z])};
  // chandeliers (allowed here, and only here): silver and crystal only, three silver rings in tiers hung with strands of crystal drops
  const chandelier=(x,yc,z,s=1,drop=.9)=>{const g=new THREE.Group();g.position.set(x,yc,z);house.add(g);const dr=drop*s,y=-dr-.42*s,P=[],B=[];
@@ -611,16 +611,15 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
  const skyHole=(x,z,r,yC)=>{const c=new THREE.Mesh(new THREE.CircleGeometry(r,28),m.skyW);c.rotation.x=Math.PI/2;c.position.set(x,yC-.01,z);house.add(c);const k=new THREE.Mesh(new THREE.TorusGeometry(r+.04,.05,6,28),m.millS);k.rotation.x=Math.PI/2;k.position.set(x,yC-.03,z);house.add(k)};
 
  /* ---------- the ring: rooms looking into the sunken court, a panelled hallway behind them, the earth banked over it all ---------- */
- const rooms=[];{const Adk=a0+D(22),E5=D(376),fr=(E5-Adk)/2;rooms.push({k:'denk',n:'Denkraum, the studio',a:a0,b:Adk},{k:'lib',n:'Library',a:Adk,b:Adk+fr},{k:'guest',n:'Guest rooms',a:Adk+fr,b:E5});
-  [[56,76],[104,124],[36,56],[124,144],[16,36],[144,164]].forEach((s,i)=>rooms.push(i<S.gens?{k:'wing',g:i+1,n:'Generation '+(i+1)+'’s wing',a:D(s[0])+TAU,b:D(s[1])+TAU}:{k:'empty',g:i+1,n:'Kept for a generation to come',a:D(s[0])+TAU,b:D(s[1])+TAU}));
-  rooms.push({k:'arch',n:'Archive hall',a:D(76)+TAU,b:D(104)+TAU},{k:'batt',n:'Batteries and plant',a:D(164)+TAU,b:D(182)+TAU},{k:'press',n:'Press house and tasting room',a:D(182)+TAU,b:a1});rooms.sort((p,q)=>p.a-q.a)}
+ const rooms=[];{const Adk=a0+12.3/rC,Alb=Adk+16/rC,E5=D(376);rooms.push({k:'denk',n:'Denkraum, the studio',a:a0,b:Adk},{k:'lib',n:'Library',a:Adk,b:Alb},{k:'empty',n:'Kept free, for later',a:Alb,b:E5});
+  [[16,36],[36,56],[56,76],[104,124],[124,144],[144,164]].forEach(s=>rooms.push({k:'empty',n:'Kept free, for later',a:D(s[0])+TAU,b:D(s[1])+TAU}));
+  rooms.push({k:'guest',n:'Guest rooms',a:D(76)+TAU,b:D(104)+TAU},{k:'batt',n:'Batteries and plant',a:D(164)+TAU,b:D(182)+TAU},{k:'press',n:'Press house and tasting room',a:D(182)+TAU,b:a1});rooms.sort((p,q)=>p.a-q.a)}
  G.rooms=rooms;const RM2=k=>rooms.find(q=>q.k===k),mid=q=>(q.a+q.b)/2;
  ringWall(rC,rO,F0-.4,F0,[],m.concD,house,1.6,a0,a1);ringWall(rC,rO,HT,RT,[],m.conc,roofG,1.6,a0,a1);ringWall(rO-.45,rO,F0,HT,[],m.concD,house,1.4,a0,a1);
  {const rr=(rC+rO)/2,da=.5/rr;merged([seg(rC,rO,F0-.4,RT+.6,a0+da/2,da,0),seg(rC,rO,F0-.4,RT+.6,a1-da/2,da,0)],m.conc)}
  ringWall(rD,rH,F0,HT,rooms.filter(q=>q.k!=='empty').map(q=>{const w=q.k==='arch'?2.6:1.4,h=q.k==='arch'?3.1:2.6;return[mid(q)-ang(w,rD),mid(q)+ang(w,rD),F0,F0+h]}),m.plaster,house,.9,a0,a1);
  merged(rooms.map(q=>seg(rC+.45,rD,F0,HT,q.a,.3/rm,0)),m.plaster);
  {const PI=[];for(const q of rooms){const sp=q.b-q.a;
-   if(q.k==='empty'){ringWall(rC,rC+.5,F0,RT+.6,[],m.conc,house,.9,q.a,q.b);continue}
    const nb=Math.max(2,Math.round(sp*rC/3.9)),db=sp/nb;for(let i=0;i<=nb;i++)PI.push(seg(rC,rC+.5,F0,HT-.4,q.a+i*db,.62/rC,0));
    ringWall(rC,rC+.5,HT-.4,RT+.6,[],m.conc,house,.9,q.a,q.b);ringWall(rC+.22,rC+.25,F0,HT-.4,[],m.glass,house,.9,q.a,q.b);ringWall(rC+.19,rC+.28,F0+3.05,F0+3.12,[],m.bronzeD,house,1.2,q.a,q.b);
    ringWall(rC+.6,rC+.61,F0+.05,HT-.45,[],m.glowW,house,2,q.a,q.b);
@@ -640,14 +639,6 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   for(const q of rooms){if(q.k==='empty')continue;const a=mid(q),w=q.k==='arch'?2.6:1.4,h=q.k==='arch'?3.1:2.6,g=frame(rH,a,F0);g.rotation.y+=Math.PI;for(const [cw,dd] of [[.08,.04],[.16,.08]])extr(rcasingShape(w,h,cw),dd,m.millS,g)}
   {const p=P2(rhm,a0+D(2));PL(p[0],F0+2.4,p[1],0xffb468,1.6,7,'lamp');const q=P2(rhm,D(90)+TAU);PL(q[0],F0+2.4,q[1],0xffb468,1.6,7,'lamp')}
   Lp('The ring hallway: panelled, with a coffered ceiling and light wells',rhm,D(62)+TAU,RT+2)}
- // the archive hall: a column of drawers for each generation, a long table, chandeliers, three light wells
- {const q=RM2('arch'),am=mid(q),sp=q.b-q.a,ac=sp*.84,c0=am-ac/2,cw=ac/6,DF=[],DE=[],PU=[];
-  for(let g=0;g<6;g++){const a=c0+(g+.5)*cw,full=g<S.gens;for(let rr=0;rr<7;rr++){const y=F0+.42+rr*.43;(full?DF:DE).push(seg(rD-.44,rD-.04,y,y+.39,a,cw*.93,0));const p=P2(rD-.47,a);PU.push([.16,.03,.03,p[0],y+.21,p[1],a+Math.PI/2])}}
-  merged(DF,m.oak);merged(DE,m.millS);merged(PU,m.bronze);ringWall(rD-.5,rD,F0,F0+.4,[],m.millD,house,.6,c0,c0+ac);ringWall(rD-.52,rD,F0+3.43,F0+3.62,[],m.millS,house,.6,c0,c0+ac);
-  for(let g=0;g<=6;g++){const a=c0+g*cw;merged([seg(rD-.52,rD,F0,F0+3.43,a,.08/rD,0)],m.millD)}
-  const fr=frame(rm-.2,am,F0);box(5.6,.08,1.3,m.oakD,0,.78,0,fr);for(const x of [-2.4,2.4])box(.14,.74,.9,m.oakD,x,.37,0,fr);for(let i=-2;i<=2;i++)for(const s of [-1,1]){box(.48,.05,.48,m.oakD,i*1.05,.46,s*1.0,fr);box(.48,.62,.05,m.velvet,i*1.05,.8,s*1.25,fr)}
-  for(const t of [-.22,.22]){const p=P2(rm,am+t*sp);chandelier(p[0],HT,p[1],1)}for(const t of [-.33,0,.33]){const p=P2(rm,am+t*sp);skyHole(p[0],p[1],.9,HT)}
-  Lp('Archive hall: a column of drawers for each generation, under three light wells',rm,am,RT+2.4)}
  // Denkraum: the studio, with its round vault door in the back wall
  {const q=RM2('denk'),am=mid(q),fv=frame(rD-.01,am-.04,F0),vd=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.22,40),m.bronze);vd.rotation.x=Math.PI/2;vd.position.set(0,1.3,.12);fv.add(vd);const wh2=new THREE.Mesh(new THREE.TorusGeometry(.38,.035,8,28),m.bronzeD);wh2.position.set(0,1.3,.26);fv.add(wh2);
   const fr=frame(rm,am+.03,F0);box(2.4,.06,.95,m.oakD,1.1,.76,.6,fr);for(const x of [.1,2.1])box(.06,.73,.8,m.oakD,x,.37,.6,fr);box(.5,.05,.5,m.leather,1.1,.48,1.3,fr);tlamp(1.9,.79,.4,fr);box(2.8,.9,.85,m.oak,-1.8,.45,-1.2,fr);for(const [x,h] of [[-2.6,.5],[-2.1,.8],[-1.5,.35],[-1.0,.6]])box(.35,h,.35,m.white,x,.9+h/2,-1.2,fr);
@@ -655,8 +646,8 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
  // the library: shelves along the back wall
  {const q=RM2('lib'),am=mid(q),ops=[[am-ang(1.6,rD),am+ang(1.6,rD),F0,F0+3]];for(let i=0;i<7;i++){const y=F0+.1+i*.45;ringWall(rD-.42,rD,y,y+.04,ops,m.oakD,house,.8,q.a+.01,q.b-.01);if(i<6)ringWall(rD-.36,rD-.05,y+.04,y+.36,ops,m.book[i%5],house,.6,q.a+.01,q.b-.01)}const fr=frame(rm+.6,am,F0);for(const x of [-1.2,1.2]){box(.85,.45,.85,m.leather,x,.23,0,fr);box(.85,.5,.15,m.leather,x,.6,-.38,fr)}flamp(0,0,-.3,1.4,fr);Lp('Library',rm,am,RT+1.8)}
  // bedrooms: the family wings and the guest rooms
- const bedroom=(q,lab)=>{const am=mid(q),fr=frame(rm+.7,am,F0);box(2.0,.32,2.15,m.oakD,0,.2,-.9,fr);box(1.9,.18,2.0,m.linen,0,.45,-.88,fr);box(1.92,.08,1.2,m.duvet,0,.58,-.45,fr);box(2.1,.95,.08,m.oakD,0,.8,-2.0,fr);for(const s of [-1,1]){box(.5,.5,.4,m.oakD,s*1.38,.25,-1.7,fr);tlamp(s*1.38,.5,-1.7,fr)}box(2.6,.01,1.8,m.rug2,0,.006,.7,fr);box(.8,.42,.8,m.cush,1.7,.21,1.3,fr);box(.8,.5,.15,m.cush,1.7,.6,1.64,fr);if(lab)Lp(lab,rm,am,RT+1.8)};
- for(const q of rooms){if(q.k==='wing')bedroom(q,q.n);if(q.k==='guest')bedroom(q,'Guest rooms');if(q.k==='empty')Lp('Kept for a generation to come',rm,mid(q),RT+1.8)}
+ const bedSet=fr=>{box(2.0,.32,2.15,m.oakD,0,.2,-.9,fr);box(1.9,.18,2.0,m.linen,0,.45,-.88,fr);box(1.92,.08,1.2,m.duvet,0,.58,-.45,fr);box(2.1,.95,.08,m.oakD,0,.8,-2.0,fr);for(const s of [-1,1]){box(.5,.5,.4,m.oakD,s*1.38,.25,-1.7,fr);tlamp(s*1.38,.5,-1.7,fr)}box(2.6,.01,1.8,m.rug2,0,.006,.7,fr);box(.8,.42,.8,m.cush,1.7,.21,1.3,fr);box(.8,.5,.15,m.cush,1.7,.6,1.64,fr)},bedroom=(q,lab)=>{const am=mid(q),fr=frame(rm+.7,am,F0);bedSet(fr);if(lab)Lp(lab,rm,am,RT+1.8)};
+ for(const q of rooms){if(q.k==='guest')bedroom(q,'Guest rooms');if(q.k==='empty'&&q.b-q.a>D(15))Lp('Kept free, for later',rm,mid(q),RT+1.8)}
  {const q=RM2('batt'),fr=frame(rm,mid(q),F0);for(let i=0;i<6;i++)box(.9,2.1,.7,m.batt,-2.6+i*1.04,1.05,-1.7,fr);box(1.4,1.4,.6,m.alu,2.6,.7,-1.6,fr);Lp('Batteries ('+S.batt+' kWh) and the plant room',rm,mid(q),RT+1.8)}
  {const q=RM2('press'),am=mid(q),fr=frame(rm,am,F0);cyl(.95,.95,1.3,m.oak,-3,.65,-1.2,fr,24);cyl(1.0,1.0,.12,m.steel,-3,1.36,-1.2,fr,24);cyl(.08,.08,1.4,m.steel,-3,2.1,-1.2,fr,8);for(const x of [-1,.4,1.8])cyl(.7,.7,2.8,m.tank,x,1.4,-1.9,fr,20);box(3,.06,.9,m.oakD,1.2,.8,1.6,fr);for(const x of [.2,2.2])box(.08,.77,.7,m.oakD,x,.39,1.6,fr);
   for(let i=0;i<4;i++){const b=cyl(.42,.42,.95,m.oak,-3.4+i*1.0,.45,.9,fr,16);b.rotation.x=Math.PI/2}Lp('Press house and tasting room; its barrel cellar is joined to das Zuhause’s wine cellar',rm,am,RT+2.4)}
@@ -699,100 +690,145 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   L('Heimweg’s garage, at the end of the ring',xg,gH+2.2,(gz0+gz1)/2)}
 
  /* ---------- the sunken court ---------- */
- plateN(circ(0,0,rC,120),[],F0,.4,m.court,earthG);
- {const zL0=11,zL1=Math.min(rC-4,Math.sqrt(rC*rC-14.5*14.5)-1.5);for(const s of [-1,1])plateN([[s*3.4,zL0],[s*14,zL0],[s*14,zL1],[s*3.4,zL1]],[],F0+.03,.03,m.lawn,earthG);
+ plateN(circ(0,0,rC,120),[],F0,.8,m.court,earthG);
+ const zL0=HZ+8,zL1=Math.min(rC-4,Math.sqrt(rC*rC-20*20)-1.5);G.zL0=zL0;G.zL1=zL1;
+ {for(const s of [-1,1])plateN([[s*3.4,zL0],[s*20,zL0],[s*20,zL1],[s*3.4,zL1]],[],F0+.03,.03,m.lawn,earthG);
   if(S.pool){box(4.4,.32,zL1-zL0+.4,m.stone,0,F0+.16,(zL0+zL1)/2,earthG);box(3.8,.02,zL1-zL0-.2,m.water,0,F0+.3,(zL0+zL1)/2,earthG);L('Reflecting pool on the axis',0,F0+1.6,(zL0+zL1)/2)}
   // four lindens, bare in winter
-  for(const sx of [-1,1])for(const z of [15,23]){const x=sx*17.5;if(Math.hypot(x,z)>rC-2.5)continue;cyl(.16,.24,3.2,m.bark,x,F0+1.6,z,house,8);for(const [bx2,by,bz2,bl] of [[.9,3.7,.3,.5],[-.7,3.9,-.5,-.6]]){const br=cyl(.06,.1,1.6,m.bark,x+bx2*.5,F0+by-.4,z+bz2*.5,house,6);br.rotation.z=-bl;br.rotation.x=bz2*.6}
+  for(const sx of [-1,1])for(const z of [4,18]){const x=sx*(HX+7);if(Math.hypot(x,z)>rC-2.5)continue;cyl(.16,.24,3.2,m.bark,x,F0+1.6,z,house,8);for(const [bx2,by,bz2,bl] of [[.9,3.7,.3,.5],[-.7,3.9,-.5,-.6]]){const br=cyl(.06,.1,1.6,m.bark,x+bx2*.5,F0+by-.4,z+bz2*.5,house,6);br.rotation.z=-bl;br.rotation.x=bz2*.6}
    for(const [dx,dy,dz,r,k] of [[0,5.2,0,2.1,1],[1.3,4.5,.6,1.6,.86],[-1.2,4.6,-.4,1.7,1.1],[.3,4.3,-1.3,1.5,.92],[-.4,4.2,1.3,1.5,1.04],[.2,6.3,.2,1.3,1.16]]){const tm=m.tree.clone(),c=sph(1,tm,x+dx,F0+dy,z+dz);c.scale.set(r,r*.85,r);c.userData.k=k;G.crowns.push(c)}}
-  L('The sunken court, '+fmtL(S.ring)+' across and '+fmtL(S.sink)+' below the plain',-20,F0+2.5,-14)}
+  L('The sunken court, '+fmtL(S.ring)+' across and '+fmtL(S.sink)+' below the plain',-(HX+8),F0+2.5,-HZ-8)}
 
- /* ---------- das Zuhause: half-sunk in the court ---------- */
- {const winX=[-14.4,-10.8,-7.2,-3.6,3.6,7.2,10.8,14.4],ww=2.4,wH=GF-.7;
-  box(2*HX+.4,.6,2*HZ+.4,m.concD,0,F0-.3,0);
-  box(12.7,.03,2*HZ-.9,m.stone,0,F0+.015,0);for(const s of [-1,1])box(9.9,.03,2*HZ-.9,m.oakH,s*11.6,F0+.015,0);
-  // the front wall rises to the roof terrace's parapet; tall windows to the floor, the door in the middle
+ /* ---------- das Zuhause: in the middle of the court, at four times its old floor area ---------- */
+ // five bays on the court floor (the archive hall, the dining room, the two-storey entry hall, the living hall, the kitchen),
+ // the glass core and its stair behind the entry hall, six family suites in the bar above, the roof terrace in front of them.
+ // The rooms grow; doors, steps, sills and furniture stay their real size.
+ const XP=23.4,winX=[],ww=2.4,wH=GF-.7,EH=UB,EZ=BZ1,cz=CZ,cax=2.85,caz=1.75,sw2=1.3,xo=cax+sw2,zbk=cz-caz-sw2,zfr=cz+caz;for(let k=1;k<=8;k++)winX.push(-k*3.6,k*3.6);winX.sort((p,q)=>p-q);
+ const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],holeU=rect(-xo,zbk,xo,zfr);
+ const bX=winX.filter(x=>Math.abs(x)>5&&x>-XP),sZ=[-9,-3,3,9],OPN={};OPN[EX]=[8,-7];OPN[XP]=[0];
+ Object.assign(G,{XP,EX,EZ,EH,cax,caz,sw2});
+ // Doric parts, shared by the portico, the halls and the colonnade: a tapered column, a triglyph entablature (s scales it), a pediment
+ const dcol=(x,z,y0,h,r,mt,g=house)=>{const hs=h-r*1.1;cyl(r*.84,r,hs,mt,x,y0+hs/2,z,g,24);cyl(r*1.18,r*.86,r*.5,mt,x,y0+hs+r*.25,z,g,24);box(r*2.6,r*.6,r*2.6,mt,x,y0+h-r*.3,z,g)};
+ // an entablature along x from x0 to x1, its front face at zf, depth d back from it: architrave, a frieze of triglyphs with carved metopes (a bunch of grapes in each), a cornice; returns its top
+ const entab=(x0,x1,zf,d,y,mt,mtD,tw,g=house,s=1)=>{const Lx=x1-x0,xc=(x0+x1)/2,zc=zf-d/2,T=[],Mc=[];box(Lx,.7*s,d,mt,xc,y+.35*s,zc,g);box(Lx,.85*s,d-.12,mt,xc,y+1.125*s,zc-.06,g);
+  const n=Math.max(2,Math.round(Lx/tw)),st2=Lx/n;for(let k=0;k<=n;k++){const tx=x0+k*st2;T.push([.5*s,.85*s,.1*s,tx,y+1.125*s,zf-.06]);for(const q of [-.12,.12])T.push([.06*s,.75*s,.04*s,tx+q*s,y+1.1*s,zf])}
+  for(let k=0;k<n;k++){const mx=x0+(k+.5)*st2;for(const [gx,gy] of [[-.12,.18],[0,.18],[.12,.18],[-.06,.04],[.06,.04],[0,-.1]])Mc.push([mx+gx*s,y+(1.125+gy)*s,zf-.08]);T.push([.04*s,.16*s,.04*s,mx,y+1.455*s,zf-.1])}
+  merged(T,mtD,g);inst(new THREE.SphereGeometry(.075*s,10,8),mtD,Mc,g);box(Lx+.7*s,.2*s,d+.7*s,mt,xc,y+1.65*s,zc,g);box(Lx+.9*s,.22*s,d+.9*s,mt,xc,y+1.86*s,zc,g);return y+1.97*s};
+ const pedi=(xc,zf,d,w,h,y,mt)=>{const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.lineTo(-w/2,0);const g=new THREE.Group();g.position.set(xc,y,zf-d);house.add(g);extr(sh,d,mt,g);const g2=new THREE.Group();g2.position.set(xc,y+.02,zf+.06);house.add(g2);const ln=Math.hypot(w/2,h),an=Math.atan2(h,w/2);for(const sx of [-1,1]){const c=box(ln+.3,.22,.35,mt,sx*w/4,h/2+.1,0,g2);c.rotation.z=-sx*an}};
+ {
+  // the base: a watertight slab 1 m thick (part of the white tank), the stair's well cut through it; stone in the entry hall and the kitchen, oak in the other halls
+  plateN(rect(-HX-.2,-HZ-.2,HX+.2,HZ+.2),[holeU],F0,1,m.concD);
+  plateN(rect(-EX+.15,-HZ+.45,EX-.15,HZ-.45),[holeU],F0+.03,.03,m.stone);
+  for(const s of [-1,1])box(XP-EX-.3,.03,2*HZ-.9,m.oakH,s*(EX+XP)/2,F0+.015,0);box(HX-XP-.6,.03,2*HZ-.9,m.oakH,-(XP+HX)/2,F0+.015,0);box(HX-XP-.6,.03,2*HZ-.9,m.stone,(XP+HX)/2,F0+.015,0);
+  // the front wall rises to the roof terrace's parapet; tall windows to the floor, the door in the middle; the archive's back wall is kept blind for its drawers
   wallL('x',HZ-.225,-HX,HX,winX.map(x=>[x-ww/2,x+ww/2,F0,wH]).concat([[-1.25,1.25,F0,F0+5.17]]),F0,UF+1.1,.45,m.lime);
-  wallL('x',-HZ+.225,-HX,HX,[-14.4,-10.8,-7.2,7.2,10.8,14.4].map(x=>[x-ww/2,x+ww/2,F0+.9,wH]),F0,GF,.45,m.lime);
-  for(const s of [-1,1])wallL('z',s*(HX-.225),-HZ,HZ,[[-3.4,-1.6,F0+.9,wH],[1.6,3.4,F0+.9,wH]],F0,GF,.45,m.lime);
-  for(const x of winX)glaze('x',HZ-.3,x-ww/2,x+ww/2,F0,wH,F0+3.0);for(const x of [-14.4,-10.8,-7.2,7.2,10.8,14.4])glaze('x',-HZ+.3,x-ww/2,x+ww/2,F0+.9,wH,F0+3.0);for(const s of [-1,1])for(const z of [-2.5,2.5])glaze('z',s*(HX-.3),z-.9,z+.9,F0+.9,wH,F0+3.0);
+  wallL('x',-HZ+.225,-HX,HX,bX.map(x=>[x-ww/2,x+ww/2,F0+.9,wH]),F0,GF,.45,m.lime);
+  for(const s of [-1,1])wallL('z',s*(HX-.225),-HZ,HZ,sZ.map(z=>[z-.9,z+.9,F0+.9,wH]),F0,GF,.45,m.lime);
+  for(const x of winX)glaze('x',HZ-.3,x-ww/2,x+ww/2,F0,wH,F0+3.0);for(const x of bX)glaze('x',-HZ+.3,x-ww/2,x+ww/2,F0+.9,wH,F0+3.0);for(const s of [-1,1])for(const z of sZ)glaze('z',s*(HX-.3),z-.9,z+.9,F0+.9,wH,F0+3.0);
   box(2.5,.1,.5,m.bronzeD,0,F0+3.95,HZ-.2);
   G.fdoor=[];for(const s of [-1,1]){const g=new THREE.Group();g.position.set(s*1.25,F0,HZ-.24);house.add(g);box(1.23,3.86,.08,m.bronzeD,-s*.615,1.93,0,g);box(.9,2.4,.02,m.glass,-s*.615,2.2,.05,g);box(.06,.5,.06,m.bronze,-s*1.1,1.1,.08,g);G.fdoor.push({g,s})}
-  // partitions with wide arched openings between the three halls
-  for(const s of [-1,1]){wallL('z',s*6.5,-HZ+.45,HZ-.45,[[-1.4,1.4,F0,GF]],F0,GF,.3,m.plaster);const g=new THREE.Group();g.position.set(s*6.5-.15,F0+3.2,0);g.rotation.y=Math.PI/2;house.add(g);extr(archShape(2.8,GF-F0-3.2,.05),.3,m.plaster,g);
-   for(const d of [-1,1]){const g2=new THREE.Group();g2.position.set(s*6.5+d*.15+(d<0?-.06:0),F0,0);g2.rotation.y=Math.PI/2;house.add(g2);extr(casingShape(2.8,3.2,.16),.06,m.millS,g2)}}
-  // panelling and coffers in the three main halls
-  const fS=winX.map(x=>[x-ww/2,x+ww/2]).concat([[-1.25,1.25]]),bS=[-14.4,-10.8,-7.2,7.2,10.8,14.4].map(x=>[x-ww/2,x+ww/2]).concat([[-2.75,2.75]]),eS=[[-3.4,-1.6],[1.6,3.4]];
-  const EX=6.5,EZ=BZ1,EH=UB;for(const [x0,x1] of [[-HX+.45,-6.65],[-6.35,6.35],[6.65,HX-.45]]){panelsL('x',HZ-.45,x0,x1,-1,fS,F0,GF);panelsL('x',-HZ+.45,x0,x1,1,bS,F0,GF);if(x0<0&&x1>0){coffers(x0,x1,-HZ+.45,EZ,GF);coffers(x0,x1,EZ+.2,HZ-.45,EH)}else coffers(x0,x1,-HZ+.45,HZ-.45,GF)}
-  for(const s of [-1,1]){panelsL('z',s*(HX-.45),-HZ+.45,HZ-.45,-s,s>0?eS.concat([[-1.6,1.6]]):eS,F0,GF);for(const d of [-1,1])panelsL('z',s*6.5+d*.15,-HZ+.45,HZ-.45,d,[[-1.65,1.65]],F0,GF)}
-  box(2*HX-.9,.02,EZ+HZ-.45,m.plasterK,0,GF-.01,(EZ-HZ+.45)/2,hroofG);box(2*HX+.4,.45,EZ+HZ+.2,m.conc,0,GF+.225,(EZ-HZ-.2)/2,hroofG);
+  // partitions between the bays, with wide arched openings
+  const partArch=(x,zc)=>{const g=new THREE.Group();g.position.set(x-.15,F0+3.2,zc);g.rotation.y=Math.PI/2;house.add(g);extr(archShape(2.8,GF-F0-3.2,.05),.3,m.plaster,g);
+   for(const d of [-1,1]){const g2=new THREE.Group();g2.position.set(x+d*.15+(d<0?-.06:0),F0,zc);g2.rotation.y=Math.PI/2;house.add(g2);extr(casingShape(2.8,3.2,.16),.06,m.millS,g2)}};
+  for(const X of [EX,XP])for(const s of [-1,1]){wallL('z',s*X,-HZ+.45,HZ-.45,OPN[X].map(zc=>[zc-1.4,zc+1.4,F0,GF]),F0,GF,.3,m.plaster);for(const zc of OPN[X])partArch(s*X,zc)}
+  // panelling in every bay but the kitchen; deep coffers (the waffle slab that spans the bay) in the three main halls and the archive
+  const fS=winX.map(x=>[x-ww/2,x+ww/2]).concat([[-1.25,1.25]]),bS=bX.map(x=>[x-ww/2,x+ww/2]),eS=sZ.map(z=>[z-.9,z+.9]);
+  for(const [k,b0,b1] of [['arch',-HX,-XP],['dine',-XP,-EX],['entry',-EX,EX],['live',EX,XP]]){const x0=b0+(b0===-HX?.45:.15),x1=b1-.15;panelsL('x',HZ-.45,x0,x1,-1,fS,F0,GF);if(k!=='arch')panelsL('x',-HZ+.45,x0,x1,1,bS,F0,GF);
+   if(k==='entry')coffers(x0,x1,EZ+.2,HZ-.45,EH);else{coffers(x0,x1,-HZ+.45,EZ,GF);coffers(x0,x1,EZ+.2,HZ-.45,GF)}}
+  panelsL('z',-(HX-.45),-HZ+.45,HZ-.45,1,eS,F0,GF);
+  for(const X of [EX,XP])for(const s of [-1,1])for(const d of [-1,1]){if(X===XP&&s>0&&d>0)continue;const sk=OPN[X].map(zc=>[zc-1.65,zc+1.65]);if(X===XP&&s>0)sk.push([-6.7,-3.3]);panelsL('z',s*X+d*.15,-HZ+.45,HZ-.45,d,sk,F0,GF)}
+  // Doric columns carry the bar of suites above, along the line where it begins: two in each hall, one in the archive, two framing the core
+  for(const x of [-(EX+XP)/2-3.6,-(EX+XP)/2+3.6,(EX+XP)/2-3.6,(EX+XP)/2+3.6,-(XP+HX)/2,-4.8,4.8])dcol(x,EZ+.1,F0,GF-F0,.36,m.lime);
+  // the slab over the halls: behind it carries the suites; in front it is the roof terrace; the entry hall rises through it
+  plateN(rect(-HX-.2,-HZ-.2,HX+.2,EZ),[holeU],GF+.45,.45,m.conc,hroofG);plateN(rect(-HX+.45,-HZ+.45,HX-.45,EZ),[holeU],GF,.02,m.plasterK,hroofG);
   for(const s of [-1,1]){box(HX-EX-.45,.02,HZ-.45-EZ,m.plasterK,s*(EX+HX-.45)/2,GF-.01,(EZ+HZ-.45)/2,hroofG);box(HX+.2-EX,.45,HZ+.2-EZ,m.conc,s*(EX+HX+.2)/2,GF+.225,(EZ+HZ+.2)/2,hroofG)}
-  // the entry hall rises two storeys, in front of the bar: a tall lantern of concrete, plaster inside, coffered at the top
-  // a low horizontal ribbon of clerestory windows in its upper walls, above the roof terrace's parapet; its back wall is the bar's front wall
+  // the entry hall rises two storeys, in front of the bar: a tall lantern of concrete, plaster inside, coffered at the top, with a low ribbon of clerestory windows above the terrace's parapet
   const CY0=UF+1.4,CY1=CY0+1;
   for(const s of [-1,1]){for(const [y0,y1] of [[GF,CY0],[CY1,EH]]){box(.3,y1-y0,HZ-EZ,m.conc,s*EX,(y0+y1)/2,(EZ+HZ)/2,hroofG);box(.02,y1-y0,HZ-.45-EZ,m.plaster,s*(EX-.16),(y0+y1)/2,(EZ+HZ-.45)/2,hroofG)}
-   const n=2,dz=(HZ-EZ-.2)/n;for(let i=0;i<n;i++){const z0=EZ+.1+i*dz;glaze('z',s*EX,z0+.08,z0+dz-.08,CY0,CY1,0);box(.3,CY1-CY0,.16,m.conc,s*EX,(CY0+CY1)/2,z0,hroofG)}box(.3,CY1-CY0,.16,m.conc,s*EX,(CY0+CY1)/2,HZ-.1,hroofG)}
+   const n=4,dz=(HZ-EZ-.2)/n;for(let i=0;i<n;i++){const z0=EZ+.1+i*dz;glaze('z',s*EX,z0+.08,z0+dz-.08,CY0,CY1,0);box(.3,CY1-CY0,.16,m.conc,s*EX,(CY0+CY1)/2,z0,hroofG)}box(.3,CY1-CY0,.16,m.conc,s*EX,(CY0+CY1)/2,HZ-.1,hroofG)}
   box(2*EX+.3,EH-CY1,.45,m.conc,0,(CY1+EH)/2,HZ-.225,hroofG);box(2*EX-.3,CY0-GF,.02,m.plaster,0,(GF+CY0)/2,HZ-.46,hroofG);box(2*EX-.3,EH-CY1,.02,m.plaster,0,(CY1+EH)/2,HZ-.46,hroofG);
-  {const n=3,dx=(2*EX)/n;for(let i=0;i<n;i++){const x0=-EX+i*dx;glaze('x',HZ-.225,x0+.12,x0+dx-.12,CY0,CY1,0);if(i)box(.2,CY1-CY0,.45,m.conc,x0,(CY0+CY1)/2,HZ-.225,hroofG)}}
+  {const n=5,dx=(2*EX)/n;for(let i=0;i<n;i++){const x0=-EX+i*dx;glaze('x',HZ-.225,x0+.12,x0+dx-.12,CY0,CY1,0);if(i)box(.2,CY1-CY0,.45,m.conc,x0,(CY0+CY1)/2,HZ-.225,hroofG)}}
   box(2*EX-.3,EH-GF,.02,m.plaster,0,(GF+EH)/2,EZ+.02,hroofG);
   box(2*EX-.3,.02,HZ-.45-EZ,m.plasterK,0,EH-.01,(EZ+HZ-.45)/2,hroofG);box(2*EX+.3,.45,HZ-EZ,m.conc,0,EH+.225,(EZ+.2+HZ+.2)/2,hroofG);
   box(2*EX-.3,.3,.12,m.millS,0,GF+.15,HZ-.51,hroofG);for(const s of [-1,1])box(.12,.3,HZ-.45-EZ,m.millS,s*(EX-.21),GF+.15,(EZ+HZ-.45)/2,hroofG);
-  // dining room: a long table under one chandelier
-  {const cx=-11.6;box(5.8,.08,1.4,m.oakD,cx,F0+.78,0);for(const x of [cx-2,cx+2])box(.3,.7,.9,m.oakD,x,F0+.37,0);for(let i=0;i<6;i++){const x=cx-2.5+i;for(const s of [-1,1]){box(.48,.05,.48,m.oakD,x,F0+.47,s*1.05);box(.48,.62,.05,m.velvet,x,F0+.8,s*1.3)}}box(7,.012,3.6,m.rug,cx,F0+.036,0);chandelier(cx,GF,0,1.1);box(3,.9,.5,m.oakD,cx,F0+.45,-HZ+.8);tlamp(cx-1,F0+.9,-HZ+.8);tlamp(cx+1,F0+.9,-HZ+.8)}
-  // living hall: a stone fireplace on the end wall, sofas facing across it, two chandeliers
-  {const fx=HX-.45;box(.45,1.5,2.8,m.stone,fx-.22,F0+.75,0);box(.5,.12,3.1,m.stone,fx-.26,F0+1.56,0);box(.2,.95,1.5,m.felt,fx-.42,F0+.55,0);box(.12,.35,1.1,m.fire,fx-.5,F0+.26,0);PL(fx-1.2,F0+.6,0,0xff8a3a,2.4,9,'fire');
-   for(const s of [-1,1]){box(3.0,.42,.95,m.cush,12.2,F0+.21,s*2.3);box(3.0,.48,.2,m.cush,12.2,F0+.64,s*2.78);box(.5,.4,.5,m.oakD,10.2,F0+.2,s*2.4);tlamp(10.2,F0+.4,s*2.4)}box(1.6,.4,.8,m.oakD,12.2,F0+.2,0);box(5.4,.012,4.8,m.rug2,12.4,F0+.036,0);for(const s of [-1,1]){box(.9,.45,.9,m.velvet,8.6,F0+.22,s*.9);box(.9,.5,.16,m.velvet,8.2,F0+.6,s*.9).rotation.y=Math.PI/2}
-   chandelier(9.4,GF,0,1);chandelier(14.0,GF,0,1)}
+  // the archive hall: a column of drawers for each generation along the blind back wall, a long table, two chandeliers; climate-controlled, high above the cistern
+  {const xa=-(XP+HX)/2,wd=HX-XP-1.2,ax0=xa-wd/2,cw2=wd/6,zb=-HZ+.45,DF=[],DE=[],PU=[];
+   for(let g=0;g<6;g++){const xc=ax0+(g+.5)*cw2,full=g<S.gens;for(let rr=0;rr<7;rr++){const y=F0+.42+rr*.43;(full?DF:DE).push([cw2*.93,.39,.4,xc,y+.195,zb+.2]);PU.push([.16,.03,.03,xc,y+.21,zb+.42])}}
+   merged(DF,m.oak);merged(DE,m.millS);merged(PU,m.bronze);box(wd,.4,.5,m.millD,xa,F0+.2,zb+.25);box(wd,.19,.52,m.millS,xa,F0+3.52,zb+.26);for(let g=0;g<=6;g++)box(.08,3.43,.52,m.millD,ax0+g*cw2,F0+1.715,zb+.26);
+   box(5.6,.08,1.3,m.oakD,xa,F0+.78,-3);for(const x of [xa-2.4,xa+2.4])box(.14,.74,.9,m.oakD,x,F0+.37,-3);for(let i=-2;i<=2;i++)for(const s of [-1,1]){box(.48,.05,.48,m.oakD,xa+i*1.05,F0+.46,-3+s*1.0);box(.48,.62,.05,m.velvet,xa+i*1.05,F0+.8,-3+s*1.25)}
+   chandelier(xa,GF,-5,1);chandelier(xa,GF,7,1);L('Archive hall: a column of drawers for each generation; kept dry and even, far above the cistern',xa,UF+2,-6)}
+  // dining room: a long table under a chandelier
+  {const cx=-(EX+XP)/2,tz=-5;box(7.8,.08,1.4,m.oakD,cx,F0+.78,tz);for(const x of [cx-2.9,cx+2.9])box(.3,.7,.9,m.oakD,x,F0+.37,tz);for(let i=0;i<8;i++){const x=cx-3.5+i;for(const s of [-1,1]){box(.48,.05,.48,m.oakD,x,F0+.47,tz+s*1.05);box(.48,.62,.05,m.velvet,x,F0+.8,tz+s*1.3)}}box(9.2,.012,3.8,m.rug,cx,F0+.036,tz);chandelier(cx,GF,tz,1.2);chandelier(cx,GF,8,1.1)}
+  // living hall: a stone fireplace on the kitchen wall, sofas facing across it, two chandeliers
+  {const fx=XP-.15,fz=-5,sx=fx-4.35;box(.45,1.5,2.8,m.stone,fx-.22,F0+.75,fz);box(.5,.12,3.1,m.stone,fx-.26,F0+1.56,fz);box(.2,.95,1.5,m.felt,fx-.42,F0+.55,fz);box(.12,.35,1.1,m.fire,fx-.5,F0+.26,fz);PL(fx-1.2,F0+.6,fz,0xff8a3a,2.4,9,'fire');
+   for(const s of [-1,1]){box(3.0,.42,.95,m.cush,sx,F0+.21,fz+s*2.3);box(3.0,.48,.2,m.cush,sx,F0+.64,fz+s*2.78);box(.5,.4,.5,m.oakD,sx-2,F0+.2,fz+s*2.4);tlamp(sx-2,F0+.4,fz+s*2.4)}box(1.6,.4,.8,m.oakD,sx,F0+.2,fz);box(5.4,.012,4.8,m.rug2,sx+.2,F0+.036,fz);for(const s of [-1,1]){box(.9,.45,.9,m.velvet,sx-3.6,F0+.22,fz+s*.9);box(.9,.5,.16,m.velvet,sx-4,F0+.6,fz+s*.9).rotation.y=Math.PI/2}
+   chandelier(sx-1.2,GF,fz,1.1);chandelier((EX+XP)/2,GF,8,1.1)}
+  // the kitchen and the family table
+  {const kx=(XP+HX)/2,kw=HX-XP-1.2;box(kw,.9,.65,m.oakD,kx,F0+.45,-HZ+.8);box(kw,.05,.7,m.stone,kx,F0+.925,-HZ+.8);box(4,.9,1.2,m.oakD,kx,F0+.45,-6);box(4.2,.05,1.4,m.stone,kx,F0+.925,-6);
+   box(3.4,.06,1.1,m.oakD,kx,F0+.76,6);for(const x of [kx-1.4,kx+1.4])box(.1,.73,.9,m.oakD,x,F0+.37,6);for(let i=-1;i<=1;i++)for(const s of [-1,1]){box(.46,.05,.46,m.oakD,kx+i*1.05,F0+.46,6+s*.85);box(.46,.55,.05,m.oakD,kx+i*1.05,F0+.75,6+s*1.08)}tlamp(kx,F0+.95,-6);
+   L('Kitchen, and the family table',kx,UF+2,0)}
   // entry hall: a round table under the largest chandelier, the glass core beyond
-  {const ez=(EZ+HZ-.45)/2;cyl(.85,.85,.06,m.oakD,0,F0+.8,ez,house,32);cyl(.16,.32,.77,m.oakD,0,F0+.39,ez,house,16);cyl(.16,.1,.5,m.ceram,0,F0+1.08,ez,house,16);chandelier(0,EH,ez,1.6,2.2);for(const x of [-4.8,4.8]){box(1.6,.86,.45,m.oakD,x,F0+.43,-HZ+.75);tlamp(x,F0+.86,-HZ+.75)}}
-  // the floor hatch over the glass chamber's ladder
-  if(S.chamber)box(1.1,.02,1.1,m.bronzeD,6.8+.01,F0+.038,0);
-  // the bar above: bedrooms behind a long band of glass, a solid back, solar on the roof (the main roof only)
-  {const xs=[];for(let i=0;i<=5;i++)xs.push(-HX+i*6.8);const bay=i=>xs[i+1]<=-6.5-.3||xs[i]>=6.5+.3;wallL('x',BZ1-.2,-HX,HX,xs.slice(0,-1).map((x,i)=>[x+.25,xs[i+1]-.25,UF+.1,UB-.35]).filter((q,i)=>bay(i)),UF,UB,.4,m.lime,hroofG);for(let i=0;i<5;i++)if(bay(i))glaze('x',BZ1-.25,xs[i]+.25,xs[i+1]-.25,UF+.1,UB-.35,0);
-   wallL('x',BZ0+.2,-HX,HX,winX.map(x=>[x-.6,x+.6,UF+.9,UB-.6]),UF,UB,.4,m.lime,hroofG);for(const s of [-1,1])wallL('z',s*(HX-.2),BZ0,BZ1,[],UF,UB,.4,m.lime,hroofG);
+  {const ez=(EZ+HZ-.45)/2;cyl(.85,.85,.06,m.oakD,0,F0+.8,ez,house,32);cyl(.16,.32,.77,m.oakD,0,F0+.39,ez,house,16);cyl(.16,.1,.5,m.ceram,0,F0+1.08,ez,house,16);chandelier(0,EH,ez,1.8,2.6);for(const s of [-1,1]){box(.45,.86,1.6,m.oakD,s*(EX-.45),F0+.43,ez);tlamp(s*(EX-.45),F0+.86,ez)}}
+  // the bar above: six family suites behind a long band of glass, a corridor along the back, a solid back wall, the roof planted or under solar
+  {const sB=[-HX,-24.1,-14.2,-4.3,4.3,14.2,24.1,HX],cor=BZ0+1.8,fo=[];
+   for(let i=0;i<7;i++){if(i===3)continue;let a=sB[i]+.3,b=sB[i+1]-.3;if(a<-EX&&b>-EX)b=-EX-.3;if(a<EX&&b>EX)a=EX+.3;if(b-a>1)fo.push([a,b])}
+   wallL('x',BZ1-.2,-HX,HX,fo.map(q=>[q[0],q[1],UF+.1,UB-.35]),UF,UB,.4,m.lime,hroofG);for(const q of fo){const n=Math.max(1,Math.round((q[1]-q[0])/2.6)),d=(q[1]-q[0])/n;for(let i=0;i<n;i++)glaze('x',BZ1-.25,q[0]+i*d,q[0]+(i+1)*d,UF+.1,UB-.35,0);box(q[1]-q[0],UB-UF-.6,.01,m.glowW,(q[0]+q[1])/2,(UF+UB)/2,BZ1-.6,hroofG)}
+   wallL('x',BZ0+.2,-HX,HX,winX.map(x=>[x-.6,x+.6,UF+.9,UB-.6]),UF,UB,.4,m.lime,hroofG);for(const x of winX)glaze('x',BZ0+.25,x-.6,x+.6,UF+.9,UB-.6,0);for(const s of [-1,1])wallL('z',s*(HX-.2),BZ0,BZ1,[],UF,UB,.4,m.lime,hroofG);
+   plateN(rect(-HX+.4,BZ0+.4,HX-.4,BZ1-.4),[holeU],UF+.02,.02,m.oakH,hroofG);
+   const sc=[];for(let i=0;i<7;i++)if(i!==3)sc.push((sB[i]+sB[i+1])/2);
+   wallL('x',cor,-HX+.4,HX-.4,sc.map(x=>[x-.55,x+.55,UF,UF+2.4]).concat([[-4.3,4.3,UF,UB]]),UF,UB,.15,m.plaster,hroofG);
+   for(let i=1;i<7;i++)wallL('z',sB[i],cor+.08,BZ1-.4,[],UF,UB,.2,m.plaster,hroofG);
+   // generation 1 takes the east suite beside the core, 2 the west, then outward
+   const ord=[4,2,5,1,6,0];G.suites=[];ord.forEach((i,k)=>{const a=sB[i],b=sB[i+1],xc=(a+b)/2,gen=k+1,live=gen<=S.gens;G.suites.push({a,b,xc,gen,live,cor});
+    if(live){const fr=new THREE.Group();fr.position.set(xc,UF,cor+2.1);house.add(fr);bedSet(fr);L('Generation '+gen+'’s suite',xc,UR+1.6,(cor+BZ1)/2)}else L('A suite kept for a generation to come',xc,UR+1.6,(cor+BZ1)/2)});
    box(2*HX+.4,.45,BZ1-BZ0+.4,m.conc,0,UB+.225,(BZ0+BZ1)/2,hroofG);for(const [w,d,x,z] of [[2*HX+.4,.3,0,BZ0-.05],[2*HX+.4,.3,0,BZ1+.05],[.3,BZ1-BZ0,-HX-.05,(BZ0+BZ1)/2],[.3,BZ1-BZ0,HX+.05,(BZ0+BZ1)/2]])box(w,.55,d,m.conc,x,UR+.27,z,hroofG);
-   for(const s of [-1,1])box(HX-.5-6.8,UB-UF-.6,.01,m.glowW,s*(HX-.5+6.8)/2,(UF+UB)/2,BZ1-.6,hroofG);
-   if(!S.roofPV){box(2*HX-.6,.12,BZ1-BZ0-.6,m.berm,0,UR+.06,(BZ0+BZ1)/2,hroofG);G.roofPV=0}else{const SP=[];for(let j=0;j<3;j++)for(let i=0;i<14;i++)SP.push([-14.3+i*2.2,UR+.55,BZ0+1.4+j*2.3]);inst(new THREE.BoxGeometry(2,.04,1.1),m.solar,SP,hroofG,o=>o.rotation.set(.42,0,0));G.roofPV=SP.length}
+   if(!S.roofPV){box(2*HX-.6,.12,BZ1-BZ0-.6,m.berm,0,UR+.06,(BZ0+BZ1)/2,hroofG);G.roofPV=0}else{const SP=[];for(let j=0;j<6;j++)for(let i=0;i<30;i++){const x=-31.9+i*2.2;if(Math.abs(x)<4.4)continue;SP.push([x,UR+.55,BZ0+1.4+j*2.3])}inst(new THREE.BoxGeometry(2,.04,1.1),m.solar,SP,hroofG,o=>o.rotation.set(.42,0,0));G.roofPV=SP.length}
    // the roof terrace over the halls, behind the front parapet
    for(const s of [-1,1])box(HX-.4-EX-.15,.05,HZ-BZ1-.5,m.stone,s*(EX+.15+HX-.4)/2,UF+.025,(BZ1+HZ)/2-.2,hroofG);for(const s of [-1,1])box(.4,1.1,HZ-BZ1,m.conc,s*(HX-.2),UF+.55,(BZ1+HZ)/2,hroofG);
-   L('das Zuhause, half-sunk: three classical halls on the court floor, bedrooms in the bar above, the roof terrace in front',-8,UR+3.5,0)}
-  // the glass core: twin glass lifts from the cistern floor to a lantern on the roof
-  {const z0=-6.45,z1=-3.55,cz=(z0+z1)/2,yb=CB,yt=UR+1.5;
-   if(S.core==='glass'){const PO=[],lv=[CT,yBr-.1,F0+.02,GF+.2,UF+.02,UB+.2,UR,yt-.08];for(const x of [-2.6,0,2.6])for(const z of [z0,z1])PO.push([.16,yt-yb,.16,x,(yb+yt)/2,z]);for(const y of lv){for(const z of [z0,z1])PO.push([5.36,.14,.12,0,y,z]);for(const x of [-2.6,0,2.6])PO.push([.12,.14,z1-z0,x,y,cz])}merged(PO,m.steel);
+   L('das Zuhause: five bays on the court floor, six family suites in the bar above, the roof terrace in front',-16,UR+4,-6)}
+  // the glass core: twin glass lifts from the underground chamber to a lantern on the roof
+  {const z0=cz-1.6,z1=cz+1.6,yb=B1F-1.4,yt=UR+1.5;
+   if(S.core==='glass'){const PO=[],lv=[yb+.07,B1F+.02,F0+.02,GF+.2,UF+.02,UB+.2,UR,yt-.08];for(const x of [-2.6,0,2.6])for(const z of [z0,z1])PO.push([.16,yt-yb,.16,x,(yb+yt)/2,z]);for(const y of lv){for(const z of [z0,z1])PO.push([5.36,.14,.12,0,y,z]);for(const x of [-2.6,0,2.6])PO.push([.12,.14,z1-z0,x,y,cz])}merged(PO,m.steel);
     const GG=[];for(const x of [-1.3,1.3])GG.push([2.44,yt-yb,.02,x,(yb+yt)/2,z0+.08],[2.44,yt-yb,.02,x,(yb+yt)/2,z1-.08]);for(const x of [-2.52,0,2.52])GG.push([.02,yt-yb,z1-z0-.16,x,(yb+yt)/2,cz]);merged(GG,m.glass);box(5.5,.04,z1-z0+.3,m.glass,0,yt+.02,cz);
-    G.cabs=[];for(const x of [-1.3,1.3]){const c=new THREE.Group();c.position.set(x,F0+.05,cz);house.add(c);box(2.1,.06,2.3,m.bronzeD,0,0,0,c);box(2.1,.06,2.3,m.bronzeD,0,2.6,0,c);box(2.0,.03,2.2,m.stone,0,.04,0,c);for(const sx of [-1,1])for(const sz of [-1,1])box(.04,2.6,.04,m.bronzeD,sx*1.03,1.3,sz*1.13,c);G.cabs.push(c)}
-    L('The glass core: twin glass lifts from the cistern to a lantern on the roof',0,yt+1.6,cz)}
-   else{box(5.4,yt-yb-1.5,z1-z0,m.concS,0,(yb+yt-1.5)/2,cz);for(const x of [-1.3,1.3])box(1.4,2.6,.05,m.bronzeD,x,F0+1.3,z1+.03);L('A solid core, with the lifts inside',0,yt,cz)}}
-  // Doric parts, shared by the portico and the colonnade: a tapered column, a triglyph entablature, a pediment
-  const dcol=(x,z,y0,h,r,mt,g=house)=>{const hs=h-r*1.1;cyl(r*.84,r,hs,mt,x,y0+hs/2,z,g,24);cyl(r*1.18,r*.86,r*.5,mt,x,y0+hs+r*.25,z,g,24);box(r*2.6,r*.6,r*2.6,mt,x,y0+h-r*.3,z,g)};
-  // an entablature along x from x0 to x1, its front face at zf, depth d back from it: architrave, a frieze of triglyphs with carved metopes (a bunch of grapes in each), a cornice; returns its top
-  const entab=(x0,x1,zf,d,y,mt,mtD,tw,g=house)=>{const Lx=x1-x0,xc=(x0+x1)/2,zc=zf-d/2,T=[],Mc=[];box(Lx,.7,d,mt,xc,y+.35,zc,g);box(Lx,.85,d-.12,mt,xc,y+1.125,zc-.06,g);
-   const n=Math.max(2,Math.round(Lx/tw)),st2=Lx/n;for(let k=0;k<=n;k++){const tx=x0+k*st2;T.push([.5,.85,.1,tx,y+1.125,zf-.06]);for(const g of [-.12,.12])T.push([.06,.75,.04,tx+g,y+1.1,zf+.0])}
-   for(let k=0;k<n;k++){const mx=x0+(k+.5)*st2;for(const [gx,gy] of [[-.12,.18],[0,.18],[.12,.18],[-.06,.04],[.06,.04],[0,-.1]])Mc.push([mx+gx,y+1.125+gy,zf-.08]);T.push([.04,.16,.04,mx,y+1.125+.33,zf-.1])}
-   merged(T,mtD,g);inst(new THREE.SphereGeometry(.075,10,8),mtD,Mc,g);box(Lx+.7,.2,d+.7,mt,xc,y+1.65,zc,g);box(Lx+.9,.22,d+.9,mt,xc,y+1.86,zc,g);return y+1.97};
-  const pedi=(xc,zf,d,w,h,y,mt)=>{const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.lineTo(-w/2,0);const g=new THREE.Group();g.position.set(xc,y,zf-d);house.add(g);extr(sh,d,mt,g);const g2=new THREE.Group();g2.position.set(xc,y+.02,zf+.06);house.add(g2);const ln=Math.hypot(w/2,h),an=Math.atan2(h,w/2);for(const sx of [-1,1]){const c=box(ln+.3,.22,.35,mt,sx*w/4,h/2+.1,0,g2);c.rotation.z=-sx*an}};
-  // the facade on the court: Leitha limestone, a rusticated base, pilasters with deep-set windows between them, a carved frieze and cornice along the roof line
-  {const zf=HZ,yR=F0+2.6,RU=[],PI=[],RV=[];const piers=[[-HX,-15.6],[-13.2,-12],[-9.6,-8.4],[-6,-4.8],[-2.4,-1.25],[1.25,2.4],[4.8,6],[8.4,9.6],[12,13.2],[15.6,HX]];
-   for(const [a,b] of piers){const c=(a+b)/2,w=b-a;for(let y=F0+.5;y<yR;y+=.5)RU.push([w+.02,.05,.06,c,y,zf+.01]);RU.push([w,.25,.16,c,yR+.12,zf+.06])}
-   for(const x of [-16.8,-12.6,-9,-5.4,-1.8,1.8,5.4,9,12.6,16.8]){PI.push([.62,UF+.1-yR-.5,.22,x,(yR+.25+UF-.4)/2+.05,zf+.11],[.82,.32,.3,x,UF-.1,zf+.15],[.78,.25,.28,x,yR+.37,zf+.14])}
-   for(const x of winX){RV.push([.22,wH-F0,.42,x-ww/2-.11,(F0+wH)/2,zf+.21],[.22,wH-F0,.42,x+ww/2+.11,(F0+wH)/2,zf+.21],[.5,.5,.44,x,wH+.42,zf+.22])}
+    G.cabs=[];for(const x of [-1.3,1.3]){const c=new THREE.Group();c.position.set(x,B1F+.05,cz);house.add(c);box(2.1,.06,2.3,m.bronzeD,0,0,0,c);box(2.1,.06,2.3,m.bronzeD,0,2.6,0,c);box(2.0,.03,2.2,m.stone,0,.04,0,c);for(const sx of [-1,1])for(const sz of [-1,1])box(.04,2.6,.04,m.bronzeD,sx*1.03,1.3,sz*1.13,c);G.cabs.push(c)}
+    L('The glass core: twin glass lifts from the underground chamber to a lantern on the roof, with a stone stair wound round them',0,yt+1.6,cz)}
+   else{box(5.4,yt-yb-1.5,z1-z0,m.concS,0,(yb+yt-1.5)/2,cz);for(const y of [B1F,F0,UF])for(const x of [-1.3,1.3])box(1.4,2.6,.05,m.bronzeD,x,y+1.3,z1+.03);L('A solid core, with the lifts inside and the stair wound round it',0,yt,cz)}}
+  // the stone stair wound round the core, from the chamber up to the suites: real steps (under 18 cm by 28 cm), a handrail all the way, a light under each nose.
+  // It is the way out in a fire and the way down when the power is off. Each storey is one turn: up the east side, across the back, down the west side to the front, where the lifts open.
+  {const tg=.28,w=sw2;
+   const flight=(x0,z0,dx,dz,n,y0,r)=>{const grp=new THREE.Group();grp.position.set(x0,0,z0);grp.rotation.y=Math.atan2(-dz,dx);house.add(grp);const NL=[];
+     for(let i=0;i<n;i++){const top=y0+(i+1)*r;box(tg+.02,r+.14,w,m.stone,(i+.5)*tg,top-(r+.14)/2,0,grp);NL.push([.03,.025,w-.4,i*tg+.035,top-r-.03,0])}merged(NL,m.stepL,grp);
+     const ln=Math.hypot(n*tg,n*r),an=Math.atan2(r,tg),mid2=(o,y)=>[n*tg/2,y0+n*r/2+y,o];
+     for(const [bw,bh,bd,o,y,mt] of [[ln,.2,w,0,-.28,m.stone],[ln,.9,.02,w/2-.04,.5,m.glass],[ln,.05,.06,w/2-.06,.97,m.bronze],[ln,.04,.04,-w/2+.06,.9,m.bronze]]){const p=mid2(o,y),b=box(bw,bh,bd,mt,p[0],p[1],p[2],grp);b.rotation.z=an}};
+   const slab=(x0,x1,z0,z1,y)=>{if(Math.abs(x1-x0)>.01&&Math.abs(z1-z0)>.01)box(Math.abs(x1-x0),.25,Math.abs(z1-z0),m.stone,(x0+x1)/2,y-.125,(z0+z1)/2)};
+   const lap=(y0,nE,nB,nW,r)=>{flight(cax+w/2,zfr,0,-1,nE,y0,r);let y=y0+nE*r;slab(cax,xo,zbk,zfr-nE*tg,y);
+     flight(cax,zbk+w/2,-1,0,nB,y,r);y+=nB*r;slab(-xo,cax-nB*tg,zbk,zbk+w,y);slab(-xo,-cax,zbk+w,zfr-nW*tg,y);flight(-cax-w/2,zfr-nW*tg,0,1,nW,y,r);return y+nW*r};
+   lap(B1F,8,10,8,(F0-B1F)/26);lap(F0,12,12,12,(UF-F0)/36);
+   // glass guards round the stair well, on the hall floor and the suites' floor
+   for(const y of [F0,UF]){box(.02,1,zfr-zbk,m.glass,xo,y+.5,(zbk+zfr)/2);box(.02,1,zfr-zbk,m.glass,-xo,y+.5,(zbk+zfr)/2);box(2*xo,1,.02,m.glass,0,y+.5,zbk);box(.06,.05,zfr-zbk,m.bronze,xo,y+1,(zbk+zfr)/2);box(.06,.05,zfr-zbk,m.bronze,-xo,y+1,(zbk+zfr)/2);box(2*xo,.05,.06,m.bronze,0,y+1,zbk)}
+   G.stairR=[(F0-B1F)/26,(UF-F0)/36];L('A stone stair wound round the core, from the chamber to the suites: the fire escape, and the way down if the power is off. No ladders',xo+1.5,F0+2.4,cz)}
+  // the facade on the court: Leitha limestone, a rusticated base, pilasters with deep-set windows between them, a carved frieze and cornice along the roof line, all scaled up with the house
+  {const zf=HZ,yR=F0+3.2,RU=[],PI=[],RV=[],ops=winX.map(x=>[x-ww/2,x+ww/2]).concat([[-1.25,1.25]]).sort((p,q)=>p[0]-q[0]),piers=[];let u=-HX;for(const o of ops){if(o[0]>u)piers.push([u,o[0]]);u=o[1]}piers.push([u,HX]);
+   for(const [a,b] of piers){const c=(a+b)/2,w=b-a;for(let y=F0+.7;y<yR;y+=.7)RU.push([w+.02,.07,.08,c,y,zf+.01]);RU.push([w,.32,.2,c,yR+.16,zf+.08])}
+   const pX=[];for(let k=0;k<=8;k++)pX.push(-(1.8+3.6*k),1.8+3.6*k);pX.push(-HX+.6,HX-.6);
+   for(const x of pX)PI.push([.8,UF+.1-yR-.6,.26,x,(yR+.32+UF-.5)/2+.05,zf+.13],[1.05,.4,.34,x,UF-.1,zf+.17],[1.0,.3,.32,x,yR+.47,zf+.16]);
+   for(const x of winX)RV.push([.22,wH-F0,.42,x-ww/2-.11,(F0+wH)/2,zf+.21],[.22,wH-F0,.42,x+ww/2+.11,(F0+wH)/2,zf+.21],[.5,.5,.44,x,wH+.42,zf+.22]);
    // every opening gets a round head: an arch panel fills the top of the opening in the wall, with a moulded arched casing round the windows on the court
    const archTop=(x,z,yt,w,d,ry,g=house)=>{const r=w/2,q=new THREE.Group();q.position.set(x,yt-r,z);q.rotation.y=ry;g.add(q);extr(archShape(w,r+.01,0),d,m.lime,q)};
    for(const x of winX){archTop(x,zf-.45,wH,ww,.45,0);const q=new THREE.Group();q.position.set(x,F0,zf);house.add(q);extr(casingShape(ww,wH-ww/2-F0,.22),.42,m.lime,q)}
    archTop(0,zf-.45,F0+5.17,2.5,.45,0);box(2.4,1.25,.03,m.glass,0,F0+4.55,zf-.3);
-   for(const x of [-14.4,-10.8,-7.2,7.2,10.8,14.4])archTop(x,-HZ,wH,ww,.45,0);for(const sx of [-1,1])for(const z of [-2.5,2.5])archTop(sx>0?HX-.45:-HX,z,wH,1.8,.45,Math.PI/2);
+   for(const x of bX)archTop(x,-HZ,wH,ww,.45,0);for(const sx of [-1,1])for(const z of sZ)archTop(sx>0?HX-.45:-HX,z,wH,1.8,.45,Math.PI/2);
    for(const x of winX)archTop(x,BZ0,UB-.6,1.2,.4,0,hroofG);
    merged(RU,m.limeD);merged(PI,m.lime);merged(RV,m.lime);
-   // the frieze and cornice: a band of carved vine scroll (small bosses) between two mouldings, then dentils and the cornice
-   {const yF=UF+.15,B=[],Dn=[];box(2*HX+.5,.18,.3,m.lime,0,yF,zf+.15);box(2*HX+.5,.18,.3,m.lime,0,yF+.72,zf+.15);for(let x=-HX+.4;x<HX;x+=.75){B.push([x,yF+.36,zf+.06],[x+.37,yF+.5,zf+.06])}for(let x=-HX+.1;x<HX;x+=.3)Dn.push([.16,.16,.16,x,yF+.92,zf+.22]);inst(new THREE.SphereGeometry(.1,8,6),m.limeD,B,house);merged(Dn,m.lime);box(2*HX+.9,.22,.65,m.lime,0,UF+1.1-.11,zf+.2);box(2*HX+1.1,.16,.8,m.lime,0,UF+1.18,zf+.25)}
-   // the sides: the cornice carried round at the hall's eaves
+   // the frieze and cornice: a band of carved vine scroll (bosses) between two mouldings, then dentils and the cornice
+   {const yF=UF+.05,B=[],Dn=[];box(2*HX+.5,.24,.36,m.lime,0,yF,zf+.18);box(2*HX+.5,.24,.36,m.lime,0,yF+.78,zf+.18);for(let x=-HX+.4;x<HX;x+=1.0)B.push([x,yF+.3,zf+.07],[x+.5,yF+.5,zf+.07]);for(let x=-HX+.1;x<HX;x+=.4)Dn.push([.2,.2,.2,x,yF+.98,zf+.26]);inst(new THREE.SphereGeometry(.13,8,6),m.limeD,B,house);merged(Dn,m.lime);box(2*HX+.9,.26,.8,m.lime,0,UF+1.1-.05,zf+.24);box(2*HX+1.1,.2,.95,m.lime,0,UF+1.24,zf+.3)}
    for(const sx of [-1,1])box(.6,.3,2*HZ+.4,m.lime,sx*(HX+.1),GF-.1,0);
    // reed and vine climbing the court walls at the two ends
-   for(const sx of [-1,1])for(const [dx,h] of [[0,4.2],[.9,3.1]]){const v=box(1.2,h,.02,m.leafZ,sx*(HX-.9-dx),F0+h/2,zf+.3);v.castShadow=false}
-   // the portico where the stair meets the court: four Doric columns, a triglyph frieze and a pediment
-   {const zp=HZ+4.1,r=.45,yT=UF+1.1-1.97,xs=[-5.4,-1.8,1.8,5.4];for(const x of xs)dcol(x,zp-.55,F0,yT-F0,r,m.lime);const top=entab(-6.4,6.4,zp,4.1,yT,m.lime,m.limeD,1.8);pedi(0,zp+.2,4.4,13.6,2.3,top,m.lime);box(12.6,.06,3.6,m.stone,0,F0+.03,HZ+2);
-    L('The portico: Doric columns and a pediment, where the stair meets the court',0,top+3.5,zp)}
-   L('The facade: Leitha limestone, a rusticated base, pilasters, deep-set windows and a carved frieze',-12,UF+2.4,zf+1)}
+   for(const sx of [-1,1])for(const [dx,h] of [[0,4.6],[1.1,3.4],[2.3,4.0]]){const v=box(1.3,h,.02,m.leafZ,sx*(HX-1-dx),F0+h/2,zf+.3);v.castShadow=false}
+   // the portico where the stair meets the court: four Doric columns, a triglyph frieze and a pediment, scaled with the house
+   {const zp=HZ+5,r=.52,yT=F0+5.9,s5=1.25;for(const x of [-7.2,-2.4,2.4,7.2])dcol(x,zp-.65,F0,yT-F0,r,m.lime);const top=entab(-8.4,8.4,zp,5,yT,m.lime,m.limeD,2.4,house,s5);pedi(0,zp+.25,5.4,18,2.9,top,m.lime);box(16.8,.06,4.6,m.stone,0,F0+.03,HZ+2.5);
+    L('The portico: Doric columns and a pediment, where the stair meets the court',0,top+4,zp)}
+   L('The facade: Leitha limestone, a rusticated base, pilasters, deep-set windows and a carved frieze',-24,UF+2.6,zf+1)}
   // the colonnade: freestanding, on a raised terrace between the stair head and the forecourt, a view frame with das Zuhause centred in its middle arch
   if(S.cols){const n=S.colN|0,bay=4.6,ty=1.05,ch=6.2,Rc=zT+6,dA=bay/Rc,T0=-n*dA/2,at=(r,t)=>[r*Math.sin(t),r*Math.cos(t)],piers=[];
    // the terrace: a curved plinth following the arc, with steps up at the middle front and back
@@ -803,29 +839,61 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
    let top=0;for(let i=0;i<n;i++){const t=T0+(i+.5)*dA,c=2*Rc*Math.sin(dA/2),r=Rc*Math.cos(dA/2),p=at(r,t),g=new THREE.Group();g.position.set(p[0],0,p[1]);g.rotation.y=t;house.add(g);const q=new THREE.Group();q.position.set(0,ty+ch-1.75,-.8);g.add(q);extr(archShape(c-1.1,3.35,0),1.6,m.lime,q);top=entab(-c/2-.36,c/2+.36,1.4,2.8,ty+ch+1.6,m.lime,m.limeD,c/2,g)}
    G.colT={z:Rc,y:ty,piers};L('The colonnade: freestanding on a curved terrace, a view frame. From here das Zuhause sits in the middle arch',0,top+3,Rc)}}
 
- /* ---------- under the house: the cistern, the glass chamber, the wine cellar ---------- */
- {const x1=13.3,z1=6.3;box(2*x1+.9,.45,2*z1+.9,m.concD,0,CB-.225,0);for(const z of [-z1-.225,z1+.225])box(2*x1+.9,CT-CB,.45,m.concD,0,(CB+CT)/2,z);for(const s of [-1,1])wallL('z',s*(x1+.225),-z1,z1,s<0?[[-1.1,1.1,yBr-.1,CT]]:[],CB,CT,.45,m.concD);
-  const wl=CB+S.cis*.6;box(2*x1-.02,wl-CB,2*z1-.02,m.cisW,0,(CB+wl)/2,0);G.cisWL=wl;
-  for(const x of [-10.5,-7,-3.5,0,3.5,7,10.5])for(const z of [-3.15,0,3.15]){if(Math.abs(x)<3&&z<-1)continue;if(S.chamber&&x>3&&x<10.6&&Math.abs(z)<2.6)continue;if(z===0&&x<0)continue;cyl(.3,.3,CT-CB-1,m.concS,x,CB+(CT-CB-1)/2,z,house,16);const c=cyl(.95,.3,1,m.concS,x,CT-.5,z,house,4);c.rotation.y=Math.PI/4}
-  // the glass bridge from the lifts to the wine cellar's door
-  {const bx0=-x1,bx1=-2.6,bl=bx1-bx0,bc=(bx0+bx1)/2;box(bl,.06,1.6,m.glass,bc,yBr,0);for(const s of [-1,1]){box(bl,.1,.06,m.bronzeD,bc,yBr+.02,s*.8);box(bl,1.0,.02,m.glass,bc,yBr+.55,s*.8);box(bl,.05,.05,m.bronze,bc,yBr+1.06,s*.8)}for(let x=bx0+1;x<bx1;x+=2.5)for(const s of [-1,1])cyl(.012,.012,CT-yBr,m.steel,x,(CT+yBr)/2,s*.8,house,6)}
-  for(const [x,z,ry] of [[-9,-z1+.01,0],[-3,-z1+.01,0],[3,-z1+.01,0],[9,-z1+.01,0],[-9,z1-.01,Math.PI],[3,z1-.01,Math.PI],[9,z1-.01,Math.PI]])wash(x,wl,z,ry,1.4,CT-wl);PL(-6,wl+.8,0,0xffd8a8,2.6,16,'cis');PL(6,wl+.8,0,0xffd8a8,2.6,16,'cis');
-  if(S.chamber){const cx=6.8,cw=5.4,cd=4.2,ch=2.8,ytp=CT-.6,yf=ytp-ch;box(cw,.12,cd,m.stone,cx,yf-.06,0);merged([[cw,ch,.02,cx,yf+ch/2,-cd/2],[cw,ch,.02,cx,yf+ch/2,cd/2],[.02,ch,cd,cx-cw/2,yf+ch/2,0],[.02,ch,cd,cx+cw/2,yf+ch/2,0],[cw,.02,cd,cx,ytp,0]],m.glass);
-   const ED=[];for(const y of [yf,ytp])for(const s of [-1,1])ED.push([cw,.08,.08,cx,y,s*cd/2],[.08,.08,cd,cx+s*cw/2,y,0]);for(const sx of [-1,1])for(const sz of [-1,1])ED.push([.08,ch,.08,cx+sx*cw/2,yf+ch/2,sz*cd/2]);merged(ED,m.steel);
-   for(const sx of [-1,1])for(const sz of [-1,1])cyl(.03,.03,.6,m.steel,cx+sx*(cw/2-.2),ytp+.3,sz*(cd/2-.2));
-   const LD=[];for(const s of [-1,1])LD.push([.05,F0-yf,.05,cx+s*.25,(yf+F0)/2,0]);for(let y=yf+.3;y<F0;y+=.3)LD.push([.5,.03,.03,cx,y,0]);merged(LD,m.bronzeD);box(1.8,.42,.5,m.cush,cx,yf+.21,1.6);
-   G.chamber={cx,yf,ytp};L('Glass chamber, hung from the cistern’s roof and half under water; a ladder down its centre',cx,ytp+1.2,0)}
-  L('The cistern: ≈ '+Math.round(2*x1*2*z1*S.cis*.6)+' m³ of rain under the house, among columns with flared heads',-7,CT-.8,-4.5)}
- {const x0=-25.6,x1=-13.75,len=x1-x0,cx=(x0+x1)/2,rv=2.0,ys=CE+.8,sDS=m.stoneD.clone();sDS.side=THREE.DoubleSide;box(len,.3,rv*2+.7,m.concD,cx,CE-.15,0);box(len,.03,rv*2,m.stone,cx,CE+.015,0);for(const s of [-1,1])box(len,ys-CE,.3,m.stoneD,cx,(CE+ys)/2,s*(rv+.15));
-  const vg=new THREE.CylinderGeometry(rv+.15,rv+.15,len,28,1,true,0,Math.PI);vg.rotateZ(Math.PI/2);add(new THREE.Mesh(vg,sDS),cx,ys,0);box(.3,rv+.9,rv*2+.3,m.stoneD,x0-.15,CE+(rv+.9)/2,0);
-  const RK=[],bot=new THREE.MeshStandardMaterial({color:C('#22302a'),roughness:.3,metalness:.2});for(const s of [-1,1]){for(let x=x0+2.6;x<x1-2.6;x+=.9)RK.push([.04,1.7,.42,x,CE+.85,s*(rv-.25)]);for(let y=CE+.1;y<CE+1.8;y+=.34)RK.push([len-5.2,.03,.42,cx,y,s*(rv-.25)]);box(len-5.3,1.6,.3,bot,cx,CE+.9,s*(rv-.3))}merged(RK,m.oakD);
-  for(let i=0;i<3;i++){const b=cyl(.42,.42,.95,m.oak,x0+.9,CE+.48+(i===2?.84:0),i===2?0:(i?.46:-.46),house,16);b.rotation.z=Math.PI/2}
-  for(let i=0;i<8;i++){const top=yBr-i*(yBr-CE)/8;box(.3,Math.max(.05,top-CE),1.8,m.stone,x1-.15-i*.3,(top+CE)/2,0)}
-  PL(cx,CE+2.1,0,0xffc890,2.2,10,'lamp');for(const s of [-1,1])for(const x of [cx-3,cx+3])wash(x,CE+.1,s*(rv-.05),s>0?Math.PI:0,1,1.6);
-  L('Wine cellar, across a glass bridge from the lifts',cx,CT+1.6,0);
-  // the tunnel on to the press house's barrel cellar, under the court and the ring
-  {const pm=P2(rC+3,mid(RM2('press'))),dx=pm[0]-x0,dz=pm[1],Lt=Math.hypot(dx,dz),g=new THREE.Group();g.position.set((x0+pm[0])/2,CE,dz/2);g.rotation.y=Math.atan2(-dz,dx);house.add(g);box(Lt,.25,2.6,m.concD,0,-.12,0,g);box(Lt,.03,2.0,m.stone,0,.015,0,g);for(const s of [-1,1])box(Lt,2.5,.3,m.concD,0,1.25,s*1.15,g);box(Lt,.25,2.6,m.concD,0,2.62,0,g);
-   L('Tunnel from the press house’s barrel cellar to the wine cellar',(x0+pm[0])/2,F0+1,dz/2)}}
+ /* ---------- below the house, all inside one watertight box: the underground chamber, the cistern under it, the wine cellar ---------- */
+ {const bx=12,bz0=cz-6,bz1=cz+6,tw2=.5,cx0=-4.3,cx1=10.3,cz0=cz-4,cz1=cz+4,cW=.45,xd=3,yS=B1F-2;
+  // the chamber's walls; its floor slab is 2 m thick and is also the cistern's lid; the lift pit is cut 1.4 m into it
+  for(const z of [bz0-tw2/2,bz1+tw2/2])box(2*bx+2*tw2,F0-1-yS,tw2,m.concD,0,(F0-1+yS)/2,z);
+  for(const s of [-1,1])wallL('z',s*(bx+tw2/2),bz0,bz1,s<0?[[cz-1,cz+1,B1F,B1F+2.6]]:[],yS,F0-1,tw2,m.concD);
+  const pit=rect(-2.75,cz-1.68,2.75,cz+1.68),mh=rect(8.9,cz+2.6,9.7,cz+3.4),sh=rect(5.6,cz-1.5,8.6,cz+1.5),hs=[pit,mh].concat(S.chamber?[sh]:[]);
+  plateN(rect(-bx,bz0,bx,bz1),hs,B1F,2,m.concD);plateN(rect(-bx+.05,bz0+.05,bx-.05,bz1-.05),hs,B1F+.03,.03,m.stone);
+  box(5.5,.6,3.36,m.concD,0,B1F-1.7,cz);box(.6,.04,.6,m.bronzeD,1.8,B1F-1.38,cz+1.1);
+  // the cistern: two cells side by side, so one can be emptied and cleaned while the other stays in use; sealed both ways against the salty ground water
+  box(cx1-cx0+2*cW,1.2,cz1-cz0+2*cW,m.concD,(cx0+cx1)/2,CB-.6,cz);
+  for(const z of [cz0-cW/2,cz1+cW/2])box(cx1-cx0+2*cW,CT-CB,cW,m.concD,(cx0+cx1)/2,(CB+CT)/2,z);for(const x of [cx0-cW/2,cx1+cW/2])box(cW,CT-CB,cz1-cz0,m.concD,x,(CB+CT)/2,cz);
+  box(.3,CT-CB,cz1-cz0,m.concD,xd,(CB+CT)/2,cz);box(.36,.8,.9,m.bronzeD,xd,CB+.5,cz);
+  const cA=(cx1-cx0-.3)*(cz1-cz0),hwc=Math.min(CT-CB-.35,S.cis/cA),wl=CB+hwc;G.cisWL=wl;G.cisHW=hwc;G.cisA=cA;
+  for(const [a,b] of [[cx0,xd-.15],[xd+.15,cx1]])box(b-a-.02,hwc,cz1-cz0-.02,m.cisW,(a+b)/2,CB+hwc/2,cz);
+  // the calmed inlet (it turns up at the floor so it never stirs the silt), the floating suction, the overflow with its flap, the manhole and a maintenance ladder
+  cyl(.1,.1,CT-CB-.3,m.steel,cx0+1,(CT+CB+.3)/2,cz1-1);cyl(.2,.2,.3,m.steel,cx0+1,CB+.35,cz1-1);
+  sph(.22,m.bronze,cx1-2,wl-.05,cz0+1.5);cyl(.05,.05,CT-wl,m.alu,cx1-2,(CT+wl)/2,cz0+1.5,house,8);
+  {const o=cyl(.12,.12,1.2,m.steel,cx1+.1,CT-.45,cz0+1.2);o.rotation.z=Math.PI/2;box(.04,.3,.3,m.bronzeD,cx1+.72,CT-.45,cz0+1.2)}
+  {const LD=[];for(const x of [9.05,9.55])LD.push([.05,B1F-CB,.05,x,(B1F+CB)/2,cz+3.3]);for(let y=CB+.3;y<B1F;y+=.3)LD.push([.5,.03,.03,9.3,y,cz+3.3]);merged(LD,m.steel);box(1.0,.03,1.0,m.bronzeD,9.3,B1F+.05,cz+3)}
+  for(const [x,z,ry] of [[-1,cz0+.01,0],[7,cz0+.01,0],[-1,cz1-.01,Math.PI],[7,cz1-.01,Math.PI]])wash(x,wl,z,ry,1.4,CT-wl);PL(-.6,wl+.6,cz,0xffd8a8,2.2,12,'cis');PL(6.7,wl+.6,cz,0xffd8a8,2.2,12,'cis');
+  L('The cistern: two cells, '+S.cis+' m³ of rain, a level below the chamber; cool, dark and below the frost',-3,CB+.6,cz0-1.5);
+  // a glass window in the chamber's floor, over a lit shaft down into the cistern
+  if(S.chamber){box(3,.04,3,m.glass,7.1,B1F+.02,cz);for(const [w,d,x,z] of [[3.1,.06,7.1,cz-1.52],[3.1,.06,7.1,cz+1.52],[.06,3.1,5.58,cz],[.06,3.1,8.62,cz]])box(w,.06,d,m.bronzeD,x,B1F+.05,z);L('A glass window in the floor looks down a lit shaft into the cistern',7.1,B1F+.9,cz)}
+  // the chamber: the lifts open straight into it and the stair comes down round them; what it becomes is still open
+  {box(2.6,.45,.6,m.oakD,-8,B1F+.225,bz1-.8);box(4,.012,3,m.rug2,-8,B1F+.036,cz+2);for(const [x,z,ry] of [[-11.98,cz-3,Math.PI/2],[-11.98,cz+3,Math.PI/2],[-6,bz1-.02,Math.PI],[-6,bz0+.02,0]])upl(x,B1F,z,ry,.55,3);PL(-7,B1F+2.6,cz,0xffd8a8,1.8,14,'cis');PL(8,B1F+2.6,cz+3,0xffd8a8,1.2,10,'cis');
+   L('The underground chamber: the lifts stop here and the stair comes down round them. What it becomes is still open',-7,B1F+3,cz)}
+  // the plant: heat-recovery ventilation, dehumidifiers, the first-flush filter and the pumps, all on the battery circuit
+  {box(2.6,1.6,1.2,m.alu,9.8,B1F+.8,bz0+.9);box(.5,.5,F0-1.4-B1F-1.6,m.alu,9.8,(B1F+1.6+F0-1.4)/2,bz0+.9);for(const x of [7.2,7.9])cyl(.22,.22,.7,m.steel,x,B1F+.35,bz0+.7);box(1.2,1.6,.8,m.alu,11.2,B1F+.8,cz-1.5);
+   L('Plant: heat-recovery ventilation, dehumidifiers, the first-flush filter and the pumps, on the battery circuit',9.8,B1F+2.8,bz0+1)}
+  // tension piles: a sunk house in ground water wants to float; the base slabs and the piles hold it down without counting on a full cistern
+  {const PL2=[];for(let x=-HX+3;x<HX;x+=6.8)for(let z=-HZ+3;z<HZ;z+=7){if(Math.abs(x)<bx+1&&z>bz0-1&&z<bz1+1)continue;PL2.push([x,F0-1-7,z,0,1,14])}
+   for(let x=-bx+2;x<bx;x+=5)for(const z of [bz0+1.5,bz1-1.5]){if(x>cx0-1&&x<cx1+1)continue;PL2.push([x,yS-6,z,0,1,12])}
+   for(let x=cx0+1;x<cx1;x+=3.4)for(const z of [cz0+1,cz1-1])PL2.push([x,CB-1.2-5,z,0,1,10]);
+   inst(new THREE.CylinderGeometry(.3,.3,1,10),m.concD,PL2,house);L('Tension piles and thick base slabs hold the house down against the ground water; the cistern’s weight is never counted on',HX-4,F0-9,-HZ+2)}
+  // the secant-pile walls the court was dug inside, with the water pumped down; they stay as its retaining walls
+  {const SP=[],sr=rO+.5,nS=Math.ceil(span*sr/.8),yb2=F0-8;for(let i=0;i<=nS;i++){const p=P2(sr,a0+span*i/nS);SP.push([p[0],(yb2-.3)/2,p[1],0,1,-.3-yb2])}
+   const nF=Math.ceil(2*oh*(rC+.8)/.8);for(let i=0;i<=nF;i++){const p=P2(rC+.8,a1+2*oh*i/nF);if(Math.abs(p[0])<hw+.6)continue;SP.push([p[0],(yb2-.3)/2,p[1],0,1,-.3-yb2])}
+   inst(new THREE.CylinderGeometry(.45,.45,1,10),m.concD,SP,house);const p=P2(sr,D(110)+TAU);L('Secant-pile walls: the court was dug inside them with the water pumped down; they stay as its retaining walls',p[0],F0-5,p[1])}
+  // the court's sump: the open court collects rain and snowmelt; two pumps on battery backup lift it to the cistern; the overflow runs to a reed bed above flood level
+  {const sx=-(HX+6),sz=HZ+4;box(2.6,.3,2.6,m.concD,sx,F0-2.5,sz);for(const s of [-1,1]){box(.3,2.2,2.6,m.concD,sx+s*1.15,F0-1.3,sz);box(2.6,2.2,.3,m.concD,sx,F0-1.3,sz+s*1.15)}for(const x of [sx-.45,sx+.45])cyl(.2,.2,.8,m.steel,x,F0-1.95,sz);box(2.3,.04,2.3,m.bronzeD,sx,F0+.03,sz);
+   L('Court sump: two pumps on battery backup lift the rain to the cistern; the overflow runs to a reed bed, above flood level',sx,F0+1.4,sz)}
+  // the ground water, drawn in the section: ≈ 1.5 m below the plain, partly salty
+  {const gw=new THREE.Group(),R=rL+60,mt=new THREE.MeshBasicMaterial({color:0x4f8fb5,transparent:true,opacity:.1,depthWrite:false}),mt2=new THREE.MeshBasicMaterial({color:0x2f7fb0,transparent:true,opacity:.75,depthWrite:false});
+   const a=new THREE.Mesh(new THREE.BoxGeometry(2*R,28.5,2*R),mt);a.position.y=-1.5-14.25;gw.add(a);const b=new THREE.Mesh(new THREE.BoxGeometry(2*R,.08,2*R),mt2);b.position.y=-1.5;gw.add(b);gw.renderOrder=4;house.add(gw);G.gw=gw;gw.visible=!!V.sect;
+   L('Ground water, ≈ 1.5 m below the plain and partly salty',-(rC+14),-1,0)}
+  // the wine cellar, off the chamber: cool and steady inside the watertight box, joined by a tunnel to the press house's barrel cellar
+  {const x0=-30,x1=-bx-tw2,len=x1-x0,cx=(x0+x1)/2,rv=2.0,ys=CE+.8,sDS=m.stoneD.clone();sDS.side=THREE.DoubleSide;const wg=new THREE.Group();wg.position.z=cz;house.add(wg);
+   box(len,.3,rv*2+.7,m.concD,cx,CE-.15,0,wg);box(len,.03,rv*2,m.stone,cx,CE+.015,0,wg);for(const s of [-1,1])box(len,ys-CE,.3,m.stoneD,cx,(CE+ys)/2,s*(rv+.15),wg);
+   const vg=new THREE.CylinderGeometry(rv+.15,rv+.15,len,28,1,true,0,Math.PI);vg.rotateZ(Math.PI/2);add(new THREE.Mesh(vg,sDS),cx,ys,0,wg);box(.3,rv+.9,rv*2+.3,m.stoneD,x0-.15,CE+(rv+.9)/2,0,wg);
+   const RK=[],bot=new THREE.MeshStandardMaterial({color:C('#22302a'),roughness:.3,metalness:.2});for(const s of [-1,1]){for(let x=x0+2.6;x<x1-2.6;x+=.9)RK.push([.04,1.7,.42,x,CE+.85,s*(rv-.25)]);for(let y=CE+.1;y<CE+1.8;y+=.34)RK.push([len-5.2,.03,.42,cx,y,s*(rv-.25)]);box(len-5.3,1.6,.3,bot,cx,CE+.9,s*(rv-.3),wg)}merged(RK,m.oakD,wg);
+   for(let i=0;i<3;i++){const b=cyl(.42,.42,.95,m.oak,x0+.9,CE+.48+(i===2?.84:0),i===2?0:(i?.46:-.46),wg,16);b.rotation.z=Math.PI/2}
+   PL(cx,CE+2.1,cz,0xffc890,2.2,10,'lamp');for(const s of [-1,1])for(const x of [cx-3,cx+3])wash(x,CE+.1,cz+s*(rv-.05),s>0?Math.PI:0,1,1.6);
+   L('Wine cellar, off the chamber: cool and steady inside the watertight box',cx,F0+1.6,cz);
+   const pm=P2(rC+3,mid(RM2('press'))),dx=pm[0]-x0,dz=pm[1]-cz,Lt=Math.hypot(dx,dz),g=new THREE.Group();g.position.set((x0+pm[0])/2,CE,(cz+pm[1])/2);g.rotation.y=Math.atan2(-dz,dx);house.add(g);box(Lt,.25,2.6,m.concD,0,-.12,0,g);box(Lt,.03,2.0,m.stone,0,.015,0,g);for(const s of [-1,1])box(Lt,2.5,.3,m.concD,0,1.25,s*1.15,g);box(Lt,.25,2.6,m.concD,0,2.62,0,g);
+   L('Tunnel from the press house’s barrel cellar to the wine cellar',(x0+pm[0])/2,F0+1,(cz+pm[1])/2)}}
 
  /* ---------- boardwalks: a loop round the bank, and a spur to each embassy ---------- */
  const BW=[];{const g0=Math.asin(7/rL),n=Math.ceil((TAU-2*g0)*rL/3),loop=[];for(let i=0;i<=n;i++)loop.push(P2(rL,1.5*Math.PI+g0+(TAU-2*g0)*i/n));BW.push({p:loop,loop:1},{p:[[7,zF],loop[0]]},{p:[[-7,zF],loop[loop.length-1]]});
@@ -847,18 +915,18 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   L(n+' low amber lights on ≈ '+fmtL(G.bwLen)+' of raised boardwalk',P2(rL,D(22))[0],2,P2(rL,D(22))[1])}
 
  /* ---------- the vineyard: Zweigelt right of the drive, Welschriesling left ---------- */
- {const s=S.rowSp,x0=rowX0(s),segL=10,zMin=-150,zMax=S.drive+20,CAZ=[],CAW=[],COR=[],TRK=[],PST=[],GRZ=[],GRW=[],rows=[],spurs=BW.filter(w=>!w.loop).map(w=>w.p),
+ {const s=S.rowSp,x0=rowX0(s),segL=10,zMin=-150*kE,zMax=S.drive+20,CAZ=[],CAW=[],COR=[],TRK=[],PST=[],GRZ=[],GRW=[],rows=[],spurs=BW.filter(w=>!w.loop).map(w=>w.p),
    dSeg=(x,z,a,b)=>{const vx=b[0]-a[0],vz=b[1]-a[1],l2=vx*vx+vz*vz||1,t=cl(((x-a[0])*vx+(z-a[1])*vz)/l2);return Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)},
    circles=[[SA,15],[PT,13],[CEL,15],[POD,16],[CH,14]],
    ok=(x,z)=>{const r=Math.hypot(x,z);if(r<rL+3.5)return false;const qx=x-PD[0],qz=z-PD[1],q1=qx*dC[0]+qz*dC[1],q2=qx*pC[0]+qz*pC[1];if((q1/32)**2+(q2/24)**2<1)return false;if(q1>18&&q1<200&&Math.abs(q2)<12)return false;
     for(const [c,rr] of circles)if(Math.hypot(x-c[0],z-c[1])<rr)return false;if(x>SF[0]-4&&x<SF[1]+4&&z>SF[2]-4&&z<SF[3]+4)return false;for(const p of spurs)for(let i=0;i<p.length-1;i++)if(dSeg(x,z,p[i],p[i+1])<2.8)return false;return true};
-  for(const side of [1,-1])for(let k=0;;k++){const x=side*(x0+k*s);if(Math.abs(x)>150)break;let run=null;const nearR=Math.abs(x)<48;
+  for(const side of [1,-1])for(let k=0;;k++){const x=side*(x0+k*s);if(Math.abs(x)>150*kE)break;let run=null;const nearR=Math.abs(x)<48;
    for(let z=zMin;z<zMax-1;z+=segL){const zc=z+segL/2;if(ok(x,zc)&&ok(x,z+1)&&ok(x,z+segL-1)){(side>0?CAZ:CAW).push([x,.75,zc]);COR.push([x,.75,zc]);if(nearR&&zc<rC+250){PST.push([x,.95,z]);for(let t=.5;t<segL;t+=1)TRK.push([x,.38,z+t]);if(zc<rC+200)(side>0?GRZ:GRW).push([x+.29,.98,zc-2],[x-.29,.98,zc+2.6],[x+.29,.98,zc+3.4])}if(run)run[2]=z+segL;else{run=[x,z,z+segL];rows.push(run)}}else run=null}}
   const cg=geoM(.55,1,segL-.4);cg.translate(0,.5,0);G.vineZ=inst(cg,m.leafZ,CAZ,house);G.vineW=inst(cg,m.leafW,CAW,house);for(const v of [G.vineZ,G.vineW]){v.castShadow=true;v.receiveShadow=true}
   inst(new THREE.BoxGeometry(.05,.05,segL),m.trunk,COR,house);inst(new THREE.BoxGeometry(.08,1.9,.08),m.post,PST,house);inst(new THREE.BoxGeometry(.07,.76,.07),m.trunk,TRK,house);
   const gg=new THREE.DodecahedronGeometry(.1);G.grZ=inst(gg,m.grapeZ,GRZ,house,o=>o.scale.set(1,1.5,1));G.grW=inst(gg,m.grapeW,GRW,house,o=>o.scale.set(1,1.5,1));
   G.plan.rows=rows;G.vineLen=rows.reduce((t,r)=>t+r[2]-r[1],0);
-  plateN([[-150,zMin],[150,zMin],[150,zMax],[-150,zMax]],[circ(0,0,rL+2.5,120),circ(PT[0],PT[1],5.6,40)],.012,.02,m.vsoil,earthG);
+  plateN([[-150*kE,zMin],[150*kE,zMin],[150*kE,zMax],[-150*kE,zMax]],[circ(0,0,rL+2.5,120),circ(PT[0],PT[1],5.6,40)],.012,.02,m.vsoil,earthG);
   // a vine row for each generation, its head marked by an oak post with a red cap and a bronze plate
   G.genRows=[];for(let g=1;g<=S.gens;g++){const sd=g%2?1:-1,k=Math.floor((g-1)/2),x=sd*(x0+k*s),r0=rows.filter(r=>Math.abs(r[0]-x)<.01&&r[1]>0).sort((p,q)=>p[1]-q[1])[0];if(!r0)continue;const z=r0[1]-.5;box(.14,1.35,.14,m.oakD,x,.67,z);box(.2,.14,.2,m.red,x,1.4,z);box(.02,.22,.3,m.bronze,x+sd*.08,1.05,z);G.genRows.push([x,z,g]);L('Generation '+g+'’s row · first vintage '+(2031+(g-1)*30),x,2.6,z)}
   L('Zweigelt, right of the drive',40,2.5,rL+60);L('Welschriesling, left of the drive',-40,2.5,rL+60)}
@@ -918,7 +986,7 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
 
  /* ---------- Heimweg, scale figures, amber markers ---------- */
  {const hw=car(m);G.car=hw;for(const l of hw.lights)l.m.emissiveIntensity=.9;G.carPos={garage:{x:xg,y:0,z:gz0+5.2,ry:Math.PI/2},drive:{x:0,y:0,z:S.drive-14,ry:Math.PI/2}};placeCar(V.car)}
- {const i=Math.round(NST*.45);figure(1.4,-(i+1)*rise,zT-(i+.5)*run,Math.PI,m);figure(5.5,F0+.03,17,.6,m);figure(15.2,F0+.03,-3.6,-2.2,m);figure(-6,F0+.03,22,2.6,m);const b=P2(rL,D(300));figure(b[0],.45,b[1],1,m);if(S.sauna){const p=at(SA,dC,9);figure(p[0],.46,p[1],ry0+Math.PI/2,m)}}
+ {const i=Math.round(NST*.45);figure(1.4,-(i+1)*rise,zT-(i+.5)*run,Math.PI,m);figure(6,F0+.03,HZ+9,.6,m);figure(16,F0+.03,-1,-2.2,m);figure(-8,F0+.03,HZ+14,2.6,m);const b=P2(rL,D(300));figure(b[0],.45,b[1],1,m);if(S.sauna){const p=at(SA,dC,9);figure(p[0],.46,p[1],ry0+Math.PI/2,m)}}
  {const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.012,.05),m.mark,Math.max(1,marks.length)),o=new THREE.Object3D();marks.forEach((p,i)=>{o.position.set(p[0],p[1]+.006,p[2]);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.count=marks.length;house.add(im)}
  merged(FR,m.bronzeD);merged(GL,m.glass);merged(MW,m.mill);merged(CF,m.millS,hroofG);merged(CF2,m.mill,hroofG);
 
@@ -932,24 +1000,25 @@ function placeCar(where){const c=G.car,p=G.carPos&&G.carPos[where];if(!c||!p)ret
 
 /* ---------- particulars ---------- */
 const sunsetH=()=>{const doy=V.month*30.44+15,dec=-23.44*D2R*Math.cos(2*Math.PI*(doy+10)/365),c=-Math.tan(47.8*D2R)*Math.tan(dec);return 12+Math.acos(cl(c,-1,1))*12/Math.PI};
-function sched(){const g=G;if(!g.rooms)return;const sp=g.span,ringA=sp/2*(g.rD*g.rD-(g.rC+.45)**2),hallA=sp/2*((g.rO-.45)**2-g.rH*g.rH),hzA=34*14+34*8,courtA=Math.PI*g.rC*g.rC,dig=Math.round((Math.PI*g.rO*g.rO-(TAU-sp)/2*(g.rO*g.rO-g.rC*g.rC))*(S.sink+.6)/100)*100,
+function sched(){const g=G;if(!g.rooms)return;const sp=g.span,ringA=sp/2*(g.rD*g.rD-(g.rC+.45)**2),hallA=sp/2*((g.rO-.45)**2-g.rH*g.rH),hzA=4*g.HX*g.HZ+2*g.HX*(g.BZ1-g.BZ0),bgA=24*12+17.5*4,courtA=Math.PI*g.rC*g.rC,dig=Math.round((Math.PI*g.rO*g.rO-(TAU-sp)/2*(g.rO*g.rO-g.rC*g.rC))*(S.sink+.6)/100)*100,
   ha=g.vineLen*S.rowSp/10000,vines=Math.round(g.vineLen/.9/100)*100,btl=Math.round(ha*6000/100)*100,kwp=Math.round(((g.pvB||0)+(g.pvF||0)+(g.roofPV||0))*.42),pvY=Math.round(kwp*1150/1000),wY=S.wind?6*4500:0,use=48,
-  cisV=Math.round(2*13.3*2*6.3*S.cis*.6),catchA=Math.round(hzA*.65+courtA*.4),rainY=Math.round(catchA*.58*.8),walk=g.bol?g.bol.lp.length:0,em=['sauna','pit','cellar','boat','pod'].filter(k=>S[k]).length,ss=sunsetH(),
+  cisV=S.cis,catchA=Math.round(4*g.HX*g.HZ+courtA*.4),rainY=Math.round(catchA*.58*.85),cisP=Math.round(cisV/rainY*100),walk=g.bol?g.bol.lp.length:0,em=['sauna','pit','cellar','boat','pod'].filter(k=>S[k]).length,ss=sunsetH(),
   vint=Array.from({length:S.gens},(_,i)=>2031+i*30).join(', ');
  const rows=[['The ring',fmtA(ringA+hallA),'A ring of board-formed concrete '+fmtL(2*g.rO)+' across, sunk '+fmtL(S.sink)+' into the plain and open '+S.open+'° to the east. Rooms '+fmtA(ringA)+' look into the court through tall glass; behind them a panelled hallway ('+fmtA(hallA)+') runs the length of the ring under the earth'],
-  ['das Zuhause',fmtA(hzA),'Three classical halls on the court floor (the dining room, the entry hall with the glass core, the living hall), bedrooms in the bar above, and a roof terrace in front, level with the plain'],
+  ['das Zuhause',fmtA(hzA),'Four times the house in Manila: five bays on the court floor (the archive hall, the dining room, the two-storey entry hall, the living hall and the kitchen), six family suites in the bar above, and a roof terrace in front of them, level with the plain. Doors, steps and furniture stay their real size'],
+  ['Below ground',fmtA(bgA),'The underground chamber and the wine cellar, one level down. The twin lifts stop in the chamber, over a 1.4 m pit, and a stone stair winds down round them: the fire escape, and the way down when the power is off. No room is reached by a ladder; the only one is the maintenance ladder inside the cistern'],
   ['The court',fmtA(courtA),fmtL(S.ring)+' across, gravel and lawn round a reflecting pool, with four lindens. It is still and warm when the north-west wind blows across the bank'],
   ['Earth',' ≈ '+dig.toLocaleString()+' m³','Dug out for the court and the ring and banked behind the ring, up to '+fmtL(S.berm)+' above the plain on the windward side. Nothing leaves the site'],
-  ['Ground water','Kept out','The water table here is shallow and salty. The ring, the court floor, the house and the cistern are one sealed, waterproof concrete tank, heavy enough (with the earth on the ring) not to float. That is why it sinks only '+fmtL(S.sink)+': half-sunk, the bank does the rest'],
-  ['Succession',S.gens+(S.gens>1?' generations':' generation'),'A wing in the ring, a column of drawers in the archive hall and a vine row for each. First vintages: '+vint+'. '+(6-S.gens)+' wings are kept empty for those to come'],
+  ['Ground water','Kept out','The water table here is only 1 to 3 m down, in soft lake silt, and partly salty. Everything below ground is one watertight box of sulfate-resisting concrete (a white tank), dug inside secant-pile walls with the water pumped down; the walls then stay as the court’s retaining walls. A sunk house in ground water wants to float: thick base slabs and tension piles hold it down, and the cistern’s weight is never counted on, since it can be empty. A sump with two pumps on battery backup keeps the open court dry; heat-recovery ventilation keeps the rooms below ground dry'],
+  ['Succession',S.gens+(S.gens>1?' generations':' generation'),'A suite in das Zuhause, a column of drawers in its archive hall and a vine row for each. First vintages: '+vint+'. '+(6-S.gens)+' suite'+(6-S.gens===1?' is':'s are')+' kept for those to come'],
   ['The vineyard','≈ '+ha.toFixed(1)+' ha','≈ '+vines.toLocaleString()+' vines in rows '+fmtL(S.rowSp)+' apart: Zweigelt to the right of the drive, Welschriesling to the left · ≈ '+btl.toLocaleString()+' bottles in a good year, pressed in the ring and kept in the barrel cellar under it'],
   ['Embassies',em+' of 5','Small, useful buildings for the other places, out in the vines and the reeds, on '+fmtL(g.bwLen||0)+' of raised boardwalk. A plot is kept for the chapel'],
   ['Arrival',fmtL(S.drive),'Straight through the vines from the gate. Heimweg parks itself in its garage at the ring’s end; you walk the last few metres to the stair'],
   ['Power','≈ '+(pvY+wY)+' MWh a year',kwp+' kWp of solar (on the house roof, on the bank and at the field edge; ≈ '+pvY+' MWh a year in Austria’s sunniest corner, the field facing east)'+(S.wind?' and six tall turbines on the flanks (≈ '+wY+' MWh, most of it sold to the grid)':'')+'. The estate uses ≈ '+use+' MWh: the house and ring, the heat pumps, the press and the cellar, and Heimweg. '+S.batt+' kWh of batteries carry the late afternoon and the evening, when the east-facing panels drop off'+(pvY+wY<use?' · more panels needed':'')],
-  ['Water','≈ '+rainY.toLocaleString()+' m³ a year','From ≈ '+catchA.toLocaleString()+' m² of roofs and paving in ≈ 580 mm of rain, into a '+cisV.toLocaleString()+' m³ cistern under the house. The vines are not watered; their roots go deep'],
+  ['Water','≈ '+rainY.toLocaleString()+' m³ a year','From ≈ '+catchA.toLocaleString()+' m² of roof and paved court in ≈ 580 mm of rain (one of Austria’s driest corners), through a first-flush diverter and filters into a '+cisV+' m³ cistern in two cells, a level below the chamber: ≈ '+cisP+' % of a year’s rain, against the usual 5 to 6 %, sized up for the dry Pannonian summers. Sealed both ways against the salty ground water. It serves the gardens, the toilets, the laundry, the sauna and a fire reserve; drinking water comes from the mains'],
   ['Lighting','Daylight first','By day the light comes through the court glass, the light wells and the glass core. At dusk the lamps, the uplights and the chandeliers come on inside; outside only '+walk+' low, shielded amber lights on the boardwalks. No floodlights: the national park keeps its dark sky'],
   ['Tonight','Sunset '+fmtT(ss),MON[V.month]+' at '+fmtT(V.time)+' · '+{new:'new moon',crescent:'a crescent moon',half:'a half moon',gibbous:'a gibbous moon',full:'full moon'}[V.moon]+' · '+{clear:'clear',fog:'fog off the salt lakes',wind:'the north-west wind',snow:'snow'}[V.weather]]];
- $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(ringA+hallA+hzA)+' inside · Seewinkel, 47.8° N'}
+ $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(ringA+hallA+hzA+bgA)+' inside · Seewinkel, 47.8° N'}
 
 /* ---------- labels ---------- */
 let LB=[];
@@ -1009,7 +1078,7 @@ function setScene(){xLines();const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=
   for(const u of m.UG||[])u.emissiveIntensity=o2?.035:0;m.skyW.color.copy(C(a>0?'#e8eef3':'#2a3346')).multiplyScalar(a>0?1:.4);
   BLK.s=.08+.6*dark;BLK.t=1.5-.8*dark}
  {const cut=V.cut||V.mode==='xray';for(const k of ['earthG','roofG','hroofG'])if(G[k])ghost(G[k],cut||V.view==='plan');const cutV=V.cut||V.view==='plan'||!!V.sect;for(const o of site.children){if(o.userData.terr)o.visible=!cutV||!!o.userData.reed&&!V.sect;if(o.userData.under){o.visible=cutV;o.material.color.copy(C(wh?'#d8d5cd':a>0?'#6d5a48':'#16120f'))}}
-  CLIP.normal.copy(WV(V3(-1,0,0)));CLIP.constant=V.sect?0:1e5}
+  CLIP.normal.copy(WV(V3(-1,0,0)));CLIP.constant=V.sect?0:1e5;if(G.gw)G.gw.visible=!!V.sect}
  sched();saveV()}
 
 /* ---------- cameras (in the estate's frame, turned into the world) ---------- */
@@ -1018,8 +1087,8 @@ function camFor(v){const g=G,F0=g.F0,e=1.62,pa=(r,a,y)=>{const p=P2(r,a);return[
  switch(v){
  case 'approach':return w([-2.4,1.7,g.zF+62],[0,-.5,g.rC-2]);
  case 'hero':return w([g.rO*1.25,g.rO*1.35,g.rO*1.7],[0,F0,2]);
- case 'aerial':return w([150,175,250],[-10,0,-10]);
- case 'section':return w([g.rO+70,(F0+g.CB)/2+4,4],[0,(F0+g.CB)/2+2,4]);
+ case 'aerial':return w([g.rL*1.6,g.rL*1.9,g.rL*2.7],[-10,0,-10]);
+ case 'section':{const ym=(g.UR+g.CB-11)/2;return w([g.rC*1.3,ym+1,-3],[0,ym,-3])}
  case 'plan':return w([0,g.rL*4.1,.01],[0,0,0]);
  case 'colv':{const c=g.colT||{z:g.zT+6,y:0};return w([0,c.y+e,c.z+6],[0,F0+3.6,0])}
  case 'power':return w([-30,260,1350],[-30,40,0]);
@@ -1030,17 +1099,18 @@ function camFor(v){const g=G,F0=g.F0,e=1.62,pa=(r,a,y)=>{const p=P2(r,a);return[
  case 'podv':return w([g.POD[0]+16,4,g.POD[1]-16],[g.POD[0],1.8,g.POD[1]]);
  case 'rowsv':{const r=(g.genRows||[])[0]||[3,g.rL+10];return w([r[0]+9,2.4,r[1]-7],[r[0]-2,.8,r[1]+6])}
  case 'stair':return w([1.4,F0*.45+e,g.rC+g.Lst*.45],[0,F0+3.2,0]);
- case 'court':return w([9,F0+e,g.rC-5],[0,F0+4,g.HZ]);
- case 'entry':return w([3.4,F0+e,g.HZ-1.1],[-1,F0+2.6,-4]);
- case 'living':return w([7.4,F0+e,4.8],[16,F0+1.4,-.4]);
- case 'dining':return w([-7.6,F0+e,-4.6],[-14,F0+1.3,.8]);
+ case 'court':return w([12,F0+e,g.rC-6],[0,F0+4.5,g.HZ]);
+ case 'entry':return w([5.2,F0+e,g.HZ-1.3],[0,F0+2.2,g.CZ]);
+ case 'living':return w([11.2,F0+e,6],[23,F0+1.3,-5]);
+ case 'dining':return w([-10.4,F0+e,-10.6],[-19,F0+1.2,-3.5]);
  case 'hall':{const hm=(g.rH+g.rO-.45)/2;return w(pa(hm,D(74)+TAU,F0+e),pa(hm,D(52)+TAU,F0+1.3))}
- case 'archive':{const q=RM2('arch'),sp=q.b-q.a;return w(pa(g.rm-.6,mid(q)+sp*.36,F0+e),pa(g.rD,mid(q)-sp*.05,F0+1.4))}
+ case 'archive':return w([-24.4,F0+e,9],[-31.5,F0+1.5,-12]);
  case 'denk':{const q=RM2('denk');return w(pa(g.rC+1.2,mid(q)+.04,F0+e),pa(g.rD,mid(q)-.02,F0+1.3))}
- case 'wing':{const q=RM2('wing')||RM2('guest');return w(pa(g.rC+1.1,q.b-.03,F0+e),pa(g.rm+.4,mid(q),F0+.8))}
- case 'cistern':return w([-8.5,g.yBr+e,.2],[6,g.cisWL+.5,2.8]);
- case 'chamber':{const c=g.chamber||{cx:6.8,yf:g.CT-3.4};return w([c.cx-1.6,c.yf+1.15,1.2],[c.cx+3.5,c.yf+1.6,-2.4])}
- case 'wine':return w([-15.5,g.CE+e,.3],[-25,g.CE+1.2,0]);
+ case 'wing':{const q=(g.suites||[])[0]||{xc:9.25,cor:-12.2};return w([q.xc+3.6,g.UF+e,g.BZ1-1.3],[q.xc-1,g.UF+.7,q.cor+1.2])}
+ case 'corest':return w([7.6,F0+e,g.CZ+6.4],[0,F0-.8,g.CZ]);
+ case 'cistern':return w([3.7,g.cisWL+.7,g.CZ+3.5],[10,g.cisWL-.2,g.CZ-2.5]);
+ case 'chamber':return w([9.5,g.B1F+e,g.CZ+5],[0,g.B1F+1.4,g.CZ]);
+ case 'wine':return w([-14,g.CE+e,g.CZ+.3],[-29,g.CE+1.2,g.CZ]);
  case 'sauna':return w(inG(g.SA,ry0,-1.8,1.9,1.1),inG(g.SA,ry0,4,1.3,0));
  case 'boat':return w(inG(g.BH,ry0,-7.5,2.4,3.2),inG(g.BH,ry0,4,.8,-.9));
  case 'look':return w([g.PT[0]+.4,-.9,g.PT[1]+.3],[g.PT[0]+2,60,g.PT[1]+20]);
@@ -1056,7 +1126,7 @@ let ARR=0,ARRC=null,CAPI=-1;const ARRD=56000,ACAR=.46;
 const CAPS=[[0,.1,'Endlich','Seewinkel, by Lake Neusiedl · at last'],[.16,.3,'Through the vines','Zweigelt to the right, Welschriesling to the left'],[.36,.45,'Home, and parked','Heimweg backs into its garage at the end of the ring'],[.53,.64,'The stair opens in the ground','Down into the sunken court'],[.72,.81,'das Zuhause','Half-sunk, out of the wind'],[.9,1,'At last','']];
 function arrPaths(){const g=G,z0=Math.min(S.drive-12,g.zF+230),xg=g.xg,F0=g.F0,
   car=new THREE.CatmullRomCurve3([V3(0,0,z0),V3(0,0,g.zF+30),V3(0,0,g.zF+6),V3(xg*.45,0,g.zF-1),V3(xg,0,g.gz1+7),V3(xg,0,g.gz1+1),V3(xg,0,g.gz0+5.2)],false,'centripetal'),
-  foot=new THREE.CatmullRomCurve3([[xg-1.2,1.62,g.gz1+2.2],[xg-6,1.62,g.gz1+4.5],[g.SW/2+2.4,1.62,g.zT+2.6],[0,1.62,g.zT+1.2],[0,F0/2+1.62,g.rC+g.Lst/2],[0,F0+1.62,g.rC-1.5],[3,F0+1.62,13],[1.6,F0+1.62,g.HZ+3],[0,F0+1.62,g.HZ+.5],[0,F0+1.62,2.4],[5.5,F0+1.62,2],[9.5,F0+1.62,1.4]].map(p=>W(...p)),false,'centripetal');
+  foot=new THREE.CatmullRomCurve3([[xg-1.2,1.62,g.gz1+2.2],[xg-6,1.62,g.gz1+4.5],[g.SW/2+2.4,1.62,g.zT+2.6],[0,1.62,g.zT+1.2],[0,F0/2+1.62,g.rC+g.Lst/2],[0,F0+1.62,g.rC-1.5],[4,F0+1.62,g.HZ+14],[2,F0+1.62,g.HZ+6],[0,F0+1.62,g.HZ+.5],[0,F0+1.62,6],[6,F0+1.62,4.6],[10.6,F0+1.62,5.4]].map(p=>W(...p)),false,'centripetal');
  return[car,foot]}
 function arrive(){const ss=sunsetH();V.time=Math.min(23.5,ss+.6);if(V.weather!=='clear'&&V.weather!=='wind')V.weather='clear';ARR=performance.now();ARRC=arrPaths();tw=null;fly=0;ctl.autoRotate=false;V.door=false;V.cut=false;V.sect=0;V.car='drive';CAPI=-1;closeSheet();
  for(const l of G.bol.lp)l.v=0;AN.ch=0;setScene();G.chT=0;sync();cam.fov=56;cam.near=.1;cam.updateProjectionMatrix();$('tbView').textContent='Estate plan study · Arriving';chips()}
@@ -1067,7 +1137,7 @@ const WORLD=`M224 276l3 1 3 0 -1 1 -2 0 -1 0 -1 1 -1 0 -2 0 -2 -1 -2 0 -3 -1 -2 
 let SHEET=null;
 function closeSheet(){SHEET=null;$('sheetv').classList.remove('open')}
 const svgE=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+f(p[0])+' '+f(p[1])).join(''),y0=-g.rL-48,y1=g.zF+96,x0=-150,x1=160,ink='#1d1a17',H=[];
+function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+f(p[0])+' '+f(p[1])).join(''),y0=-g.rL-48,y1=g.zF+96,x0=-150*g.kE,x1=160*g.kE+12,ink='#1d1a17',H=[];
  const hot=(v,n,inner)=>H.push(`<g class="hot" data-v="${v}" tabindex="0" role="button" aria-label="${svgE(n)}">${inner}</g>`),num=(n,x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="#efe9dd" stroke="#7b2f3b" stroke-width=".7"/><text x="${f(x)}" y="${f(y+1.35)}" font-size="3.8" text-anchor="middle" fill="#7b2f3b" font-weight="700">${n}</text>`;
  let s=`<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet" font-family="Archivo,sans-serif"><defs><pattern id="hb" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V2.4" stroke="#7d8a5a" stroke-width=".35" opacity=".55"/></pattern><clipPath id="vw"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath></defs><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#efe9dd"/><g clip-path="url(#vw)">`;
  // vines
@@ -1084,8 +1154,8 @@ function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+
  s+=`<circle r="${f(g.rC)}" fill="#e6dfcf" stroke="${ink}" stroke-width=".4"/>`;
  s+=`<path d="${pp(g.plan.fc)}Z" fill="#e6dfcf" stroke="${ink}" stroke-width=".3"/><rect x="-2.2" y="${f(g.zF-.5)}" width="4.4" height="${f(y1-g.zF+1)}" fill="#e6dfcf" stroke="${ink}" stroke-width=".3"/>`;
  s+=`<rect x="${f(-g.SW/2)}" y="${f(g.rC)}" width="${f(g.SW)}" height="${f(g.Lst)}" fill="#efe9dd" stroke="${ink}" stroke-width=".4"/>`;for(let i=1;i<g.NST;i++)s+=`<path d="M${f(-g.SW/2)} ${f(g.rC+i*g.Lst/g.NST)}h${f(g.SW)}" stroke="${ink}" stroke-width=".12"/>`;
- if(S.pool)s+=`<rect x="-2" y="11" width="4" height="${f(Math.min(g.rC-4,Math.sqrt(g.rC*g.rC-14.5*14.5)-1.5)-11)}" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
- s+=`<rect x="${-g.HX}" y="${-g.HZ}" width="${2*g.HX}" height="${2*g.HZ}" fill="#cfc6b6" stroke="${ink}" stroke-width=".8"/><path d="M-6.5 ${-g.HZ}V${g.HZ}M6.5 ${-g.HZ}V${g.HZ}" stroke="${ink}" stroke-width=".3"/><rect x="-2.7" y="-6.45" width="5.4" height="2.9" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
+ if(S.pool)s+=`<rect x="-2" y="${f(g.zL0)}" width="4" height="${f(g.zL1-g.zL0)}" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
+ s+=`<rect x="${-g.HX}" y="${-g.HZ}" width="${2*g.HX}" height="${2*g.HZ}" fill="#cfc6b6" stroke="${ink}" stroke-width=".8"/><path d="${[-g.XP,-g.EX,g.EX,g.XP].map(x=>`M${x} ${-g.HZ}V${g.HZ}`).join('')}" stroke="${ink}" stroke-width=".3"/><path d="M${-g.HX} ${g.BZ1}H${g.HX}" stroke="${ink}" stroke-width=".25" stroke-dasharray="1 .8"/><rect x="${f(-g.cax-g.sw2)}" y="${f(g.CZ-g.caz-g.sw2)}" width="${f(2*(g.cax+g.sw2))}" height="${f(2*g.caz+g.sw2)}" fill="#e6dfcf" stroke="${ink}" stroke-width=".3"/><rect x="-2.7" y="${f(g.CZ-1.6)}" width="5.4" height="3.2" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/><rect x="-8.4" y="${g.HZ}" width="16.8" height="5" fill="none" stroke="${ink}" stroke-width=".3"/>`;
  if(S.cols&&g.colT){for(const p of g.colT.piers)s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r=".8" fill="${ink}"/>`}
  s+=`<rect x="${f(g.xg-3.7)}" y="${f(g.gz0)}" width="7.4" height="${f(g.gz1-g.gz0)}" fill="#cfc6b6" stroke="${ink}" stroke-width=".5"/>`;
  // boardwalks and their lights
@@ -1102,7 +1172,7 @@ function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+
  for(const r of g.genRows||[])s+=`<circle cx="${f(r[0])}" cy="${f(r[1])}" r="1.3" fill="#7b2f3b"/>`;
  s+='</g>';
  // the numbered key, tap to fly
- const K=[[1,'hero','das Zuhause, half-sunk in the court',0,0],[2,'stair','The stair into the court',0,g.rC+g.Lst/2],[3,'archive','Archive hall',...P2(g.rm,(g.rooms.find(q=>q.k==='arch').a+g.rooms.find(q=>q.k==='arch').b)/2)],[4,'wing','The family wings (one per generation)',...P2(g.rm,(g.rooms.find(q=>q.k==='wing'||q.k==='guest').a+g.rooms.find(q=>q.k==='wing'||q.k==='guest').b)/2)],[5,'denk','Denkraum, the studio',...P2(g.rm,(g.rooms[0].a+g.rooms[0].b)/2)],[6,'approach','Heimweg’s garage',g.xg,(g.gz0+g.gz1)/2],[7,'wine','Press house, barrel cellar and wine cellar',...P2(g.rm,(g.rooms.find(q=>q.k==='press').a+g.rooms.find(q=>q.k==='press').b)/2)],[8,'power','Solar on the bank',...P2(g.rO+4,Math.PI/2+TAU)]];
+ const K=[[1,'hero','das Zuhause, half-sunk in the court',0,0],[2,'stair','The stair into the court',0,g.rC+g.Lst/2],[3,'archive','Archive hall',-(g.XP+g.HX)/2,0],[4,'wing','The family suites, upstairs (one per generation)',(g.EX+g.XP)/2,-8],[5,'denk','Denkraum, the studio',...P2(g.rm,(g.rooms[0].a+g.rooms[0].b)/2)],[6,'approach','Heimweg’s garage',g.xg,(g.gz0+g.gz1)/2],[7,'wine','Press house, barrel cellar and wine cellar',...P2(g.rm,(g.rooms.find(q=>q.k==='press').a+g.rooms.find(q=>q.k==='press').b)/2)],[8,'power','Solar on the bank',...P2(g.rO+4,Math.PI/2+TAU)]];
  if(S.sauna)K.push([9,'sauna','Bergruhe: the sauna',g.SA[0],g.SA[1]-7]);if(S.boat)K.push([10,'boat','Fernweh: the boathouse',g.BH[0],g.BH[1]-8]);if(S.pit)K.push([11,'pitv','Sternweh: the stargazing pit',g.PT[0],g.PT[1]-9]);if(S.cellar)K.push([12,'cellarv','Geborgenheit: the storm cellar',g.CEL[0],g.CEL[1]-10]);if(S.pod)K.push([13,'podv','Durchfahrt: the slip pod',g.POD[0]+5,g.POD[1]-9]);
  K.push([14,'aerial','Plot kept for the chapel',g.CH[0]+10,g.CH[1]],[15,'rowsv','The generation rows',((g.genRows||[])[0]||[6])[0]+5,((g.genRows||[])[0]||[0,g.rL+10])[1]],[16,'lake','Pond and canal, toward the lake',g.PD[0]-6,g.PD[1]+20],[17,'aerial','Solar at the field edge',(g.SF[0]+g.SF[1])/2,g.SF[2]-5]);
  for(const k of K)hot(k[1],k[2],`<circle class="hl" cx="${f(k[3])}" cy="${f(k[4])}" r="6" fill="transparent" stroke="none"/>`+num(k[0],k[3],k[4]));
@@ -1112,7 +1182,7 @@ function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+
  {const bx=x0+8,by=y1-10;s+=`<g fill="${ink}" font-size="3.8"><rect x="${bx}" y="${by}" width="25" height="1.6"/><rect x="${bx+25}" y="${by}" width="25" height="1.6" fill="none" stroke="${ink}" stroke-width=".4"/><text x="${bx}" y="${by-2}">0</text><text x="${bx+25}" y="${by-2}" text-anchor="middle">25</text><text x="${bx+50}" y="${by-2}" text-anchor="middle">50 m</text></g>`}
  s+=`<text x="5" y="${f(y1-6)}" font-size="3.8" fill="${ink}">The drive goes on ${Math.round(S.drive-(y1-6))} m to the gate ↓</text><text x="${x0+8}" y="${f(y0+10)}" font-size="6.5" font-weight="800" fill="${ink}" style="font-stretch:115%">Endlich · estate plan</text><text x="${x0+8}" y="${f(y0+16)}" font-size="3.8" fill="#5e574d">Seewinkel, Burgenland · 47.8° N · generation ${S.gens}</text></svg>`;
  const key=`<h3>Tap to see it in 3D</h3>`+K.map(k=>`<button type="button" data-v="${k[1]}"><i>${k[0]}</i>${k[2]}</button>`).join('')+`<h3>Drawn</h3><p class="note" style="padding:0 6px">Vine rows in green, boardwalks in brown, the path lights as amber dots, the generation rows in red. Hatching is the earth bank.</p>`;
- return[`Estate plan`,`The ring opens to the east; north is to the right. ${S.gens} generation${S.gens>1?'s':''} so far; dashed bays are kept for those to come.`,s,key]}
+ return[`Estate plan`,`The ring opens to the east; north is to the right. ${S.gens} generation${S.gens>1?'s':''} so far; dashed bays in the ring are kept free for later.`,s,key]}
 const PLACES=[['zuhause','das Zuhause','Manila',14.6,121.0,'Re-sited here: the house itself','hero'],['denkraum','Denkraum','A tower in Manila',14.55,121.03,'In the ring, round its vault','denk'],['fernweh','Fernweh','At sea; docks in Manila Bay',14.4,120.5,'The boathouse and its tender','boat'],['bergruhe','Bergruhe','The Alps',47.1,11.4,'The sauna on the pond','sauna'],['geborgenheit','Geborgenheit','A gorge in Bukidnon, Mindanao',8.0,125.0,'The storm cellar','cellarv'],['sternweh','Sternweh','The Atacama Desert, Chile',-24.6,-70.4,'The stargazing pit','pitv'],['durchfahrt','Durchfahrt','Across the Philippines',15.2,120.6,'The slip pod','podv'],['heimweg','Heimweg','Travels between them all',47.77,16.77,'Its garage at the ring’s end','approach']];
 function mapSheet(){const X=lon=>(lon+180)*2,Y=lat=>(84-lat)*2,ex=X(16.77),ey=Y(47.77),ink='#1d1a17';
  let s=`<svg viewBox="160 26 500 236" preserveAspectRatio="xMidYMid meet" font-family="Archivo,sans-serif"><rect width="720" height="284" fill="#e4e1d6"/><g stroke="#c9c3b4" stroke-width=".3">`;for(let la=-40;la<=80;la+=20)s+=`<path d="M0 ${Y(la)}H720"/>`;for(let lo=-180;lo<=180;lo+=30)s+=`<path d="M${X(lo)} 0V284"/>`;s+=`</g><path d="${WORLD}" fill="#f3efe6" stroke="#8a8170" stroke-width=".35" stroke-linejoin="round"/>`;
@@ -1170,7 +1240,7 @@ $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.m){MENU=null;V.mode=b.dataset.m;worldK='';build();setScene()}else if(k==='perf'){V.perf={auto:'high',high:'light',light:'auto'}[V.perf];applyPerf()}else if(k==='lights'){V.lights={auto:'on',on:'off',off:'auto'}[V.lights];setScene()}else if(k==='units'){V.units=V.units==='m'?'ft':'m';build();setScene();sync();saveV()}else if(k==='sect'){V.sect=V.sect?0:'ax';setScene()}else if(k){V[k]=!V[k];labels();setScene();sync()}chips()});
 let hinted=false;cv.addEventListener('pointerdown',()=>{if(MENU){MENU=null;chips()}if(!hinted){hinted=true;$('hint').style.opacity=0}});
 ctl.addEventListener('start',()=>{tw=null;fly=0;if(ARR){ARR=0;cap(-1);V.car='garage';placeCar('garage');G.chT=G.on?1:0;chips()}});
-const TOUR=['Drag to orbit around Endlich. Scroll or pinch to zoom.','Show ▾ has the arrival again, and two drawn sheets: the estate plan and a world map of where every place is. Tap anything on them to see it in 3D.','Camera ▾ has outside views, the embassies, and walk-throughs of the halls, the archive, the cistern and the wine cellar.','Under Succession, add generations: each brings a wing, a column of drawers and a vine row. The month sets the vines; the sky is drawn as it is at 47.8° north.'];let TI=0;
+const TOUR=['Drag to orbit around Endlich. Scroll or pinch to zoom.','Show ▾ has the arrival again, and two drawn sheets: the estate plan and a world map of where every place is. Tap anything on them to see it in 3D.','Camera ▾ has outside views, the embassies, and walk-throughs of the halls, the archive, the stair round the core, the chamber, the cistern and the wine cellar.','Under Succession, add generations: each brings a suite, a column of drawers and a vine row. The month sets the vines; the sky is drawn as it is at 47.8° north.'];let TI=0;
 function tourStart(){let done=false;try{done=localStorage.getItem('endlichTour')==='done'}catch(e){}if(done)return;$('hint').style.display='none';TI=0;tourShow()}
 function tourShow(){$('tourN').textContent=`Tip ${TI+1} of ${TOUR.length}`;$('tourT').textContent=TOUR[TI];$('tourNext').textContent=TI===TOUR.length-1?'Done':'Next';$('tour').style.display='block'}
 function tourEnd(){$('tour').style.display='none';try{localStorage.setItem('endlichTour','done')}catch(e){}}
@@ -1201,7 +1271,7 @@ function loop(){requestAnimationFrame(loop);const t=RM?0:clock.getElapsedTime(),
  if(G.bol){let ch=false;G.bol.lp.forEach((l,i)=>{const tg=LAN>1?(now-LAN>i*120?1:0):G.nightL?1:0;if(Math.abs(tg-l.v)>.002){l.v+=(tg-l.v)*Math.min(1,dt*(tg?3:1.4));ch=true;G.bol.glow.setColorAt(i,tmpC.copy(AMB).multiplyScalar(wh?0:l.v*2.2));G.bol.pool.setColorAt(i,tmpC.copy(APL).multiplyScalar(wh?0:l.v*.42))}});if(ch){G.bol.glow.instanceColor.needsUpdate=true;G.bol.pool.instanceColor.needsUpdate=true}}
  // wind: the turbines on the bank and on the Parndorf plain; the lifts move up and down the glass core
  {const ws=V.weather==='wind'?2.4:V.weather==='fog'?.15:.8;for(const r of G.hawt||[])r.rotation.z+=dt*ws*.9;for(const a of G.av||[])a.visible=Math.sin(t*3)>0;for(const r of site.userData.turb||[])r.rotation.z+=dt*ws*.9;for(const a of site.userData.av||[])a.material.color.setScalar(Math.sin(t*3)>0?1:.1).multiply(tmpC.set('#ff2a1a'))}
- if(G.cabs)G.cabs.forEach((c,i)=>{c.position.y=G.F0+.05+(G.UF-G.F0)*(.5-.5*Math.cos(t*.12+i*Math.PI))});
+ if(G.cabs)G.cabs.forEach((c,i)=>{c.position.y=G.B1F+.05+(G.UF-G.B1F)*(.5-.5*Math.cos(t*.1+i*Math.PI))});
  for(const f of site.userData.fog||[])if(f.visible)f.material.map.offset.x=t*.0012*(1+f.position.y*.1);
  STARM.uniforms.t.value=t;
  if(MOON.visible){vp.copy(MOON.position).project(cam);vq.copy(MOON.position).addScaledVector(skyNow().sun,900).project(cam);MOON.material.rotation=Math.atan2(vq.y-vp.y,(vq.x-vp.x)*cam.aspect)}
@@ -1210,7 +1280,7 @@ function loop(){requestAnimationFrame(loop);const t=RM?0:clock.getElapsedTime(),
  if(G.expT!=null){const k2=RM?1:Math.min(1,dt*2.2);R.toneMappingExposure+=(G.expT-R.toneMappingExposure)*k2}
  draw();
  if(!LOADED&&fN>2){LOADED=true;const ld=$('load');ld.classList.add('ready');$('loadMsg').textContent='Click to arrive'}}
-sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:600});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.06;
+sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:1,far:700});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.06;
 build();setScene();sync();chips();applyPerf();go(V.view,true);loop();
 }
 </script>
