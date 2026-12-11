@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A set of interactive 3D design studies, published on GitHub Pages at https://24-00237.github.io/daszehause/. They come in two groups: **Design Studies** (places) and **Models** (objects that travel between the places). Each one is a self-contained HTML page:
+A set of interactive 3D design studies on Andre Parrocho's site, published with GitHub Pages at https://parrocho.org/ (custom domain; the `CNAME` file in the repo root holds it once it is connected, and https://24-00237.github.io/daszehause/ forwards there). The site root is a short personal home page; the studies all live under `studies/`. They come in two groups: **Design Studies** (places) and **Models** (objects that travel between the places). Each one is a self-contained HTML page:
 
-- `index.html`: the home page (no 3D, just CSS and SVG): a clickable star map of how everything connects, then a Design Studies section and a Models section. Models still to come (Nebelfänger, the arsenal, the wardrobe) show as dashed "Coming soon" cards and faint stars
+- `index.html` (repo root): the personal home page at parrocho.org: the name, and one sheet (the studies' star map, drawn static) leading into Design Studies. Keep it quiet and short; add new work as more sheets in its grid
+- `studies/index.html`: the Design Studies page (no 3D, just CSS and SVG); its "Andre Parrocho" byline links back to the home page. It has a clickable star map of how everything connects, then a Design Studies section and a Models section. Models still to come (Nebelfänger, the arsenal, the wardrobe) show as dashed "Coming soon" cards and faint stars
 - `zuhause/`: das Zuhause, a residence in tropical brutalism
 - `fernweh/`: Fernweh, an explorer yacht (it docks at das Zuhause's jetty)
 - `bergruhe/`: Bergruhe, an Alpine cabin
@@ -16,19 +17,21 @@ A set of interactive 3D design studies, published on GitHub Pages at https://24-
 - `sternweh/`: Sternweh, an observatory home: one glass dome sunk into the Atacama Desert, reached on foot at night, with a buried ring of panelled hallways and a real southern sky
 - `durchfahrt/`: Durchfahrt, a non-stop archipelago train across the Philippines: a network map home view (Natural Earth coastlines), a journey timer, a 3D train with every car, and a typhoon story run it opens on. Three.js loads lazily here, only when the train is first shown
 - `endlich/`: Endlich, an estate plan by Lake Neusiedl in Austria where every journey ends: a ring sunk into the vineyards round das Zuhause (half-sunk), an embassy for each other place, a Generations slider, an arrival at dusk, and two drawn SVG sheets (an estate plan and a world map) under Show
-- `studies/index.html`: an old URL that now just redirects to the home page
+- `zuhause/`, `fernweh/`, … `endlich/` at the repo root: small redirect pages from before the move to `studies/` (11 Dec 2026). They pass on `?query` and `#hash`, so old links and shared setups still open. Leave them in place; a new study needs no redirect
+
+Every study folder below is under `studies/` (so `studies/zuhause/` and so on), with `studies/shared/`, `studies/icons/`, `studies/manifest.webmanifest` and `studies/preview.png` beside them.
 
 There is no build step, no package manager, no tests and no linter. Everything (HTML, CSS, JS) is written inline in each `index.html`. Pushing to `main` publishes the site.
 
 ## Previewing locally
 
-Icon links use absolute `/daszehause/...` paths, so serve from the **parent** of the repo for those to resolve:
+Every link is relative (no domain, no `/daszehause/` prefix), so serve the repo root:
 
 ```bash
-cd .. && python3 -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/daszehause/ (or `/daszehause/heimweg/` and so on). Opening a file directly also works, except for the icons.
+Then open http://localhost:8000/ (home page) or http://localhost:8000/studies/heimweg/ and so on. Keep links relative when you add pages: only `og:url`, `og:image` and `canonical` use the full https://parrocho.org/ address.
 
 ## How a study page is built
 
@@ -47,10 +50,10 @@ All the 3D pages follow the same pattern, so a change to one is usually a model 
 
 ## Shared tools: shared/studio.js
 
-Every study page loads `shared/studio.js` in its `<head>` (`<script src="../shared/studio.js" data-study="zuhause"></script>`). It adds **Share this setup** and **Revisions** after the `Save image` chip in the page's Show menu (it watches the DOM, so pages need no other change). Its `REG` table holds each study's localStorage keys, title and revision list.
+Every study page loads `studies/shared/studio.js` in its `<head>` (`<script src="../shared/studio.js" data-study="zuhause"></script>`). It adds **Share this setup** and **Revisions** after the `Save image` chip in the page's Show menu (it watches the DOM, so pages need no other change). Its `REG` table holds each study's localStorage keys, title and revision list.
 
 - **Share links** put the saved `S` and `V` into `#setup=` (deflated JSON, base64url). Opening one keeps the visitor's own setup under `studioMine:<study>`, writes the shared one, and reloads; a bar offers Keep it or Back to mine. If you rename a study's storage keys, update `REG`.
-- **Revisions** are `[full commit sha, folder the page lived in then, date, note]`. The page is fetched from raw.githubusercontent.com at that commit and shown in a sandboxed frame with in-memory storage, so old versions never touch saved state. Add an entry when a study gets a notable batch of changes (the newest stop is always the live page). das Zuhause lived at the repo root before `e420faa`, so its early entries use folder `''`.
+- **Revisions** are `[full commit sha, folder the page lived in then, date, note]`. The page is fetched from raw.githubusercontent.com at that commit and shown in a sandboxed frame with in-memory storage, so old versions never touch saved state. Add an entry when a study gets a notable batch of changes (the newest stop is always the live page). Folders are relative to `studies/` as the site stands (studio.js takes its `SITE` from its own address), and name where the file sat in the repo at that commit: das Zuhause lived at the repo root before `e420faa`, so its early entries use folder `''`; everything before 11 Dec 2026's move sat at the root, so entries use `zuhause/`, not `studies/zuhause/`. Entries for commits after the move use `studies/<study>/`.
 - **Full screen** is a tab the script appends to `#stage` (right edge, centred). It adds `stu-full` to `<html>`, which fixes `#stage` over the viewport and hides every child of `#stage` except canvases, `svg`, `#labs`, `#dims`, `.vig`, `.flash`, `.load`, `.titlecard` and `.cap`; it then fires a window `resize`. It asks for true full screen on `<html>` where allowed, and otherwise (iPhone Safari) just fills the window. A new page needs its 3D view in an element with `id="stage"`, and any overlay that should stay visible in full screen added to that list.
 - A new study needs the script tag and a `REG` entry.
 

@@ -1,1 +1,290 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Design Studies</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="https://24-00237.github.io/daszehause/"></head><body><p>The Design Studies page has moved to <a href="../">the home page</a>.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Studies — Andre Parrocho</title>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Design Studies"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Interactive 3D design studies by Andre Parrocho. Design Studies, the places: das Zuhause, a residence in tropical brutalism; Fernweh, the explorer yacht that docks at its jetty; Bergruhe, a cabin in the Alps; Denkraum, a vault-hearted studio high in a Manila tower; Geborgenheit, a sanctuary set into a river gorge in Mindanao; Sternweh, an observatory home sunk into the Atacama Desert; Durchfahrt, a non-stop train across the Philippines; and Endlich, the estate by Lake Neusiedl where every journey ends. Models, the objects that travel between them: Heimweg, the off-roader, with more to come.">
+<meta property="og:title" content="Design Studies — Andre Parrocho"><meta property="og:description" content="Eight places, das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich, and the Models that travel between them, starting with Heimweg, the off-roader."><meta property="og:type" content="website"><meta property="og:url" content="https://parrocho.org/studies/"><meta property="og:image" content="https://parrocho.org/studies/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: monumental and calm — tropical brutalism, with only a slight art deco accent.
+   IDEA: a board-formed concrete entrance wall in the tropics: heavy cast lettering, deep-set openings, a star map linking the studies and the models, one lit stair.
+   PICTURE: each study shown as a drawing set deep into a thick concrete frame; a star map of how everything connects and the amber stair lights carry the mood.
+   COLOUR and TYPE: warm board-formed concrete, charcoal ink, tropical green, one amber accent from the step lights; Archivo wide and heavy.
+   LAYOUT: massive left-aligned title on a concrete band with the star map beside it, then two groups of deep-set sheets, Design Studies (places) and Models (objects), that stack below 760px. The deco touch is one small stepped mark. */
+:root{color-scheme:light;--con:#d8d2c6;--con2:#cbc4b6;--ink:#1e1b17;--mute:#5e574d;--amber:#f0b44c;--green:#2f4a3a;--deep:#8f877a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;
+ background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 26px,rgba(60,50,40,.045) 26px 27px),linear-gradient(#ddd7cb,#d2cbbe)}
+a{color:inherit}
+.by a.byl{text-decoration:none}.by a.byl:hover,.by a.byl:focus-visible{color:var(--green);text-decoration:underline}
+.band{position:relative;overflow:hidden;background:linear-gradient(#c9c2b4,#bdb5a6);border-bottom:10px solid #a9a193;box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 30px,rgba(40,32,24,.07) 30px 31px);pointer-events:none}
+.head{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(30px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(20px,4vw,56px);align-items:center}
+.by{font:700 13px Archivo,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+/* the slight deco accent: a small stepped mark, like a ziggurat in cast concrete */
+.mark{width:34px;height:14px;flex:none;background:linear-gradient(var(--amber),var(--amber)) 13px 0/8px 4px no-repeat,linear-gradient(var(--amber),var(--amber)) 8px 5px/18px 4px no-repeat,linear-gradient(var(--amber),var(--amber)) 0 10px/34px 4px no-repeat}
+h1{font-size:clamp(46px,9vw,112px);line-height:.92;margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;color:#24211c;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.18)}
+.intro{max-width:52ch;margin:22px 0 0;color:#3c372f;font-size:17px}
+/* the star map: every study and model is a star; the lines are the real links between them */
+.map{display:block;width:100%;height:auto;overflow:visible}
+.map text{font:600 12.5px Archivo,sans-serif;fill:#24211c}.map .f text{fill:#6b6357;font-weight:500;font-style:italic}.map .gl{font:700 9.5px Archivo,sans-serif;letter-spacing:.24em;text-transform:uppercase;fill:#6b6357}
+.map .hit{fill:transparent}.map a{cursor:pointer;outline:none}.map a:hover text,.map a:focus-visible text{fill:var(--green);text-decoration:underline}.map a:focus-visible .hit{stroke:var(--amber);stroke-width:2.5}
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+.group{padding-top:clamp(34px,5vw,64px)}
+.ghead{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:8px 28px;margin:0 0 clamp(18px,3vw,30px);border-top:3px solid #24211c;padding-top:14px}
+.ghead .kind{grid-column:1/-1}
+.ghead h2{font-size:clamp(32px,5vw,60px);line-height:.95;margin:0;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;color:#24211c}
+.ghead p.lead{margin:0;max-width:56ch;color:#3c372f;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px)}
+.sheet{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(#cec7b9,#c4bcad);padding:16px 16px 0;box-shadow:0 2px 0 #b2aa9b,0 22px 34px -20px rgba(0,0,0,.45);transition:transform .35s ease,box-shadow .35s ease}
+a.sheet:hover{transform:translateY(-4px);box-shadow:0 2px 0 #b2aa9b,0 30px 40px -20px rgba(0,0,0,.5)}
+a.sheet:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.pic{position:relative;aspect-ratio:16/10;overflow:hidden;box-shadow:inset 0 10px 18px -8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.12)}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%}.pic img{object-fit:cover;display:block}
+.zu .pic{background:#e4ddd0}.bg .pic{background:linear-gradient(#cfdbe4,#e9eef2)}.hw .pic{background:#2a2a2c}.dk .pic{background:#e4e1d8}.gb .pic{background:#e4ddd0}.sw .pic{background:#1c1f33}.df .pic{background:#39424a}.en .pic{background:#e4ddd0}.fw .pic{background:linear-gradient(#cfe0e6,#e3ecee 58%,#2a6f86 58%,#1d5a70)}
+.txt{padding:20px 6px 22px}
+.kind{font:700 12px Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0}
+h3{font-size:clamp(28px,3vw,36px);line-height:1.05;margin:6px 0 10px;font-stretch:118%;font-weight:800}
+.txt p{margin:0 0 16px;max-width:52ch;color:#3c372f}
+.go{display:inline-flex;align-items:center;gap:10px;font:700 13px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 18px;background:#24211c;color:#efe9de}
+.go i{width:8px;height:8px;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+a.sheet:hover .go{background:#3a3530}
+/* models still to come: a dashed outline in a paler frame, not a link */
+.soon{background:linear-gradient(#d3ccbf,#cbc4b6);box-shadow:0 2px 0 #b9b1a3,0 14px 24px -20px rgba(0,0,0,.35)}.soon .pic{opacity:.8}.soon h3{color:#4a443c}
+.go.soonl{background:transparent;color:var(--mute);border:1.5px dashed #8f877a}.go.soonl i{background:transparent;border:1.5px solid var(--mute);box-shadow:none;width:7px;height:7px}
+footer{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13.5px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}.map{max-width:520px}.ghead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}a.sheet:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="head">
+    <div>
+      <p class="by"><span class="mark" aria-hidden="true"></span><a class="byl" href="../" title="Home page">Andre Parrocho</a></p>
+      <h1>Design Studies</h1>
+      <p class="intro">Interactive 3D studies of eight places: a residence in tropical brutalism, the yacht that docks at its jetty, a cabin in the Alps, a studio built around a vault, a sanctuary set into a river gorge, an observatory home sunk into the Atacama, a train that crosses the Philippines without stopping, and the estate by Lake Neusiedl where every journey ends. Beside them, the Models, the objects that travel between them, starting with the car. Open any one to walk through it, change it, and see it by day or by night.</p>
+    </div>
+    <svg class="map" viewBox="0 0 460 320" role="group" aria-label="How the studies and models connect: each star opens one">
+      <g fill="#24211c" opacity=".45"><circle cx="30" cy="40" r="1.3"/><circle cx="84" cy="22" r="1.3"/><circle cx="210" cy="26" r="1.3"/><circle cx="330" cy="30" r="1.3"/><circle cx="420" cy="60" r="1.3"/><circle cx="12" cy="252" r="1.3"/><circle cx="96" cy="290" r="1.3"/><circle cx="250" cy="300" r="1.3"/><circle cx="300" cy="250" r="1.3"/><circle cx="440" cy="290" r="1.3"/><circle cx="196" cy="88" r="1.3"/><circle cx="60" cy="232" r="1.3"/></g>
+      <path d="M232 262L214 150 M232 262L150 214 M232 262L322 182 M110 122L46 178 M110 122L152 54 M110 122L214 150 M110 122L150 214 M214 150L150 214 M46 178L150 214 M268 62L150 214 M268 62L110 122 M322 182L152 54 M322 182L214 150 M322 182L150 214 M322 182L268 62 M322 182L110 122" fill="none" stroke="#24211c" stroke-width="1.1"/>
+      <path d="M268 62L388 112 M322 182L388 112 M388 112L438 214 M438 214L372 268 M372 268L322 182" fill="none" stroke="#5e574d" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M88 262L110 122 M88 262L46 178 M88 262L152 54 M88 262L214 150 M88 262L150 214 M88 262L268 62 M88 262L232 262 M88 262L322 182" fill="none" stroke="#7b2f3b" stroke-width=".9" opacity=".55"/>
+      <text class="gl" x="20" y="300">Design Studies</text><text class="gl" x="440" y="300" text-anchor="end">Models</text>
+      <a class="nd" href="zuhause/"><title>das Zuhause</title><circle class="hit" cx="110" cy="122" r="28"/><circle cx="110" cy="122" r="4.5" fill="#24211c"/><text x="100" y="110" text-anchor="end">das Zuhause</text></a><a class="nd" href="fernweh/"><title>Fernweh</title><circle class="hit" cx="46" cy="178" r="28"/><circle cx="46" cy="178" r="4" fill="#24211c"/><text x="38" y="194" text-anchor="middle">Fernweh</text></a><a class="nd" href="bergruhe/"><title>Bergruhe</title><circle class="hit" cx="152" cy="54" r="28"/><circle cx="152" cy="54" r="4" fill="#24211c"/><text x="162" y="48" text-anchor="start">Bergruhe</text></a><a class="nd" href="denkraum/"><title>Denkraum</title><circle class="hit" cx="214" cy="150" r="28"/><circle cx="214" cy="150" r="4" fill="#24211c"/><text x="202" y="178" text-anchor="start">Denkraum</text></a><a class="nd" href="geborgenheit/"><title>Geborgenheit</title><circle class="hit" cx="150" cy="214" r="28"/><circle cx="150" cy="214" r="4.5" fill="#24211c"/><text x="150" y="234" text-anchor="middle">Geborgenheit</text></a><a class="nd" href="sternweh/"><title>Sternweh</title><circle class="hit" cx="268" cy="62" r="28"/><circle cx="268" cy="62" r="5" fill="#24211c"/><text x="278" y="54" text-anchor="start">Sternweh</text></a><a class="nd" href="durchfahrt/"><title>Durchfahrt</title><circle class="hit" cx="232" cy="262" r="28"/><circle cx="232" cy="262" r="4.5" fill="#24211c"/><text x="222" y="280" text-anchor="end">Durchfahrt</text></a><a class="nd" href="endlich/"><title>Endlich</title><circle class="hit" cx="88" cy="262" r="28"/><circle cx="88" cy="262" r="5" fill="#7b2f3b"/><circle cx="88" cy="262" r="10" fill="none" stroke="#7b2f3b" stroke-width="1" opacity=".6"/><text x="78" y="266" text-anchor="end">Endlich</text></a><a class="nd" href="heimweg/"><title>Heimweg</title><circle class="hit" cx="322" cy="182" r="28"/><circle cx="322" cy="182" r="5.5" fill="#f0b44c"/><circle cx="322" cy="182" r="10.5" fill="none" stroke="#f0b44c" stroke-width="1" opacity=".7"/><text x="334" y="187" text-anchor="start">Heimweg</text></a><g class="nd f"><title>Nebelfänger: coming soon</title><circle cx="388" cy="112" r="4" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="2 2"/><text x="396" y="100" text-anchor="start">Nebelfänger</text></g><g class="nd f"><title>The arsenal: coming soon</title><circle cx="372" cy="268" r="4" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="2 2"/><text x="362" y="272" text-anchor="end">The arsenal</text></g><g class="nd f"><title>The wardrobe: coming soon</title><circle cx="438" cy="214" r="4" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="2 2"/><text x="434" y="234" text-anchor="end">The wardrobe</text></g>
+    </svg>
+  </div>
+</div>
+<main>
+  <section class="group" aria-labelledby="h-studies">
+    <div class="ghead"><p class="kind">Places</p><h2 id="h-studies">Design Studies</h2><p class="lead">Places to live in, each one a whole world, and each one linked to the others.</p></div>
+    <div class="grid">
+  <a class="sheet zu" href="zuhause/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Elevation of das Zuhause: a glass pavilion and a cantilevered concrete bar on a stone plinth, reached by a wide lit stair">
+      <rect x="0" y="196" width="400" height="54" fill="#d6cdbd"/>
+      <rect x="70" y="150" width="220" height="46" fill="#cfc4b0" stroke="#221d18"/>
+      <g fill="#e6dccb" stroke="#221d18" stroke-width=".8"><rect x="290" y="186" width="70" height="10"/><rect x="290" y="176" width="58" height="10"/><rect x="290" y="166" width="46" height="10"/><rect x="290" y="156" width="34" height="10"/></g>
+      <g stroke="#f0b44c" stroke-width="2"><path d="M292 195h66M292 185h54M292 175h42M292 165h30"/></g>
+      <rect x="110" y="112" width="130" height="38" fill="#9fb3b8" stroke="#221d18"/>
+      <rect x="80" y="80" width="250" height="32" fill="#bdb6ab" stroke="#221d18"/>
+      <rect x="74" y="74" width="262" height="6" fill="#221d18"/>
+      <g stroke="#8a5a35" stroke-width="3"><path d="M100 84v24M112 84v24M124 84v24M136 84v24M148 84v24"/></g>
+      <g fill="#2f4a3a" opacity=".85"><path d="M28 196 C30 160 36 140 46 128 C40 150 38 172 36 196Z"/><path d="M46 128 C30 120 16 122 6 132 C20 126 32 128 44 134Z"/><path d="M46 128 C56 116 70 112 84 116 C70 118 58 124 48 134Z"/><path d="M46 128 C44 114 48 102 58 94 C52 106 50 118 50 132Z"/></g>
+      <circle cx="318" cy="150" r="3" fill="#d2603a"/><rect x="316" y="153" width="4" height="13" fill="#d2603a"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Residence study</p><h3>das Zuhause</h3><p>A residence in tropical brutalism with mid-century and Japanese influences, entered by a wide lit stone stair, with a cistern beneath and a glass elevator core.</p><span class="go"><i></i>Enter the residence</span></div>
+  </a>
+  <a class="sheet fw" href="fernweh/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Profile of Fernweh: a dark explorer yacht with stacked rounded decks and two tall raked wing sails">
+      <path d="M58 150 L330 150 L352 132 L60 138 Z" fill="#1d2226"/>
+      <path d="M62 156 L336 156" stroke="#ff5a1f" stroke-width="2"/>
+      <path d="M60 138 L352 132 L344 156 L66 160 Z" fill="#2a3036"/>
+      <rect x="140" y="118" width="130" height="16" rx="8" fill="#3e4247"/><rect x="146" y="121" width="118" height="7" fill="#9fb7c2"/>
+      <rect x="165" y="103" width="80" height="15" rx="7" fill="#3e4247"/><rect x="170" y="106" width="70" height="6" fill="#9fb7c2"/>
+      <rect x="185" y="92" width="38" height="11" rx="5" fill="#3e4247"/>
+      <path d="M290 132 L272 18 L284 16 L306 132 Z" fill="#c9d3d6" stroke="#1d2226" stroke-width=".8"/>
+      <path d="M112 136 L94 22 L106 20 L128 136 Z" fill="#c9d3d6" stroke="#1d2226" stroke-width=".8"/>
+      <path d="M30 158 L56 158 L58 152 L32 152 Z" fill="#6b3a1c"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Explorer yacht study</p><h3>Fernweh</h3><p>A 50 m sail-assist explorer yacht with two 40 m wings, a beach club, a mahogany limousine tender and a heated pool. She docks at das Zuhause’s jetty. <i>Fernweh</i> is German for a longing to be far away.</p><span class="go"><i></i>Board the yacht</span></div>
+  </a>
+  <a class="sheet bg" href="bergruhe/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Elevation of Bergruhe: a dark timber cabin with a diagonal roof rising toward the valley, a glass wall, a cantilevered glass room and a concrete base set into a snowy slope">
+      <path d="M0 120 L50 86 L84 104 L132 62 L178 98 L214 78 L262 110 L310 70 L352 96 L400 80 V250 H0Z" fill="#b9c3cc"/>
+      <path d="M118 74 L132 62 L146 74 L139 78 L132 72 L125 78Z M298 80 L310 70 L322 80 L316 83 L310 78 L304 83Z" fill="#f4f6f8"/>
+      <path d="M0 150 L400 214 V250 H0Z" fill="#f4f6f8"/>
+      <g fill="#2f4a3a"><path d="M24 150 l10 -30 l10 30z"/><path d="M44 154 l8 -24 l8 24z"/><path d="M356 214 l9 -28 l9 28z"/></g>
+      <path d="M150 196 L274 196 L274 212 L150 212Z" fill="#cfc9be" stroke="#221d18" stroke-width=".8"/>
+      <path d="M150 160 L150 196 L274 196 L274 146 Z" fill="#c9c3b8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M150 160 L150 110 L274 70 L274 146 Z" fill="#24201d"/>
+      <path d="M144 112 L282 66 L283 70 L145 116Z" fill="#2a2b2d"/>
+      <path d="M144 110 L282 64 L282 66 L144 112Z" fill="#f4f6f8"/>
+      <rect x="236" y="84" width="38" height="62" fill="#9fb3ba" stroke="#1b1b1b"/>
+      <path d="M249 84 v62 M262 84 v62 M236 120 h38" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="274" y="122" width="44" height="24" fill="#9fb3ba" stroke="#1b1b1b"/><rect x="273" y="118" width="46" height="4" fill="#f4f6f8"/>
+      <rect x="216" y="108" width="12" height="38" fill="#8d8881"/><rect x="214" y="60" width="16" height="10" fill="#8d8881"/>
+      <path d="M178 180 h14 v16 h-14z M206 178 h22 v12 h-22z" fill="#9fb3ba" stroke="#1b1b1b"/>
+      <ellipse cx="126" cy="196" rx="14" ry="4" fill="#6f4a2e"/><rect x="112" y="186" width="28" height="10" fill="#6f4a2e"/>
+      <circle cx="244" cy="140" r="3" fill="#c8452c"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Alpine cabin study</p><h3>Bergruhe</h3><p>A modern Alpine cabin of charred larch on a concrete base set into the slope, with a diagonal roof, a glass room cantilevered over the valley, a hearth column, a sauna and a hot tub in the snow. <i>Bergruhe</i> is German for mountain stillness.</p><span class="go"><i></i>Enter the cabin</span></div>
+  </a>
+  <a class="sheet dk" href="denkraum/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Section through Denkraum: a corner studio on a high tower floor, a wall of locking drawers and a round vault door at the back, the servers behind it, and the private lift lobby next door">
+      <rect width="400" height="250" fill="#e4e1d8"/>
+      <g fill="#cbc5b9" stroke="#221d18" stroke-width=".8"><rect x="0" y="40" width="400" height="14"/><rect x="0" y="196" width="400" height="14"/></g>
+      <g fill="#9fb3b8" opacity=".5"><rect x="0" y="0" width="400" height="40"/><rect x="0" y="210" width="400" height="40"/></g>
+      <g stroke="#221d18" stroke-width=".6" opacity=".55"><path d="M40 0v40M80 0v40M120 0v40M160 0v40M200 0v40M240 0v40M280 0v40M320 0v40M360 0v40M40 210v40M80 210v40M120 210v40M160 210v40M200 210v40M240 210v40M280 210v40M320 210v40M360 210v40"/></g>
+      <rect x="150" y="54" width="10" height="142" fill="#cbc5b9" stroke="#221d18" stroke-width=".8"/>
+      <rect x="160" y="54" width="200" height="142" fill="#f1eee7"/>
+      <rect x="168" y="62" width="70" height="134" fill="#8a4f2c"/>
+      <g stroke="#5e3218" stroke-width="1"><path d="M168 84h70M168 106h70M168 128h70M168 150h70M168 172h70M191 62v134M214 62v134"/></g>
+      <g fill="#2f7a62"><circle cx="187" cy="80" r="1.4"/><circle cx="210" cy="102" r="1.4"/><circle cx="233" cy="124" r="1.4"/><circle cx="187" cy="146" r="1.4"/><circle cx="210" cy="168" r="1.4"/></g>
+      <rect x="244" y="54" width="18" height="142" fill="#cbc5b9" stroke="#221d18" stroke-width=".8"/>
+      <circle cx="285" cy="152" r="30" fill="#a3a5a6" stroke="#221d18" stroke-width="1.2"/><circle cx="285" cy="152" r="27" fill="none" stroke="#b08a4a" stroke-width="3"/><circle cx="285" cy="152" r="9" fill="none" stroke="#b08a4a" stroke-width="2"/><path d="M276 152h18M285 143v18" stroke="#b08a4a" stroke-width="1.6"/><circle cx="285" cy="132" r="4" fill="#2f7a62" stroke="#b08a4a"/>
+      <rect x="322" y="70" width="28" height="126" fill="#2b2c2e"/>
+      <g fill="#45e0a6"><rect x="326" y="80" width="2" height="2"/><rect x="332" y="92" width="2" height="2"/><rect x="326" y="104" width="2" height="2"/><rect x="338" y="116" width="2" height="2"/><rect x="330" y="128" width="2" height="2"/></g>
+      <path d="M360 54v142" stroke="#221d18" stroke-width="2"/><rect x="360" y="54" width="20" height="142" fill="#9fb3b8" opacity=".6"/>
+      <g fill="#cbc5b9" stroke="#221d18" stroke-width=".6"><rect x="364" y="54" width="6" height="142"/><rect x="384" y="54" width="6" height="142"/></g>
+      <rect x="0" y="54" width="150" height="142" fill="#d8d3c8"/>
+      <g fill="#a3a5a6" stroke="#221d18" stroke-width=".8"><rect x="26" y="112" width="40" height="84"/><rect x="84" y="112" width="40" height="84"/></g>
+      <path d="M46 112v84M104 112v84" stroke="#221d18" stroke-width=".8"/><g fill="#ffd9a0"><rect x="40" y="102" width="12" height="4"/><rect x="98" y="102" width="12" height="4"/></g>
+      <path d="M126 160h10" stroke="#f0b44c" stroke-width="2"/>
+      <path d="M150 120 C140 140 132 150 128 166" fill="none" stroke="#221d18" stroke-width="1.2"/><rect x="146" y="110" width="4" height="12" fill="#2f7a62"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Studio study</p><h3>Denkraum</h3><p>A quiet 43 m² studio for design and real estate work, high in a typhoon-proof Manila tower. A wall of locking drawers and a round vault door keep clients’ deeds, drawings and data, with a local AI in the vault; lifts from the garage open into a private lobby next door, where Heimweg charges below. <i>Denkraum</i> is German for a space to think.</p><span class="go"><i></i>Open the vault</span></div>
+  </a>
+  <a class="sheet gb" href="geborgenheit/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Section through Geborgenheit: rooms carved into the wall of a river gorge just above the water, a light well rising from an underground garden to the plateau with a thin waterfall and a glass lift, the vault beside the garden, and a lantern at the door">
+      <rect width="400" height="250" fill="#e4ddd0"/>
+      <path d="M0 40 H258 V250 H0Z" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <path d="M362 46 H400 V250 H340 V214 L352 170 L346 120 L358 80Z" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <path d="M0 40 H258 M362 46 H400" stroke="#2f4a3a" stroke-width="3"/>
+      <g fill="#2f4a3a"><circle cx="30" cy="34" r="7"/><circle cx="48" cy="31" r="9"/><circle cx="222" cy="33" r="7"/><circle cx="384" cy="39" r="8"/></g>
+      <rect x="258" y="212" width="82" height="38" fill="#4d6f6a"/><path d="M262 222h20M296 230h28M270 240h18" stroke="#8fb0aa" stroke-width="1.2"/>
+      <rect x="150" y="40" width="34" height="160" fill="#e9ece8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M153 40 V196" stroke="#8fb0aa" stroke-width="2"/>
+      <path d="M179 48 V198 M184 48 V198" stroke="#221d18" stroke-width=".6"/><rect x="178" y="70" width="7" height="12" fill="none" stroke="#221d18" stroke-width=".8"/>
+      <path d="M178 40 H274 V43 H178Z" fill="#8a5636"/>
+      <rect x="96" y="160" width="162" height="40" fill="#f1eee7" stroke="#221d18" stroke-width=".8"/>
+      <path d="M150 160 V200 M184 160 V200 M122 160 V200 M220 160 V200" stroke="#221d18" stroke-width=".8"/>
+      <g fill="#2f4a3a"><circle cx="160" cy="196" r="4"/><circle cx="170" cy="194" r="5"/><circle cx="163" cy="188" r="3.5"/></g>
+      <rect x="153" y="196" width="10" height="4" fill="#8fb0aa"/>
+      <circle cx="109" cy="182" r="9" fill="#a3a5a6" stroke="#221d18" stroke-width="1"/><circle cx="109" cy="182" r="7" fill="#8a5636"/><circle cx="109" cy="182" r="2.5" fill="none" stroke="#b08a4a" stroke-width="1.2"/>
+      <rect x="126" y="170" width="20" height="26" fill="none" stroke="#221d18" stroke-width=".6"/><path d="M126 178h20M126 186h20" stroke="#221d18" stroke-width=".5"/>
+      <rect x="226" y="176" width="32" height="5" fill="#8a5636"/><path d="M234 181v19M250 181v19" stroke="#8a5636" stroke-width="2"/>
+      <rect x="252" y="184" width="6" height="16" fill="#f0b44c" opacity=".85"/>
+      <rect x="258" y="200" width="16" height="6" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <path d="M270 200 V190" stroke="#221d18" stroke-width="1.2"/><circle cx="270" cy="188" r="3" fill="#f0b44c"/><circle cx="270" cy="188" r="7" fill="#f0b44c" opacity=".25"/>
+      <path d="M86 160 H258" stroke="#c9b27a" stroke-width="3"/>
+      <circle cx="232" cy="167" r="2.5" fill="#d2603a"/><rect x="230.5" y="169.5" width="3" height="6" fill="#d2603a"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Sanctuary study</p><h3>Geborgenheit</h3><p>A deep retreat set into the wall of a river gorge in the Bukidnon highlands, Mindanao: a lantern path along the water, a garden under a light well with a thin waterfall, the vault beside it, and a family wing that stays sealed until it’s needed. <i>Geborgenheit</i> is German for the feeling of being completely sheltered and safe.</p><span class="go"><i></i>Enter the sanctuary</span></div>
+  </a>
+  <a class="sheet sw" href="sternweh/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Section through Sternweh at night: a shallow glass lens on the desert, rooms sunk below it round a sunken court, panelled hallways in the ground on either side, a stair cut down to the door and low amber lights along the path, under the Milky Way">
+      <rect width="400" height="250" fill="#1c1f33"/>
+      <path d="M-10 70 C80 40 170 30 250 -10 L290 -10 C210 40 110 70 -10 110Z" fill="#c9c6d8" opacity=".12"/>
+      <path d="M10 76 C90 50 170 38 236 6" fill="none" stroke="#c9c6d8" stroke-width="10" opacity=".1"/>
+      <g fill="#efe9de"><circle cx="40" cy="30" r="1.2"/><circle cx="96" cy="18" r=".9"/><circle cx="150" cy="58" r="1.4"/><circle cx="210" cy="22" r="1"/><circle cx="262" cy="70" r="1.2"/><circle cx="318" cy="34" r="1.6"/><circle cx="356" cy="88" r="1"/><circle cx="380" cy="20" r=".9"/><circle cx="70" cy="96" r=".8"/><circle cx="300" cy="108" r=".8"/><circle cx="120" cy="40" r=".7"/><circle cx="182" cy="44" r=".7"/></g>
+      <path d="M0 150 H400 V250 H0Z" fill="#c9b195"/>
+      <path d="M118 150 H282 V188 H226 V196 H174 V188 H118Z" fill="#e8e1d4" stroke="#221d18" stroke-width=".8"/>
+      <path d="M118 150 Q200 128 282 150" fill="none" stroke="#efe9de" stroke-width="1.8"/>
+      <path d="M118 150 Q200 128 282 150" fill="none" stroke="#221d18" stroke-width=".6"/>
+      <g stroke="#221d18" stroke-width=".6"><path d="M140 150 V188 M160 150 V188 M240 150 V188 M260 150 V188"/></g>
+      <rect x="98" y="168" width="14" height="20" fill="#f3d9a8" stroke="#221d18" stroke-width=".8"/><rect x="288" y="168" width="14" height="20" fill="#f3d9a8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M99 168 h12 M289 168 h12" stroke="#b08a4a" stroke-width="1.6"/>
+      <path d="M302 188 H312 V184 H316 V180 H320 V176 H324 V172 H328 V168 H332 V164 H336 V160 H340 V156 H344 V152 H348 V150" fill="none" stroke="#221d18" stroke-width=".9"/>
+      <rect x="128" y="182" width="12" height="6" fill="#8a6a4a"/><circle cx="200" cy="193" r="2" fill="#4b4f96"/>
+      <g fill="#f2b257"><circle cx="356" cy="149" r="1.6"/><circle cx="368" cy="149" r="1.6"/><circle cx="380" cy="149" r="1.6"/><circle cx="392" cy="149" r="1.6"/></g>
+      <g fill="#f2b257" opacity=".25"><circle cx="356" cy="149" r="4.5"/><circle cx="368" cy="149" r="4.5"/><circle cx="380" cy="149" r="4.5"/><circle cx="392" cy="149" r="4.5"/></g>
+      <path d="M0 150 H118 M282 150 H400" stroke="#221d18" stroke-width=".9"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Observatory home study</p><h3>Sternweh</h3><p>One great dome sunk into the Atacama Desert, so only its glass shows. You arrive at night on foot, along low amber lights, to a sky court, a bed under the Milky Way and a dark round star room; panelled hallways run round it in the ground. <i>Sternweh</i> is German for a longing for the stars.</p><span class="go"><i></i>Walk in after dark</span></div>
+  </a>
+  <a class="sheet df" href="durchfahrt/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Durchfahrt: a silver bullet train with a gold stripe crossing a dark sea between paper islands, with a pod peeling off behind it">
+      <rect width="400" height="250" fill="#39424a"/>
+      <path d="M0 40 L400 -20" stroke="rgba(235,230,220,.12)" stroke-width="40"/>
+      <path d="M-10 250 C40 170 90 150 150 160 C170 200 140 240 150 250Z M250 250 C270 200 330 170 410 180 V250Z M300 60 C330 40 370 50 380 80 C350 90 320 85 300 60Z" fill="#e9e2d4" stroke="#1d2024"/>
+      <path d="M20 200 C120 150 260 120 400 110" fill="none" stroke="#14181b" stroke-width="9"/>
+      <path d="M20 200 C120 150 260 120 400 110" fill="none" stroke="#d9a21b" stroke-width="4"/>
+      <path d="M150 162 C215 138 280 124 340 117" fill="none" stroke="#2a3036" stroke-width="13" stroke-linecap="round"/>
+      <path d="M150 162 C215 138 280 124 340 117" fill="none" stroke="#d7dadd" stroke-width="10" stroke-linecap="round"/>
+      <path d="M156 164 C215 141 280 127 336 120" fill="none" stroke="#d9a21b" stroke-width="2.4"/>
+      <path d="M100 182 L130 172" stroke="#2a3036" stroke-width="12" stroke-linecap="round"/><path d="M100 182 L130 172" stroke="#d7dadd" stroke-width="9" stroke-linecap="round"/><path d="M101 184 L129 175" stroke="#3a86d8" stroke-width="2.4"/>
+      <path d="M112 196 C140 186 160 186 180 192" fill="none" stroke="#f7f3ec" stroke-width="1.2" stroke-dasharray="3 4"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Archipelago train study</p><h3>Durchfahrt</h3><p>An all-electric bullet train that crosses the Philippines without stopping, from Luzon down the Visayas to Mindanao: cars slip off at speed and pods latch on while it moves, and when a typhoon grounds the planes and ferries, its stripes turn orange and it becomes the lifeline. <i>Durchfahrt</i> is German for passing straight through.</p><span class="go"><i></i>Ride the line</span></div>
+  </a>
+  <a class="sheet en" href="endlich/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Section through Endlich: a ring of concrete sunk into the plain under a grassy earth bank, the classical house half-sunk in its court with lamplit arches, a cistern below, and rows of vines running off to the right">
+      <rect width="400" height="250" fill="#e4ddd0"/>
+      <path d="M0 150 H400 V250 H0Z" fill="#d6cdbd"/>
+      <path d="M0 150 C30 148 52 118 88 114 C100 113 108 118 114 126 V150Z" fill="#b5b48c" stroke="#221d18" stroke-width=".8"/>
+      <g stroke="#7d7a55" stroke-width=".6" opacity=".7"><path d="M40 140l8-12M54 138l8-14M68 136l8-16M82 134l8-14M96 134l8-10"/></g>
+      <path d="M298 150 C306 142 314 141 326 150Z" fill="#b5b48c" stroke="#221d18" stroke-width=".8"/>
+      <rect x="114" y="150" width="184" height="44" fill="#ebe4d6"/>
+      <rect x="92" y="126" width="22" height="68" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/><rect x="298" y="146" width="20" height="48" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <rect x="100" y="164" width="12" height="22" fill="#f0b44c" opacity=".85"/><rect x="300" y="164" width="12" height="22" fill="#f0b44c" opacity=".85"/>
+      <rect x="92" y="194" width="226" height="6" fill="#221d18"/>
+      <rect x="168" y="200" width="76" height="26" fill="#9fb3b8" stroke="#221d18" stroke-width=".8"/><path d="M180 200v26M194 200v26M208 200v26M222 200v26M236 200v26" stroke="#221d18" stroke-width=".5"/>
+      <rect x="152" y="140" width="108" height="54" fill="#f1eee7" stroke="#221d18" stroke-width=".8"/>
+      <rect x="164" y="120" width="84" height="20" fill="#e6dccb" stroke="#221d18" stroke-width=".8"/><path d="M168 126h76" stroke="#7d8a9a" stroke-width="3"/>
+      <g fill="#f0b44c" opacity=".9"><rect x="160" y="156" width="10" height="30"/><rect x="178" y="156" width="10" height="30"/><rect x="224" y="156" width="10" height="30"/><rect x="242" y="156" width="10" height="30"/></g>
+      <circle cx="206" cy="158" r="5" fill="#f0b44c"/><path d="M206 140v13" stroke="#221d18" stroke-width=".6"/>
+      <path d="M140 194V156a8 8 0 0 1 16 0V194M260 194V156a8 8 0 0 1 16 0V194" fill="none" stroke="#221d18" stroke-width="1.2"/><rect x="138" y="138" width="140" height="5" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <rect x="196" y="132" width="20" height="62" fill="#9fb3b8" opacity=".7" stroke="#221d18" stroke-width=".6"/>
+      <path d="M62 118v-22M56 98h12v16H56z" fill="none" stroke="#221d18" stroke-width="1"/>
+      <g fill="#6f7a4a"><ellipse cx="336" cy="142" rx="4" ry="7"/><ellipse cx="350" cy="142" rx="4" ry="7"/><ellipse cx="364" cy="142" rx="4" ry="7"/><ellipse cx="378" cy="142" rx="4" ry="7"/><ellipse cx="392" cy="142" rx="4" ry="7"/></g>
+      <g stroke="#221d18" stroke-width=".8"><path d="M336 150v-4M350 150v-4M364 150v-4M378 150v-4M392 150v-4"/></g>
+      <rect x="328" y="128" width="3" height="22" fill="#c8452c"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Estate plan study</p><h3>Endlich</h3><p>The estate where every journey ends, built to be handed down: a ring of concrete sunk into the vineyards by Lake Neusiedl in Austria, with das Zuhause half-sunk in its court, classical halls and chandeliers inside, and a small embassy in the vines and reeds for each of the other places. Each generation adds a wing, a drawer and a row of vines. <i>Endlich</i> is German for at last.</p><span class="go"><i></i>Arrive at last</span></div>
+  </a>
+    </div>
+  </section>
+  <section class="group" aria-labelledby="h-models">
+    <div class="ghead"><p class="kind">Objects</p><h2 id="h-models">Models</h2><p class="lead">The things that travel between the places: they drive up to them, wait in their garages and keep them supplied.</p></div>
+    <div class="grid">
+  <a class="sheet hw" href="heimweg/">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Elevation of Heimweg: a tall squared-off off-roader with a dark body, a band of glass, big wheels under flared arches and a thin warm light at the nose">
+      <rect width="400" height="250" fill="#e4ddd0"/>
+      <rect x="0" y="196" width="400" height="54" fill="#d6cdbd"/>
+      <path d="M93.3 168.4A31.7 31.7 0 0 1 156.7 168.4Z M245.10000000000002 168.4A31.7 31.7 0 0 1 308.5 168.4Z" fill="#5e574d"/>
+      <path d="M84.5 168.4L93.3 168.4A31.7 31.7 0 0 1 156.7 168.4L245.10000000000002 168.4A31.7 31.7 0 0 1 308.5 168.4L319.1 153.7V118.7H79.0V162.0Z" fill="#3a3734" stroke="#221d18" stroke-width=".8"/>
+      <polygon points="252.9,118.7 223.5,80.1 95.6,80.1 84.5,118.7" fill="#9fb3b8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M195.4 118.7V80.1" stroke="#3a3734" stroke-width="6"/>
+      <path d="M89.5 160.9A36.3 36.3 0 0 1 160.5 160.9 M241.3 160.9A36.3 36.3 0 0 1 305.4 146.1" fill="none" stroke="#221d18" stroke-width="2.4"/>
+      <g fill="#221d18"><circle cx="125.0" cy="168.4" r="27.6"/><circle cx="276.8" cy="168.4" r="27.6"/></g>
+      <g fill="#8d8881"><circle cx="125.0" cy="168.4" r="10"/><circle cx="276.8" cy="168.4" r="10"/></g>
+      <rect x="105.7" y="73.6" width="110.4" height="2.5" fill="#221d18"/>
+      <path d="M110.3 75.9v4 M211.5 75.9v4" stroke="#221d18" stroke-width="2"/>
+      <path d="M313.1 128.8h12" stroke="#f0b44c" stroke-width="2"/>
+      <rect x="79.0" y="122.4" width="3" height="20.7" fill="#c8452c"/>
+    </svg></div>
+    <div class="txt"><p class="kind">Off-roader model</p><h3>Heimweg</h3><p>A tall electric off-roader drawn as a minimal monolith: wide flared arches over big tyres, one dark-glass canopy, and a hairline of warm light that sweeps open when you come home. It drives you between the places, waits in their garages, and parks itself under the glass at Sternweh. <i>Heimweg</i> is German for the way home.</p><span class="go"><i></i>Take the wheel</span></div>
+  </a>
+  <div class="sheet soon nb" aria-label="Nebelfänger, coming soon">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="Nebelfänger: a dashed outline, still to be drawn"><rect width="400" height="250" fill="#e4ddd0"/><rect x="0" y="196" width="400" height="54" fill="#d6cdbd"/><path d="M92 178 V104 H262 V178 Z M262 128 H300 L318 152 V178 H262" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="130" cy="182" r="16" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="236" cy="182" r="16" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="296" cy="182" r="16" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M110 120 h40 v18 h-40z M170 120 h40 v18 h-40z" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M60 60 L78 52 L96 66 L120 48" fill="none" stroke="#5e574d" stroke-width=".8" stroke-dasharray="2 3"/><g fill="#5e574d"><circle cx="60" cy="60" r="2"/><circle cx="78" cy="52" r="2"/><circle cx="96" cy="66" r="2"/><circle cx="120" cy="48" r="2"/></g></svg></div>
+    <div class="txt"><p class="kind">Water-reserve RV model</p><h3>Nebelfänger</h3><p>The simple RV that waits beside Heimweg in Sternweh’s showroom, kept full of water for the dry months. <i>Nebelfänger</i> is German for fog catcher.</p><span class="go soonl"><i></i>Coming soon</span></div>
+  </div>
+  <div class="sheet soon ar" aria-label="The arsenal, coming soon">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="The arsenal: a dashed outline, still to be drawn"><rect width="400" height="250" fill="#e4ddd0"/><rect x="0" y="196" width="400" height="54" fill="#d6cdbd"/><path d="M120 196 V86 H280 V196" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M200 86 V196 M120 140 H280" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="192" cy="150" r="3" fill="#5e574d"/><circle cx="208" cy="150" r="3" fill="#5e574d"/></svg></div>
+    <div class="txt"><p class="kind">Model</p><h3>The arsenal</h3><p>Still to come.</p><span class="go soonl"><i></i>Coming soon</span></div>
+  </div>
+  <div class="sheet soon wd" aria-label="The wardrobe, coming soon">
+    <div class="pic"><svg viewBox="0 0 400 250" role="img" aria-label="The wardrobe: a dashed outline, still to be drawn"><rect width="400" height="250" fill="#e4ddd0"/><rect x="0" y="196" width="400" height="54" fill="#d6cdbd"/><path d="M140 196 V64 H260 V196" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M200 64 V196 M150 74 H190 M210 74 H250" fill="none" stroke="#5e574d" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M192 120 v18 M208 120 v18" stroke="#5e574d" stroke-width="2"/></svg></div>
+    <div class="txt"><p class="kind">Model</p><h3>The wardrobe</h3><p>Still to come.</p><span class="go soonl"><i></i>Coming soon</span></div>
+  </div>
+    </div>
+  </section>
+</main>
+<footer><span class="mark" aria-hidden="true"></span>Design explorations, not construction drawings</footer>
+</body>
+</html>

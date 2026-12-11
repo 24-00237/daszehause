@@ -2,7 +2,7 @@
 
 An interactive 3D design study of das Zuhause: a residence in tropical brutalism with mid-century and Japanese influences, entered by the wide lit stone stair.
 
-**Live:** https://24-00237.github.io/daszehause/zuhause/
+**Live:** https://parrocho.org/studies/zuhause/
 
 Views: axonometric, perspective, eye level, plan, elevations and a half / full underground section of the cistern (in Full, the house above is drawn as faint X-ray lines so the cistern stands out; the Cutaway views of Denkraum, Geborgenheit, Sternweh and Endlich draw their ghosted roofs, tower floors and earth the same way, and X-ray mode in Bergruhe, Denkraum, Geborgenheit, Sternweh and Endlich draws every exterior (earth, concrete, stone, roofs, cladding) as those ghost lines). Drawing styles: rendered, white model and line drawing, with Day / Dusk / Night lighting, hover labels, an Interiors switch and a design flood line.
 
@@ -14,13 +14,13 @@ Latest: rough build cost estimate, Study E first home, Langit sky room, library 
 
 Sister project: a customizable 3D explorer yacht with sail-assist wings or a helipad, a beach-club garage, a side balcony, a limousine tender and day/night lighting.
 
-**Live:** https://24-00237.github.io/daszehause/fernweh/
+**Live:** https://parrocho.org/studies/fernweh/
 
 ## Bergruhe — Alpine Cabin Study
 
 Third study: a modern Alpine cabin of charred larch on a concrete base set into the slope, with a diagonal roof (or a horizontal or gable roof to compare), a glass room cantilevered over the valley, a hearth column, a wood-fired sauna and an outdoor hot tub. Seasons from summer to deep winter, alpenglow and snowfall, and walk-throughs.
 
-**Live:** https://24-00237.github.io/daszehause/bergruhe/
+**Live:** https://parrocho.org/studies/bergruhe/
 
 ## Heimweg — Off-Roader Model
 
@@ -28,7 +28,7 @@ The first of the Models, the objects that travel between the Design Studies: an 
 
 Expedition kit: snorkel, winch, mud flaps, rock lights, a heated windscreen strip, a spare wheel and high-lift jack on the side-hinged tailgate, and an optional fuel can. Camp mode opens a side awning, a pop-up roof and a pull-out kitchen, and the car kneels when its doors open. Cameras include a see-through-bonnet ground view. Scenes: a studio, Bergruhe's drive, das Zuhause at night and the Atacama desert at Sternweh. It's also parked on Bergruhe's driveway, charges in Denkraum's and Geborgenheit's garages, and parks itself in Sternweh's showroom.
 
-**Live:** https://24-00237.github.io/daszehause/heimweg/
+**Live:** https://parrocho.org/studies/heimweg/
 
 ## Denkraum — Studio Study
 
@@ -36,7 +36,7 @@ Fourth study: a quiet 43 m² studio for design and real estate work on the 38th 
 
 Five zones in one room: a model bench on the north glass, a meeting table with a presentation screen, a lounge, a reading nook in the glass corner and a nap corner with a linen curtain and a warm lamp. Box-in-box soundproofing and a hidden door from a private lift lobby. The tower stands on a paved plaza over one level of parking, where Heimweg charges by the lifts among the other cars. In the cutaway, the floors around and above the studio turn to X-ray instead of disappearing. The streets around the tower have kerbed pavements, zebra crossings, traffic, street trees and lamp posts that light up at night (see the block view). Deep concrete fins, a sun ledge, planters and steel storm shutters for the heat, the monsoon and the typhoons. Scenes from early morning to city night, monsoon rain and a typhoon, with focus and nap light.
 
-**Live:** https://24-00237.github.io/daszehause/denkraum/
+**Live:** https://parrocho.org/studies/denkraum/
 
 ## Geborgenheit — Sanctuary Study
 
@@ -44,7 +44,7 @@ Fifth study: a deep retreat set into the north wall of a river gorge in the Buki
 
 At its heart is an underground garden under a light well cut up through the rock, with a thin waterfall down one wall, a glass lift up to a narra cabin at the rim (its roof is glass over the well; it has no deck and is closed to the gorge, and the lift runs only for the family), and the night sky framed overhead after dark. The vault sits beside the garden behind a round narra and bronze door (or a slab hidden in the memory wall), with art, books, essentials and a family archive with a drawer for each person. The rooms along the river open into one another and into the hall between stone piers, under 3.8 m ceilings, so the underground feels open rather than closed in. Rooms carved along the river: a river room with a long window over the river, a woven wall (T'nalak, Inaul or Dagmay) and a stone hearth; a family table cut from one slab; a reading nook, a sound room with a bronze horn that carries the river inside, a highland tea corner, a rain room, a cool cellar, a data room cooled by rock and river, and a family wing that stays sealed until shelter mode opens it: a small lounge with narra cabinets for supplies and two bedrooms, each with a wide low bed, bedside lamps, a narra slat headboard wall and a woven panel. Rain runs through visible channels to a cistern, the garden and back to the river; a hidden spiral stair, closed off in its own room behind a narra door, leads up to a hatch on the plateau. Off the lantern path, a gangway leads down to a floating teak dock where Fernweh's mahogany limousine tender is moored. On the plateau, a slatted fence on stone closes three sides of the compound (the cliff is the fourth), with a sliding gate for Heimweg and a side gate, both on palm readers; the gate slides open as you arrive, and the hidden hatch opens outside the gates. Panic mode, set off by river sensors at the weir or by hand, closes everything in order: a backflow valve on the overflow, steel roll-down shutters over every window and the door (lowest first), the stone slab behind the door, the gorge lift sent up and locked, and last a steel gate rising across the gorge path. Every shutter has a hand-crank release inside, and fire or bad air overrides it. Filtered air comes from a hidden intake and exhaust high on the plateau, and a steel rockfall canopy shelters the door. The floors sit 10 m above the river, 2 m clear of an 8 m surge like Sendong in 2011: the Flash flood scene raises the river 8 m, sets panic mode off and floats the dock up its piles while the water passes below the rooms. The glass lift has three stops (the rim, the door level and a river landing for the dock), and the river stop, dock and turbine are treated as expendable. Lighting is uplights and lamps only, with no ceiling lights anywhere. Scenes from highland dawn mist to a storm with the family sheltering.
 
-**Live:** https://24-00237.github.io/daszehause/geborgenheit/
+**Live:** https://parrocho.org/studies/geborgenheit/
 
 ## Sternweh — Observatory Home Study
 
@@ -56,7 +56,7 @@ Off the grid: a solar field about 400 m out behind a low rise, fog catchers on t
 
 The glass is a steel grid with fine glass fins outside it, and it has a clear pane over the star room and another over the bed's pillow, so the sky there is unframed. The stair comes down in two flights with a landing, behind a low stone kerb, with drains for the rare flash flood; the ramp runs at 16% under a lid with an upstand. The showroom is behind fire-rated glass and a fire door. The eye adjusts as you move: exposure eases from the starlit rooms into the lamp-lit hallways, and a Lights setting can turn the house to amber only or off for the darkest sky.
 
-**Live:** https://24-00237.github.io/daszehause/sternweh/
+**Live:** https://parrocho.org/studies/sternweh/
 
 ## Durchfahrt — Archipelago Train Study
 
@@ -66,7 +66,7 @@ The home view is a network map drawn on Natural Earth coastlines, with crossings
 
 In 3D you can walk through every car: a supervised driver's cab, first-class suites, business compartments and lounge, an observation car with light art in the tunnels, double-deck economy that turns into bunks in rescue mode, a medical car that becomes a field hospital, destination cars, and pods with a freight hold below. The line protects itself: a fence, cameras and radar every 250 m, a sensing fibre in the slab, nose sensors, deflectors and bogie guides, a sweep pod after storms, and a demonstration of the express stopping short of a fallen tree.
 
-**Live:** https://24-00237.github.io/daszehause/durchfahrt/
+**Live:** https://parrocho.org/studies/durchfahrt/
 
 ## Endlich — Estate Plan Study
 
@@ -78,11 +78,13 @@ Below ground it is built to work on a shallow, salty water table: one watertight
 
 It opens with an arrival at dusk: Heimweg up the drive and into its garage, then on foot down the stair and into the halls as the chandeliers come up. Under Show are two drawn sheets, an estate plan and a world map of where every place is (Natural Earth coastlines); tap anything on them to see it in 3D. The month sets the vines, reeds and lindens, with fog off the salt lakes, wind and snow, and the sky is drawn as it is at 47.8° north.
 
-**Live:** https://24-00237.github.io/daszehause/endlich/
+**Live:** https://parrocho.org/studies/endlich/
 
 ## All studies and models
 
-The home page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://24-00237.github.io/daszehause/
+The Design Studies page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://parrocho.org/studies/
+
+The site lives at https://parrocho.org/, a short home page with the name and a way into Design Studies. The old addresses (https://24-00237.github.io/daszehause/ and the study folders at the root) forward to the new ones, shared setups included.
 
 ## Sharing a setup, revisions and full screen
 

@@ -10,9 +10,12 @@
 (function(){
 'use strict';
 if(window.__studioRev)return; // inside a revision frame: stay out of the way
-const me=document.currentScript,STUDY=me&&me.dataset.study,REPO='24-00237/daszehause',SITE='https://24-00237.github.io/daszehause/';
+const me=document.currentScript,STUDY=me&&me.dataset.study,REPO='24-00237/daszehause',
+ /* the studies folder, wherever the site is served (parrocho.org/studies/, a local preview…) */
+ SITE=new URL('../',(me&&me.src)||location.href).href;
 
-/* Revisions: [commit, folder the page lived in then, date, what changed]. The newest stop is always the live page. */
+/* Revisions: [commit, folder the page lived in then, date, what changed]. The newest stop is always the live page.
+   The folder is the repo path at that commit: 'zuhause/' before the 11 Dec 2026 move, 'studies/zuhause/' after it. */
 const REG={
  zuhause:{t:'das Zuhause',s:'zuhauseS2',v:'zuhauseV',now:'The cistern view draws the house above as X-ray lines.',rev:[
   ['5a62832bd35f125948c47b9fde0e88d4e6b578df','','24 Nov 2026','First version on GitHub. The first two idea batches were already in: the colonnade, the diagonal pool, the cistern with its hanging glass chamber, the glass elevator core, the skylight and the roof solar.'],
@@ -149,7 +152,7 @@ let sheet=null;const cache=new Map();
 const shim=`<script>window.__studioRev=1;(function(){function mk(){var m={},s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};Object.defineProperty(s,'length',{get:function(){return Object.keys(m).length}});return s}var l=mk();${Object.keys(REG).map(k=>`l.setItem('${k}Tour','done');`).join('')}try{Object.defineProperty(window,'localStorage',{value:l,configurable:true})}catch(e){}try{Object.defineProperty(window,'sessionStorage',{value:mk(),configurable:true})}catch(e){}})()<\/script>`;
 async function source(r){if(cache.has(r[0]))return cache.get(r[0]);
  const res=await fetch(`https://raw.githubusercontent.com/${REPO}/${r[0]}/${r[1]}index.html`);if(!res.ok)throw 0;
- let h=await res.text();const head=`<base href="${SITE}${r[1]}" target="_top">`+shim;
+ let h=await res.text();const head=`<base href="${SITE}${r[1].replace(/^studies\//,'')}" target="_top">`+shim;
  h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+head):head+h;cache.set(r[0],h);return h}
 function revisions(){
  if(sheet){sheet.remove();sheet=null}
