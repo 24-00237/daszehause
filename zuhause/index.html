@@ -251,11 +251,11 @@ for(const r of['earth']){MM[r].side=LM[r].side=THREE.DoubleSide}MM.earth.color.s
 for(const set of[RM,MM,LM])for(const r of['glass','dglass','water','cwater','tglass','tint','pyr','lap','koi','cwaterD','chainw'])set[r].depthWrite=false;
 for(const r of['uplight','usoft','cup','cfl','airC','airW','floodP','floodB','sensor'])MM[r]=LM[r]=RM[r];
 RM.cwater.side=THREE.DoubleSide;
-MM.beam=LM.beam=RM.beam;MM.chainw=LM.chainw=RM.chainw;const GLOWR=new Set(['uplight','usoft','cup','cfl','beam']),GHOST=new THREE.MeshBasicMaterial({color:'#f4efe6',transparent:true,opacity:.1,depthWrite:false});
+MM.beam=LM.beam=RM.beam;MM.chainw=LM.chainw=RM.chainw;const GLOWR=new Set(['uplight','usoft','cup','cfl','beam']),GHOST=new THREE.MeshBasicMaterial({color:'#f4efe6',transparent:true,opacity:.06,depthWrite:false});
 const NL=[0,1,2,3,4,5].map(()=>new THREE.PointLight('#ffb766',0,28,2));scene.add(...NL);
 const starG=new THREE.BufferGeometry(),sp=[];{let q=5;const rr=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<800;i++){const th=rr()*6.283,ph2=Math.acos(.15+rr()*.85);sp.push(380*Math.sin(ph2)*Math.cos(th),380*Math.cos(ph2),380*Math.sin(ph2)*Math.sin(th))}}
 starG.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));const starM=new THREE.PointsMaterial({color:'#fff8ea',size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false});const stars=new THREE.Points(starG,starM);stars.visible=false;scene.add(stars);
-const edgeMat=new THREE.LineBasicMaterial({color:'#221d18'});
+const edgeMat=new THREE.LineBasicMaterial({color:'#221d18'});const GHOSTE=new THREE.LineBasicMaterial({color:'#221d18',transparent:true,opacity:.22,depthWrite:false});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),Std('#8f9d6a',{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.015;ground.receiveShadow=true;scene.add(ground);
 let house=new THREE.Group(),dimG=new THREE.Group();scene.add(house,dimG);
 let SHUTV=.001,ROLLS=[],FIRE=0,PADS=0,SITE={},SMART=null,CLO=0,CHI=0,COSTSTR='',BARR=[],FPL=[],RAINR=[],RAINT=0,LAPSE=false;let EXT={cx:0,cz:0,w:40,d:40,top:12,MAXW:3.6,fl:-5},dims=[],underG=new THREE.Group(),WATERS=[],CAB=[],STOPS=[0,1],CAP=0,waterTag=null;
@@ -698,8 +698,9 @@ let q=0;function queue(){if(!q)q=requestAnimationFrame(()=>{q=0;build()})}
 
 function perfMat(){for(const r of ROLLS){r.userData.r=V.perf?'rollerP':'roller'}}
 function applyMode(){perfMat();const set=V.mode==='render'?RM:V.mode==='model'?MM:LM,u=V.view==='under',full=u&&V.under==='full';
+ const dk=V.mode==='render';GHOSTE.color.set(dk?'#e9e2d4':'#221d18');GHOSTE.opacity=dk?.28:.3;GHOST.opacity=dk?.035:.06;
  for(const HG of[house,houseB])if(HG)HG.traverse(o=>{if(o.isMesh&&o.userData.r){o.visible=(o.userData.ph||0)<=V.phase&&!(full&&o.userData.earth);const r=o.userData.r,gh=full&&o.userData.above&&!o.userData.noGhost;o.material=gh?GHOST:set[r];o.castShadow=V.mode!=='line'&&r!=='glow'&&!GLOWR.has(r)&&!gh;
-  if(GLOWR.has(r)){o.visible=o.visible&&V.mode==='render'&&(r==='beam'?true:r==='cup'||r==='cfl'?u:!full);o.castShadow=false}}if(o.userData.edge)o.visible=V.mode==='line'&&!(full&&o.parent&&o.parent.userData.above)});
+  if(GLOWR.has(r)){o.visible=o.visible&&V.mode==='render'&&(r==='beam'?true:r==='cup'||r==='cfl'?u:!full);o.castShadow=false}}if(o.userData.edge){const ga=full&&o.parent&&o.parent.userData.above&&!o.parent.userData.noGhost;o.material=ga?GHOSTE:edgeMat;o.visible=V.mode==='line'||ga}});
  ground.material.color.set(V.mode==='render'?'#8f9d6a':V.mode==='model'?'#ebe5d9':'#fbf8f2');ground.material.roughness=1}
 function nightFx(n){RM.uplight.opacity=n*.55;RM.usoft.opacity=n*.4;RM.tint.emissiveIntensity=n*.35;RM.pyr.emissiveIntensity=n*.7;RM.lap.emissiveIntensity=n*.55;RM.koi.emissiveIntensity=n*.3;for(const L of NL)L.intensity=n*.75;
  stars.visible=n>.05&&cam===persp&&V.view!=='under'&&V.mode==='render';starM.opacity=n}

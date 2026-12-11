@@ -300,7 +300,7 @@ function mkCmp(){const w=stage.clientWidth||800,h=stage.clientHeight||600,o={typ
   'void main(){vec4 t=texture2D(tDiffuse,vUv);vec3 c=t.rgb*exposure/.6;c=mat3(vec3(.59719,.076,.0284),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777))*c;c=fit(c);c=mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602))*c;c=clamp(c,0.,1.);'+
   'c=mix(pow(c,vec3(.41666))*1.055-.055,c*12.92,vec3(lessThanEqual(c,vec3(.0031308))));gl_FragColor=vec4(c,1.);}'});CMP.addPass(OUTP)}
 let OUTP=null;const BLK={s:.3,t:.9};
-function draw(){const b=bloomOn(),tm=b?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;if(R.toneMapping!==tm)R.toneMapping=tm;if(b){if(!CMP)mkCmp();OUTP.uniforms.exposure.value=R.toneMappingExposure;BLOOM.strength=BLK.s;BLOOM.threshold=BLK.t;CMP.render()}else R.render(scene,cam)}
+function draw(){ghlTone();const b=bloomOn(),tm=b?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;if(R.toneMapping!==tm)R.toneMapping=tm;if(b){if(!CMP)mkCmp();OUTP.uniforms.exposure.value=R.toneMappingExposure;BLOOM.strength=BLK.s;BLOOM.threshold=BLK.t;CMP.render()}else R.render(scene,cam)}
 function applyPerf(){const l=V.perf==='light'||(V.perf==='auto'&&SLOW);R.setPixelRatio(l?1:Math.min(devicePixelRatio,2));R.setSize(stage.clientWidth,stage.clientHeight,false);if(CMP){CMP.setPixelRatio(R.getPixelRatio());CMP.setSize(stage.clientWidth,stage.clientHeight)}sun.castShadow=!l;saveV()}
 const saveV=()=>{try{localStorage.setItem('denkraumV',JSON.stringify(V))}catch(e){}};
 
@@ -692,7 +692,13 @@ const mix=(a,b,t)=>({top:a.top.clone().lerp(b.top,t),hor:a.hor.clone().lerp(b.ho
 // Manila: the sun rises over the studio glass (east is +z), passes high to the south (-x) and sets behind the tower
 function sunDir(){const rise=5.85,set=17.95,ph=Math.PI*(V.time-rise)/(set-rise);return V3(-.3*Math.sin(ph),Math.sin(ph)*1.05,Math.cos(ph)).normalize()}
 let flash=0;
-function ghost(g,on){g.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!u.m0){u.m0=o.material;u.cs=o.castShadow}
+// the cutaway ghost is drawn as an X-ray: faint faces with fine edge lines, light on a dark sky and dark on a light one
+const GHL=new THREE.LineBasicMaterial({color:'#2a2520',transparent:true,opacity:.3,depthWrite:false});
+function ghlTone(){const b=scene.background;if(!b||!b.isColor)return;const l=.2126*b.r+.7152*b.g+.0722*b.b,dk=l<.4;GHL.color.set(dk?'#ece6da':'#2a2520');GHL.opacity=dk?.26:.3}
+function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData;
+ if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}
+ if(u.gl)u.gl.visible=!!on})}
+function ghost0(g,on){g.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!u.m0){u.m0=o.material;u.cs=o.castShadow}
  if(!on){o.material=u.m0;o.castShadow=u.cs;return}
  const mk=x=>{const c=x.clone();c.transparent=true;c.opacity=.075;c.depthWrite=false;if(c.color)c.color.multiplyScalar(.55);return c};if(!u.gm)u.gm=Array.isArray(u.m0)?u.m0.map(mk):mk(u.m0);
  const sy=(c,x)=>{if(x.emissiveIntensity!==undefined)c.emissiveIntensity=x.emissiveIntensity*.18};if(Array.isArray(u.gm))u.gm.forEach((c,i)=>sy(c,u.m0[i]));else sy(u.gm,u.m0);o.material=u.gm;o.castShadow=false})}
