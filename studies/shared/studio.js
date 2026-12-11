@@ -122,7 +122,7 @@ const css=`
 .stu-fs svg{width:16px;height:16px;display:block}
 html.stu-full,html.stu-full body{overflow:hidden!important}
 html.stu-full #stage{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:99990!important}
-html.stu-full #stage>:not(canvas,svg,#labs,#dims,.vig,.flash,.load,.titlecard,.cap,.stu-fs){display:none!important}
+html.stu-full #stage>:not(canvas,svg,#labs,#glabs,#dims,.vig,.flash,.load,.titlecard,.cap,.stu-fs){display:none!important}
 html.stu-full .stu-fs{opacity:.55;right:env(safe-area-inset-right,0px)}html.stu-full .stu-fs:hover,html.stu-full .stu-fs:focus-visible{opacity:1}
 @media (max-width:600px){.stu-fs{width:26px;height:44px}}
 .stu-why{position:fixed;right:16px;top:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;width:min(380px,calc(100vw - 32px));background:var(--panel,#f8f3ea);color:var(--ink,#221d18);border:1px solid var(--line,#cbbfac);border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.22);font:15px/1.5 Archivo,system-ui,sans-serif}
