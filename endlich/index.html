@@ -711,7 +711,7 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   box(2*HX+.4,.6,2*HZ+.4,m.concD,0,F0-.3,0);
   box(12.7,.03,2*HZ-.9,m.stone,0,F0+.015,0);for(const s of [-1,1])box(9.9,.03,2*HZ-.9,m.oakH,s*11.6,F0+.015,0);
   // the front wall rises to the roof terrace's parapet; tall windows to the floor, the door in the middle
-  wallL('x',HZ-.225,-HX,HX,winX.map(x=>[x-ww/2,x+ww/2,F0,wH]).concat([[-1.25,1.25,F0,F0+3.9]]),F0,UF+1.1,.45,m.lime);
+  wallL('x',HZ-.225,-HX,HX,winX.map(x=>[x-ww/2,x+ww/2,F0,wH]).concat([[-1.25,1.25,F0,F0+5.17]]),F0,UF+1.1,.45,m.lime);
   wallL('x',-HZ+.225,-HX,HX,[-14.4,-10.8,-7.2,7.2,10.8,14.4].map(x=>[x-ww/2,x+ww/2,F0+.9,wH]),F0,GF,.45,m.lime);
   for(const s of [-1,1])wallL('z',s*(HX-.225),-HZ,HZ,[[-3.4,-1.6,F0+.9,wH],[1.6,3.4,F0+.9,wH]],F0,GF,.45,m.lime);
   for(const x of winX)glaze('x',HZ-.3,x-ww/2,x+ww/2,F0,wH,F0+3.0);for(const x of [-14.4,-10.8,-7.2,7.2,10.8,14.4])glaze('x',-HZ+.3,x-ww/2,x+ww/2,F0+.9,wH,F0+3.0);for(const s of [-1,1])for(const z of [-2.5,2.5])glaze('z',s*(HX-.3),z-.9,z+.9,F0+.9,wH,F0+3.0);
@@ -763,9 +763,9 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
     L('The glass core: twin glass lifts from the cistern to a lantern on the roof',0,yt+1.6,cz)}
    else{box(5.4,yt-yb-1.5,z1-z0,m.concS,0,(yb+yt-1.5)/2,cz);for(const x of [-1.3,1.3])box(1.4,2.6,.05,m.bronzeD,x,F0+1.3,z1+.03);L('A solid core, with the lifts inside',0,yt,cz)}}
   // Doric parts, shared by the portico and the colonnade: a tapered column, a triglyph entablature, a pediment
-  const dcol=(x,z,y0,h,r,mt)=>{const hs=h-r*1.1;cyl(r*.84,r,hs,mt,x,y0+hs/2,z,house,24);cyl(r*1.18,r*.86,r*.5,mt,x,y0+hs+r*.25,z,house,24);box(r*2.6,r*.6,r*2.6,mt,x,y0+h-r*.3,z)};
+  const dcol=(x,z,y0,h,r,mt,g=house)=>{const hs=h-r*1.1;cyl(r*.84,r,hs,mt,x,y0+hs/2,z,g,24);cyl(r*1.18,r*.86,r*.5,mt,x,y0+hs+r*.25,z,g,24);box(r*2.6,r*.6,r*2.6,mt,x,y0+h-r*.3,z,g)};
   // an entablature along x from x0 to x1, its front face at zf, depth d back from it: architrave, a frieze of triglyphs with carved metopes (a bunch of grapes in each), a cornice; returns its top
-  const entab=(x0,x1,zf,d,y,mt,mtD,tw)=>{const Lx=x1-x0,xc=(x0+x1)/2,zc=zf-d/2,T=[],Mc=[];box(Lx,.7,d,mt,xc,y+.35,zc);box(Lx,.85,d-.12,mt,xc,y+1.125,zc-.06);
+  const entab=(x0,x1,zf,d,y,mt,mtD,tw,g=house)=>{const Lx=x1-x0,xc=(x0+x1)/2,zc=zf-d/2,T=[],Mc=[];box(Lx,.7,d,mt,xc,y+.35,zc,g);box(Lx,.85,d-.12,mt,xc,y+1.125,zc-.06,g);
    const n=Math.max(2,Math.round(Lx/tw)),st2=Lx/n;for(let k=0;k<=n;k++){const tx=x0+k*st2;T.push([.5,.85,.1,tx,y+1.125,zf-.06]);for(const g of [-.12,.12])T.push([.06,.75,.04,tx+g,y+1.1,zf+.0])}
    for(let k=0;k<n;k++){const mx=x0+(k+.5)*st2;for(const [gx,gy] of [[-.12,.18],[0,.18],[.12,.18],[-.06,.04],[.06,.04],[0,-.1]])Mc.push([mx+gx,y+1.125+gy,zf-.08]);T.push([.04,.16,.04,mx,y+1.125+.33,zf-.1])}
    merged(T,mtD);inst(new THREE.SphereGeometry(.075,10,8),mtD,Mc,house);box(Lx+.7,.2,d+.7,mt,xc,y+1.65,zc);box(Lx+.9,.22,d+.9,mt,xc,y+1.86,zc);return y+1.97};
@@ -774,7 +774,13 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
   {const zf=HZ,yR=F0+2.6,RU=[],PI=[],RV=[];const piers=[[-HX,-15.6],[-13.2,-12],[-9.6,-8.4],[-6,-4.8],[-2.4,-1.25],[1.25,2.4],[4.8,6],[8.4,9.6],[12,13.2],[15.6,HX]];
    for(const [a,b] of piers){const c=(a+b)/2,w=b-a;for(let y=F0+.5;y<yR;y+=.5)RU.push([w+.02,.05,.06,c,y,zf+.01]);RU.push([w,.25,.16,c,yR+.12,zf+.06])}
    for(const x of [-16.8,-12.6,-9,-5.4,-1.8,1.8,5.4,9,12.6,16.8]){PI.push([.62,UF+.1-yR-.5,.22,x,(yR+.25+UF-.4)/2+.05,zf+.11],[.82,.32,.3,x,UF-.1,zf+.15],[.78,.25,.28,x,yR+.37,zf+.14])}
-   for(const x of winX){RV.push([.22,wH-F0,.42,x-ww/2-.11,(F0+wH)/2,zf+.21],[.22,wH-F0,.42,x+ww/2+.11,(F0+wH)/2,zf+.21],[ww+.44,.45,.42,x,wH+.22,zf+.21],[.5,.6,.44,x,wH+.3,zf+.22])}
+   for(const x of winX){RV.push([.22,wH-F0,.42,x-ww/2-.11,(F0+wH)/2,zf+.21],[.22,wH-F0,.42,x+ww/2+.11,(F0+wH)/2,zf+.21],[.5,.5,.44,x,wH+.42,zf+.22])}
+   // every opening gets a round head: an arch panel fills the top of the opening in the wall, with a moulded arched casing round the windows on the court
+   const archTop=(x,z,yt,w,d,ry,g=house)=>{const r=w/2,q=new THREE.Group();q.position.set(x,yt-r,z);q.rotation.y=ry;g.add(q);extr(archShape(w,r+.01,0),d,m.lime,q)};
+   for(const x of winX){archTop(x,zf-.45,wH,ww,.45,0);const q=new THREE.Group();q.position.set(x,F0,zf);house.add(q);extr(casingShape(ww,wH-ww/2-F0,.22),.42,m.lime,q)}
+   archTop(0,zf-.45,F0+5.17,2.5,.45,0);box(2.4,1.25,.03,m.glass,0,F0+4.55,zf-.3);
+   for(const x of [-14.4,-10.8,-7.2,7.2,10.8,14.4])archTop(x,-HZ,wH,ww,.45,0);for(const sx of [-1,1])for(const z of [-2.5,2.5])archTop(sx>0?HX-.45:-HX,z,wH,1.8,.45,Math.PI/2);
+   for(const x of winX)archTop(x,BZ0,UB-.6,1.2,.4,0,hroofG);
    merged(RU,m.limeD);merged(PI,m.lime);merged(RV,m.lime);
    // the frieze and cornice: a band of carved vine scroll (small bosses) between two mouldings, then dentils and the cornice
    {const yF=UF+.15,B=[],Dn=[];box(2*HX+.5,.18,.3,m.lime,0,yF,zf+.15);box(2*HX+.5,.18,.3,m.lime,0,yF+.72,zf+.15);for(let x=-HX+.4;x<HX;x+=.75){B.push([x,yF+.36,zf+.06],[x+.37,yF+.5,zf+.06])}for(let x=-HX+.1;x<HX;x+=.3)Dn.push([.16,.16,.16,x,yF+.92,zf+.22]);inst(new THREE.SphereGeometry(.1,8,6),m.limeD,B,house);merged(Dn,m.lime);box(2*HX+.9,.22,.65,m.lime,0,UF+1.1-.11,zf+.2);box(2*HX+1.1,.16,.8,m.lime,0,UF+1.18,zf+.25)}
@@ -787,13 +793,14 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
     L('The portico: Doric columns and a pediment, where the stair meets the court',0,top+3.5,zp)}
    L('The facade: Leitha limestone, a rusticated base, pilasters, deep-set windows and a carved frieze',-12,UF+2.4,zf+1)}
   // the colonnade: freestanding, on a raised terrace between the stair head and the forecourt, a view frame with das Zuhause centred in its middle arch
-  if(S.cols){const n=S.colN|0,bay=4.6,hx=n*bay/2,tz0=zT+2.5,tz1=tz0+7,ty=1.05,zc=(tz0+tz1)/2,cy=ty,ch=6.2,PC=[];G.colT={z:zc,y:ty,hx};
-   box(2*hx+3,ty,tz1-tz0,m.limeD,0,ty/2,zc);box(2*hx+3.2,.12,tz1-tz0+.2,m.lime,0,ty-.06,zc);for(const [zz,sg] of [[tz0,-1],[tz1,1]])for(let k=0;k<4;k++)box(Math.min(6,2*hx),ty/4*(k+1),.42,m.lime,0,ty/8*(k+1),zz+sg*(.21+.42*(3-k)));
-   // piers with engaged Doric half-columns, arches between them, a triglyph entablature over the whole run
-   const zfc=zc-1.2;for(let i=0;i<=n;i++){const x=-hx+i*bay;box(1.1,ch,1.6,m.lime,x,cy+ch/2,zc);for(const zz of [zc-.8,zc+.8])dcol(x,zz+(zz<zc?-.35:.35),cy,ch+1.6,.38,m.lime)}
-   for(let i=0;i<n;i++){const x=-hx+(i+.5)*bay,g=new THREE.Group();g.position.set(x,cy+ch-1.75,zc-.8);house.add(g);extr(archShape(bay-1.1,1.75+1.6,0),1.6,m.lime,g)}
-   const top=entab(-hx-.7,hx+.7,zc+1.4,2.8,cy+ch+1.6,m.lime,m.limeD,bay/2);
-   L('The colonnade: freestanding on a raised terrace, a view frame. From here das Zuhause sits in the middle arch',0,top+3,zc)}}
+  if(S.cols){const n=S.colN|0,bay=4.6,ty=1.05,ch=6.2,Rc=zT+6,dA=bay/Rc,T0=-n*dA/2,at=(r,t)=>[r*Math.sin(t),r*Math.cos(t)],piers=[];
+   // the terrace: a curved plinth following the arc, with steps up at the middle front and back
+   {const P=[],t0=T0-1.6/Rc,t1=-T0+1.6/Rc;for(let k=0;k<=24;k++)P.push(at(Rc+3.5,t0+(t1-t0)*k/24));for(let k=24;k>=0;k--)P.push(at(Rc-3.5,t0+(t1-t0)*k/24));plate(P,[],ty,ty,m.limeD);plate(P,[],ty+.06,.12,m.lime);
+    for(const [rr,sg] of [[Rc-3.5,-1],[Rc+3.5,1]])for(let k=0;k<4;k++)box(6,ty/4*(k+1),.42,m.lime,0,ty/8*(k+1),rr+sg*(.21+.42*(3-k)))}
+   // piers with engaged Doric half-columns, each turned to face the house; an arch and a stretch of triglyph entablature over each bay
+   for(let i=0;i<=n;i++){const t=T0+i*dA,p=at(Rc,t),g=new THREE.Group();g.position.set(p[0],0,p[1]);g.rotation.y=t;house.add(g);piers.push(p);box(1.1,ch,1.6,m.lime,0,ty+ch/2,0,g);for(const zz of [-1.15,1.15])dcol(0,zz,ty,ch+1.6,.38,m.lime,g)}
+   let top=0;for(let i=0;i<n;i++){const t=T0+(i+.5)*dA,c=2*Rc*Math.sin(dA/2),r=Rc*Math.cos(dA/2),p=at(r,t),g=new THREE.Group();g.position.set(p[0],0,p[1]);g.rotation.y=t;house.add(g);const q=new THREE.Group();q.position.set(0,ty+ch-1.75,-.8);g.add(q);extr(archShape(c-1.1,3.35,0),1.6,m.lime,q);top=entab(-c/2-.36,c/2+.36,1.4,2.8,ty+ch+1.6,m.lime,m.limeD,c/2,g)}
+   G.colT={z:Rc,y:ty,piers};L('The colonnade: freestanding on a curved terrace, a view frame. From here das Zuhause sits in the middle arch',0,top+3,Rc)}}
 
  /* ---------- under the house: the cistern, the glass chamber, the wine cellar ---------- */
  {const x1=13.3,z1=6.3;box(2*x1+.9,.45,2*z1+.9,m.concD,0,CB-.225,0);for(const z of [-z1-.225,z1+.225])box(2*x1+.9,CT-CB,.45,m.concD,0,(CB+CT)/2,z);for(const s of [-1,1])wallL('z',s*(x1+.225),-z1,z1,s<0?[[-1.1,1.1,yBr-.1,CT]]:[],CB,CT,.45,m.concD);
@@ -1006,7 +1013,7 @@ function camFor(v){const g=G,F0=g.F0,e=1.62,pa=(r,a,y)=>{const p=P2(r,a);return[
  case 'aerial':return w([150,175,250],[-10,0,-10]);
  case 'section':return w([g.rO+70,(F0+g.CB)/2+4,4],[0,(F0+g.CB)/2+2,4]);
  case 'plan':return w([0,g.rL*4.1,.01],[0,0,0]);
- case 'colv':{const c=g.colT||{z:g.zT+6,y:0};return w([0,c.y+e,c.z+4.2],[0,F0+3.2,0])}
+ case 'colv':{const c=g.colT||{z:g.zT+6,y:0};return w([0,c.y+e,c.z+6],[0,F0+3.6,0])}
  case 'power':return w([-30,260,1350],[-30,40,0]);
  case 'lake':{const p=at2(g.PD,g.dC,-12);return w([p[0],7,p[1]],[p[0]+g.dC[0]*900,0,p[1]+g.dC[1]*900])}
  case 'pond':{const p=at2(g.PD,g.dC,44,26);return w([p[0],12,p[1]],[g.PD[0],0,g.PD[1]])}
@@ -1071,7 +1078,7 @@ function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+
  s+=`<rect x="${f(-g.SW/2)}" y="${f(g.rC)}" width="${f(g.SW)}" height="${f(g.Lst)}" fill="#efe9dd" stroke="${ink}" stroke-width=".4"/>`;for(let i=1;i<g.NST;i++)s+=`<path d="M${f(-g.SW/2)} ${f(g.rC+i*g.Lst/g.NST)}h${f(g.SW)}" stroke="${ink}" stroke-width=".12"/>`;
  if(S.pool)s+=`<rect x="-2" y="11" width="4" height="${f(Math.min(g.rC-4,Math.sqrt(g.rC*g.rC-14.5*14.5)-1.5)-11)}" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
  s+=`<rect x="${-g.HX}" y="${-g.HZ}" width="${2*g.HX}" height="${2*g.HZ}" fill="#cfc6b6" stroke="${ink}" stroke-width=".8"/><path d="M-6.5 ${-g.HZ}V${g.HZ}M6.5 ${-g.HZ}V${g.HZ}" stroke="${ink}" stroke-width=".3"/><rect x="-2.7" y="-6.45" width="5.4" height="2.9" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
- if(S.cols&&g.colT){const c=g.colT,n=S.colN|0;s+=`<rect x="${f(-c.hx-1.5)}" y="${f(c.z-3.5)}" width="${f(2*c.hx+3)}" height="7" fill="#e6dfcf" stroke="${ink}" stroke-width=".3"/>`;for(let i=0;i<=n;i++)s+=`<rect x="${f(-c.hx+i*4.6-.55)}" y="${f(c.z-.8)}" width="1.1" height="1.6" fill="${ink}"/>`}
+ if(S.cols&&g.colT){for(const p of g.colT.piers)s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r=".8" fill="${ink}"/>`}
  s+=`<rect x="${f(g.xg-3.7)}" y="${f(g.gz0)}" width="7.4" height="${f(g.gz1-g.gz0)}" fill="#cfc6b6" stroke="${ink}" stroke-width=".5"/>`;
  // boardwalks and their lights
  let bw='';for(const w of g.plan.BW)bw+=pp(w.q||w.p);s+=`<path d="${bw}" fill="none" stroke="#8f7a62" stroke-width="1.8" stroke-linejoin="round"/>`;for(const l of g.plan.lp)s+=`<circle cx="${f(l.x)}" cy="${f(l.z)}" r=".45" fill="#e39a3a"/>`;
