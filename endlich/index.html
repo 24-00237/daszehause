@@ -265,16 +265,16 @@ if(o.steps!==false)for(const s of [-1,1]){const x0s=xr+ra+.1,x1s=xf-ra-.1,L=x1s-
 </script>
 <script>
 {
-const DEF={ring:64,sink:3.6,berm:5,open:72,cols:true,pool:true,core:'glass',cis:6,chamber:true,chand:'crystal',mill:'#e9e0d0',oak:'#a57b52',gens:3,sauna:true,pit:true,cellar:true,boat:true,pod:true,drive:600,rowSp:2.5,pathSp:9,solar:60,vawt:4,batt:300,conc:'#b9b2a6'};
-const STUDIES={'Endlich · base':{},'First generation':{gens:1},'Six generations':{gens:6},'Wide ring':{ring:76,open:84},'Close ring':{ring:56,open:60},'Shallow':{sink:3,berm:4},'The long drive':{drive:900},'Bronze and smoke':{chand:'bronze',oak:'#7d5a3c',mill:'#d8cdbd'},'Pale concrete':{conc:'#cfc9bd'}};
+const DEF={ring:64,sink:3.6,berm:5,open:72,cols:true,colN:5,colEnds:'front',pool:true,core:'glass',cis:6,chamber:true,chand:'crystal',mill:'#e9e0d0',oak:'#a57b52',gens:3,sauna:true,pit:true,cellar:true,boat:true,pod:true,drive:600,rowSp:2.5,pathSp:9,solar:60,roofPV:false,vawt:4,batt:300,conc:'#b9b2a6'};
+const STUDIES={'Endlich · base':{},'First generation':{gens:1},'Six generations':{gens:6},'Wide ring':{ring:76,open:84},'Close ring':{ring:56,open:60},'Shallow':{sink:3,berm:4},'The long drive':{drive:900},'Smoke':{oak:'#7d5a3c',mill:'#d8cdbd'},'Pale concrete':{conc:'#cfc9bd'}};
 const CTRL=[
  ['The ring','A ring of board-formed concrete sunk into the plain, with the dug earth banked behind it against the north-west wind. It opens to the south-east, toward the drive. The rooms in the ring look into the sunken court.',[{t:'r',k:'ring',l:'Sunken court across',min:56,max:80,st:1,u:'L'},{t:'r',k:'sink',l:'Sunk below the plain',min:3,max:4.2,st:.1,u:'L'},{t:'r',k:'berm',l:'Earth bank on the windward side',min:3,max:7,st:.25,u:'L'},{t:'r',k:'open',l:'Opening toward the drive',min:50,max:110,st:2,u:'X',x:'°'}]],
- ['das Zuhause','The residence, re-sited half-sunk in the middle of the court: the same wide stair, colonnade, glass core and cistern, rebuilt for cold winters behind thick concrete and deep windows.',[{t:'b',k:'cols',l:'Arched colonnade along the front'},{t:'b',k:'pool',l:'Reflecting pool on the axis'},{t:'o',k:'core',l:'The core',op:[['glass','Twin glass lifts'],['stone','Solid core']]},{t:'r',k:'cis',l:'Cistern depth below the house',min:4,max:9,st:.5,u:'L'},{t:'b',k:'chamber',l:'Glass chamber hung in the cistern'}]],
- ['Inside','Concrete outside, classical inside: panelled walls, coffered ceilings in the hallways and the three main halls (the entry, the living hall and the dining room), and chandeliers. By day the light comes down the light wells and the glass core; the chandeliers come on at dusk.',[{t:'o',k:'chand',l:'Chandeliers',op:[['crystal','Crystal'],['bronze','Bronze and linen']]},{t:'c',k:'mill',l:'Panelling',sw:[['#e9e0d0','Warm cream'],['#d8cdbd','Greige'],['#cfd3c6','Sage grey']]},{t:'c',k:'oak',l:'Oak floors',sw:[['#a57b52','Natural oak'],['#7d5a3c','Smoked oak'],['#c4a27a','Pale oak']]}]],
+ ['das Zuhause','The residence, re-sited half-sunk in the middle of the court: the same wide stair, colonnade, glass core and cistern, rebuilt for cold winters behind thick concrete and deep windows.',[{t:'b',k:'cols',l:'Arched colonnade along the front'},{t:'r',k:'colN',l:'Arches across the front',min:1,max:7,st:1,u:'X',x:''},{t:'o',k:'colEnds',l:'Colonnade runs',op:[['front','Along the front only'],['ends','Along the front and back each end']]},{t:'b',k:'pool',l:'Reflecting pool on the axis'},{t:'o',k:'core',l:'The core',op:[['glass','Twin glass lifts'],['stone','Solid core']]},{t:'r',k:'cis',l:'Cistern depth below the house',min:4,max:9,st:.5,u:'L'},{t:'b',k:'chamber',l:'Glass chamber hung in the cistern'}]],
+ ['Inside','Concrete outside, classical inside: panelled walls, coffered ceilings in the hallways and the three main halls (the entry, the living hall and the dining room), and chandeliers of silver and crystal. The entry hall rises two storeys. By day the light comes down the light wells and the glass core; the chandeliers come on at dusk.',[{t:'c',k:'mill',l:'Panelling',sw:[['#e9e0d0','Warm cream'],['#d8cdbd','Greige'],['#cfd3c6','Sage grey']]},{t:'c',k:'oak',l:'Oak floors',sw:[['#a57b52','Natural oak'],['#7d5a3c','Smoked oak'],['#c4a27a','Pale oak']]}]],
  ['Succession','An estate built to be inherited. Each generation adds a wing in the ring, a column of drawers in the archive hall, and a row of vines with its own first vintage.',[{t:'r',k:'gens',l:'Generations so far',min:1,max:6,st:1,u:'X',x:''}]],
  ['Embassies','Each of the other places has a small, useful building here, out in the vines and the reeds, joined to the ring by raised boardwalks.',[{t:'b',k:'sauna',l:'Bergruhe: a sauna on the pond'},{t:'b',k:'pit',l:'Sternweh: a stargazing pit'},{t:'b',k:'cellar',l:'Geborgenheit: an earth cellar'},{t:'b',k:'boat',l:'Fernweh: a boathouse and canal'},{t:'b',k:'pod',l:'Durchfahrt: a slip-pod guest suite'}]],
  ['Vineyard & arrival','A working vineyard: Zweigelt on the right of the drive, Welschriesling on the left. You arrive by a long gravel drive through the vines; at its end the stair opens in the ground.',[{t:'r',k:'drive',l:'Drive through the vines',min:300,max:900,st:20,u:'L'},{t:'r',k:'rowSp',l:'Vine row spacing',min:2.2,max:3,st:.1,u:'L'},{t:'r',k:'pathSp',l:'Path light spacing',min:6,max:14,st:1,u:'L'}]],
- ['Power & water','Sun and wind, with batteries for still winter nights. The turbines are low and stand on the bank, so the skyline of the protected landscape stays clear. Rain from the roofs runs to the cistern.',[{t:'r',k:'solar',l:'Solar, on the bank and at the field edge',min:20,max:120,st:5,u:'X',x:' kWp'},{t:'r',k:'vawt',l:'Low wind turbines on the bank',min:0,max:6,st:1,u:'X',x:''},{t:'r',k:'batt',l:'Battery store',min:100,max:600,st:20,u:'X',x:' kWh'}]],
+ ['Power & water','Sun and wind, with batteries for still winter nights. The turbines are low and stand on the bank, so the skyline of the protected landscape stays clear. Rain from the roofs runs to the cistern.',[{t:'b',k:'roofPV',l:'Solar on the house roof (else a planted roof)'},{t:'r',k:'solar',l:'Solar, on the bank and at the field edge',min:20,max:120,st:5,u:'X',x:' kWp'},{t:'r',k:'vawt',l:'Low wind turbines on the bank',min:0,max:6,st:1,u:'X',x:''},{t:'r',k:'batt',l:'Battery store',min:100,max:600,st:20,u:'X',x:' kWh'}]],
  ['Colours & materials','',[{t:'c',k:'conc',l:'Board-formed concrete',sw:[['#b9b2a6','Plain grey'],['#cfc9bd','Pale'],['#b8a58c','Warm sand']]}]],
  ['Sky & scene','Time, month, moon and weather. These don’t change the design. The Seewinkel lies at 47.8° north on the flat Pannonian plain: long summer evenings, short winter days, and fog off the salt lakes in autumn. The month also sets the vines and the reeds.',[{t:'p'},{t:'r',k:'time',v:1,l:'Time',min:0,max:23.95,st:.05,u:'H'},{t:'r',k:'month',v:1,l:'Month',min:0,max:11,st:1,u:'M'},{t:'o',k:'moon',v:1,l:'Moon',op:[['new','New'],['crescent','Crescent'],['half','Half'],['gibbous','Gibbous'],['full','Full']]},{t:'o',k:'weather',v:1,l:'Weather',op:[['clear','Clear'],['fog','Fog off the salt lakes'],['wind','North-west wind'],['snow','Snow']]},{t:'b',k:'door',v:1,l:'Front door open'}]]];
 const PRESETS=[['Summer evening',{time:20.2,month:6,moon:'crescent',weather:'clear'}],['Harvest morning',{time:9,month:8,moon:'half',weather:'clear'}],['Autumn fog',{time:8.4,month:9,moon:'half',weather:'fog'}],['October vines',{time:15.5,month:9,moon:'gibbous',weather:'clear'}],['Winter dusk',{time:16.6,month:0,moon:'half',weather:'clear'}],['Snow',{time:11,month:0,moon:'new',weather:'snow'}],['Spring noon',{time:12.5,month:3,moon:'new',weather:'clear'}],['August night',{time:23,month:7,moon:'new',weather:'clear'}],['North-west wind',{time:14,month:4,moon:'new',weather:'wind'}]];
@@ -284,7 +284,7 @@ const WALKS=[['stair','Down the stair'],['court','The sunken court'],['entry','E
 const ALLV=[...VIEWS,...EMBV,...WALKS],isWalk=v=>WALKS.some(x=>x[0]===v);
 const CUTV=['hero','plan'],SECTV={section:'ax'},DRAWV=['hero','plan','section','aerial'],DARKV=['look','pitv'];
 const S=Object.assign({},DEF);
-const V={mode:'render',view:'approach',labels:false,units:'m',time:19.9,month:8,moon:'crescent',weather:'clear',lights:'auto',door:false,fig:true,perf:'auto',cut:false,sect:0,car:'garage'};
+const V={mode:'render',view:'approach',labels:false,units:'m',time:17.4,month:7,moon:'crescent',weather:'clear',lights:'auto',door:false,fig:true,perf:'auto',cut:false,sect:0,car:'garage'};
 const flat=CTRL.flatMap(c=>c[2]),itOf=k=>flat.find(i=>i.k===k),obj=it=>it.v?V:S;
 const clean=o=>{const r={};if(!o||typeof o!=='object')return r;for(const k in DEF){if(!(k in o)||typeof o[k]!==typeof DEF[k])continue;const it=itOf(k);if(it&&it.t==='o'&&!it.op.some(p=>p[0]===o[k]))continue;if(it&&it.t==='c'&&!/^#[0-9a-f]{6}$/i.test(o[k]))continue;if(it&&it.t==='r'&&!(o[k]>=it.min&&o[k]<=it.max))continue;r[k]=o[k]}return r};
 try{const s=JSON.parse(localStorage.getItem('endlichS')||'null');if(s)Object.assign(S,clean(s));const v=JSON.parse(localStorage.getItem('endlichV')||'null');if(v)for(const k of ['mode','labels','units','time','month','moon','weather','lights','fig','perf'])if(k in v&&typeof v[k]===typeof V[k])V[k]=v[k];if(!(V.time>=0&&V.time<24))V.time=19.9;if(!(V.month>=0&&V.month<=11))V.month=8;if(!['render','white','xray'].includes(V.mode))V.mode='render'}catch(e){}
@@ -364,7 +364,7 @@ T.weave={
  plain:tex((g,r)=>{g.fillStyle='#ddd1bb';g.fillRect(0,0,256,256);for(let k=0;k<9000;k++){const v=r(),c=v<.3?'rgba(120,96,70,.18)':v<.6?'rgba(255,248,235,.22)':'rgba(170,150,120,.16)';g.fillStyle=c;g.fillRect(r()*256,r()*256,1+r()*2,1)}for(let y2=0;y2<256;y2+=2){g.fillStyle=`rgba(0,0,0,${.03+r()*.05})`;g.fillRect(0,y2,256,1)}g.fillStyle='rgba(90,59,39,.6)';g.fillRect(0,18,256,4);g.fillRect(0,234,256,4)},1/.9,1/.9)};
 for(const k in T.weave)T.weave[k].anisotropy=8;
 // board-formed concrete: 150 mm boards, faint grain, tie holes (1 tile = 2.4 × 1.2 m)
-T.board=tex((g,r)=>{g.fillStyle='#d2d2d2';g.fillRect(0,0,256,256);for(let i=0;i<8;i++){const y=i*32,v=192+r()*34|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(0,y,256,32);for(let k=0;k<70;k++){const q=150+r()*95|0;g.fillStyle=`rgba(${q},${q},${q},.22)`;g.fillRect(r()*256,y+r()*31,25+r()*90,1)}g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,y,256,1.3);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,y+1.3,256,1)}g.fillStyle='rgba(50,50,50,.55)';for(const x of [64,192])for(const y of [48,176]){g.beginPath();g.arc(x,y,2.6,0,7);g.fill()}},1/2.4,1/1.2);
+T.board=tex((g,r)=>{g.fillStyle='#d2d2d2';g.fillRect(0,0,256,256);for(let i=0;i<8;i++){const y=i*32,v=206+r()*14|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(0,y,256,32);for(let k=0;k<70;k++){const q=150+r()*95|0;g.fillStyle=`rgba(${q},${q},${q},.12)`;g.fillRect(r()*256,y+r()*31,25+r()*90,1)}g.fillStyle='rgba(0,0,0,.13)';g.fillRect(0,y,256,1.3);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,y+1.3,256,1)}g.fillStyle='rgba(50,50,50,.35)';for(const x of [64,192])for(const y of [48,176]){g.beginPath();g.arc(x,y,2.6,0,7);g.fill()}},1/2.4,1/1.2);
 // grass and soil of the plain (1 tile = 14 m)
 T.grass=tex((g,r)=>{g.fillStyle='#c8c8c8';g.fillRect(0,0,512,512);for(let k=0;k<90;k++){const v=r()<.5?150:225;g.fillStyle=`rgba(${v},${v},${v},.16)`;g.beginPath();g.ellipse(r()*512,r()*512,30+r()*120,20+r()*80,r()*3,0,7);g.fill()}for(let k=0;k<26000;k++){const v=120+r()*130|0;g.fillStyle=`rgba(${v},${v},${v},.45)`;g.fillRect(r()*512,r()*512,1,2+r()*3)}},1/14,1/14,512,512);
 // the vineyard floor: a strip of tilled soil under each row and grass between (1 tile = one row spacing across, 4 m along)
@@ -436,7 +436,7 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.grass=st('#7d8a5a',{map:mp(T.grass),roughness:1});m.grassF=st('#ffffff',{map:mp(T.grass),vertexColors:!wh,roughness:1});m.berm=st('#7d8a5a',{map:mp(T.grass),roughness:1});
  m.lawn=st('#6f8f4a',{map:mp(T.grass),roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  {const t=T.vrow.clone(),q=rowX0(S.rowSp)/S.rowSp;t.needsUpdate=true;t.repeat.set(1/S.rowSp,1/4);t.offset.set(.5-(q-Math.floor(q)),0);m.vsoil=st('#9a8f6e',{map:mp(t),roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})}
- m.gravel=st('#d2c6ae',{map:mp(T.sand),roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});m.gravelC=st('#cfc3aa',{map:mp(T.sand),roughness:1});
+ m.gravel=st('#d2c6ae',{map:mp(T.sand),roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});m.gravelC=st('#cfc3aa',{map:mp(T.sand),roughness:1});{const t=T.stone.clone();t.needsUpdate=true;t.repeat.set(.09,.09);m.court=st('#ecd5b2',{map:mp(t),roughness:.9})}
  m.conc=st(S.conc,{map:mp(T.board),roughness:.9});m.concD=st(tint(S.conc,'#4a443c',.22),{map:mp(T.board),roughness:.95});m.concS=st(tint(S.conc,'#ffffff',.12),{map:mp(T.plaster),roughness:.9});
  m.stone=st('#e4dccb',{map:mp(T.stone),roughness:.8});m.stoneD=st('#b9ad98',{map:mp(T.stone),roughness:.85});
  m.plaster=st('#ece5d8',{map:mp(T.plaster),roughness:.95});m.white=st('#f3f1ec',{map:mp(T.plaster),roughness:.92});
@@ -446,11 +446,11 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.linen=st('#ebe4d6',{roughness:1});m.duvet=st('#ddd3c1',{roughness:1});m.cush=st('#b8a487',{roughness:1});m.velvet=st('#5a2a30',{roughness:.9});m.leather=st('#6b4a33',{roughness:.6});m.felt=st('#2c2a31',{map:mp(T.felt),roughness:1});
  m.glass=new THREE.MeshStandardMaterial({color:C(wh?'#c9d3d6':'#b9c9cc'),roughness:.04,metalness:.3,transparent:true,opacity:wh?.32:.16,side:DS,depthWrite:false,envMapIntensity:1.3});
  m.steel=st('#2c2d2f',{roughness:.4,metalness:wh?0:.7});m.bronze=st('#8a6238',{roughness:.3,metalness:wh?0:.85,side:DS});m.bronzeD=st('#4a3322',{roughness:.4,metalness:wh?0:.8});m.alu=st('#a7a9ab',{roughness:.4,metalness:wh?0:.7});
- m.water=new THREE.MeshStandardMaterial({color:C(wh?'#dfe5e5':'#2f4644'),roughness:.06,metalness:.3,transparent:true,opacity:wh?.55:.93,envMapIntensity:1.4});
+ m.water=new THREE.MeshStandardMaterial({color:C(wh?'#dfe5e5':'#16211f'),roughness:.02,metalness:.6,transparent:true,opacity:wh?.55:.93,envMapIntensity:1.4});
  m.cisW=new THREE.MeshStandardMaterial({color:C(wh?'#dfe5e5':'#3d6a6e'),roughness:.05,metalness:.2,transparent:true,opacity:wh?.35:.55,depthWrite:false,side:DS});
  m.lake=new THREE.MeshStandardMaterial({color:C(wh?'#e6e8e6':'#8ea3a2'),roughness:.12,metalness:.2,envMapIntensity:1.2});m.salt=st('#cfd8d4',{roughness:.25,metalness:.05});m.saltR=st('#f1efe8',{roughness:.9});
  m.lampW=new THREE.MeshStandardMaterial({color:C('#ead2ab'),emissive:C('#ffa860'),emissiveIntensity:0,transparent:true,opacity:.96});
- m.bulb=new THREE.MeshBasicMaterial({color:C('#ffd9a0'),toneMapped:false});m.crys=new THREE.MeshStandardMaterial({color:C('#ffffff'),roughness:.04,metalness:.15,transparent:true,opacity:.72,envMapIntensity:2.4,emissive:C('#ffcf96'),emissiveIntensity:0});
+ m.bulb=new THREE.MeshBasicMaterial({color:C('#ffd9a0'),toneMapped:false});m.silver=new THREE.MeshStandardMaterial({color:C('#dfe2e5'),roughness:.22,metalness:.95,envMapIntensity:1.6});m.crys=new THREE.MeshStandardMaterial({color:C('#ffffff'),roughness:.04,metalness:.15,transparent:true,opacity:.72,envMapIntensity:2.4,emissive:C('#ffcf96'),emissiveIntensity:0});
  m.fire=new THREE.MeshBasicMaterial({color:C('#ff9a4a'),toneMapped:false});
  m.up=new THREE.MeshBasicMaterial({color:C('#ffd9a0'),toneMapped:false});
  m.wash=new THREE.MeshBasicMaterial({map:T.wash,color:C('#ffb46a'),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,side:DS});
@@ -504,6 +504,8 @@ const circ=(cx,cz,r,n=48)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*TAU;P.pu
 function lineWall(x0,z0,x1,z1,yb,top,t,mat,g=house,n=24){const L=Math.hypot(x1-x0,z1-z0),P=[[0,yb],[L,yb]];for(let i=n;i>=0;i--){const u=i/n;P.push([L*u,top(x0+(x1-x0)*u,z0+(z1-z0)*u)])}
  const geo=new THREE.ExtrudeGeometry(new THREE.Shape(P.map(p=>new THREE.Vector2(p[0],p[1]))),{depth:t,bevelEnabled:false});geo.translate(0,0,-t/2);const me=new THREE.Mesh(geo,mat);me.position.set(x0,0,z0);me.rotation.y=-Math.atan2(z1-z0,x1-x0);return add(me,x0,0,z0,g)}
 // an arch: a panel with a round-headed opening (w wide, springing at ys) for the top of a doorway, in a local frame
+// the colonnade's front arc: n bays 5 m apart on the straight, bowed out toward the stair; its end columns stay at x=±n·2.5 on the line z=zc
+function colArc(n,zc){const hx=n*2.5,sg=Math.min(4,hx*.35),R=(hx*hx+sg*sg)/(2*sg);return {R,cz:zc+sg-R,T:Math.asin(hx/R)}}
 function archShape(w,h,cw){const s=new THREE.Shape(),r=w/2;s.moveTo(-r-cw,0);s.lineTo(-r-cw,h);s.lineTo(r+cw,h);s.lineTo(r+cw,0);s.lineTo(r,0);s.absarc(0,0,r,0,Math.PI,false);s.lineTo(-r-cw,0);return s}
 function casingShape(w,ys,cw){const s=new THREE.Shape(),r=w/2,R2=r+cw;s.moveTo(-R2,0);s.lineTo(-R2,ys);s.absarc(0,ys,R2,Math.PI,0,true);s.lineTo(R2,0);s.lineTo(r,0);s.lineTo(r,ys);s.absarc(0,ys,r,0,Math.PI,false);s.lineTo(-r,0);s.lineTo(-R2,0);return s}
 function rcasingShape(w,h,cw){const s=new THREE.Shape(),r=w/2;s.moveTo(-r-cw,0);s.lineTo(-r-cw,h+cw);s.lineTo(r+cw,h+cw);s.lineTo(r+cw,0);s.lineTo(r,0);s.lineTo(r,h);s.lineTo(-r,h);s.lineTo(-r,0);s.lineTo(-r-cw,0);return s}
@@ -566,13 +568,13 @@ function buildWorld(m){const k=V.mode;if(k===worldK)return;worldK=k;site.travers
 const rowX0=s=>s*Math.ceil(13/s)/2;// the first vine row each side of the drive, placed so both sides keep the same row grid
 let G={figs:[],labs:[]};
 function clear(){house.traverse(o=>{if(o.geometry&&o.geometry!==REEDG)o.geometry.dispose();if(o.material&&o.material.dispose&&!Array.isArray(o.material))o.material.dispose()});house.clear()}
-function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+4.2,RT=HT+.4,rD=rC+6.5,rH=rD+.25,rO=rH+3.45,rm=(rC+rD)/2,oh=S.open/2*D2R,a0=1.5*Math.PI+oh,span=TAU-2*oh,a1=a0+span,
+function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.4,rD=rC+6.5,rH=rD+.25,rO=rH+3.45,rm=(rC+rD)/2,oh=S.open/2*D2R,a0=1.5*Math.PI+oh,span=TAU-2*oh,a1=a0+span,
   hb=a=>{const w=Math.pow((1+Math.cos(a-Math.PI/2))/2,1.3),b=RT+.6;return Math.max(b,b+(S.berm-b)*w)},
   SW=6.7,hw=SW/2+.5,NST=Math.max(16,Math.round(S.sink/.172)),rise=S.sink/NST,run=.33,Lst=NST*run,zT=rC+Lst,
   xg=rO*Math.sin(oh)+3.3*hb(a0)+4.5,gz0=rC+2,gz1=rC+12,xE=xg+4.5,zF=rC+22,rL=Math.max(rO+3.3*S.berm+4,Math.hypot(xE,zF)+4),
   CT=F0-.6,CB=CT-S.cis,CE=CT-2.75,yBr=CT-1.3,
   PD=[-92,-62],dC=LWEST,pC=[-LWEST[1],LWEST[0]],at=(p,d,s,q=0)=>[p[0]+d[0]*s+pC[0]*q,p[1]+d[1]*s+pC[1]*q],
-  SA=at(PD,dC,-28),BH=at(PD,dC,21),PT=[80,-68],CEL=[90,22],POD=[-76,48],CH=[0,-(rL+26)],SF=[110,148,-44,2],HX=17,HZ=7,GF=F0+4.6,UF=GF+.45,UB=UF+3.6,UR=UB+.45,BZ0=-7,BZ1=1;
+  SA=at(PD,dC,-28),BH=at(PD,dC,21),PT=[80,-68],CEL=[90,22],POD=[-76,48],CH=[0,-(rL+26)],SF=[110,148,-44,2],HX=17,HZ=7,GF=F0+6,UF=GF+.45,UB=UF+3.6,UR=UB+.45,BZ0=-7,BZ1=1;
  G={m,figs:[],labs:[],lights:[],chand:[],crowns:[],rC,F0,HT,RT,rD,rH,rO,rm,oh,a0,a1,span,hb,rL,xg,gz0,gz1,zF,zT,Lst,SW,NST,CT,CB,CE,yBr,PD,dC,pC,SA,BH,PT,CEL,POD,CH,SF,HX,HZ,GF,UF,UB,UR,plan:{}};
  const earthG=new THREE.Group(),roofG=new THREE.Group(),hroofG=new THREE.Group();house.add(earthG,roofG,hroofG);Object.assign(G,{earthG,roofG,hroofG});buildWorld(m);
  const L=(t,x,y,z)=>G.labs.push([t,W(x,y,z)]),Lp=(t,r,a,y)=>{const p=P2(r,a);L(t,p[0],y,p[1])},D=d=>d*D2R,ang=(w,r)=>w/2/r;
@@ -598,12 +600,15 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+4.2,RT=HT+.
   for(let i=1;i<nx;i++){const x=x0+i*dx;CF.push([.18,.3,z1-z0,x,yT-.15,(z0+z1)/2]);CF2.push([.36,.15,z1-z0,x,yT-.075,(z0+z1)/2])}
   for(let j=1;j<nz;j++){const z=z0+j*dz;CF.push([x1-x0,.3,.18,(x0+x1)/2,yT-.15,z]);CF2.push([x1-x0,.15,.36,(x0+x1)/2,yT-.075,z])}
   for(const [w,d,x,z] of [[x1-x0,.4,(x0+x1)/2,z0+.2],[x1-x0,.4,(x0+x1)/2,z1-.2],[.4,z1-z0,x0+.2,(z0+z1)/2],[.4,z1-z0,x1-.2,(z0+z1)/2]])CF.push([w,.34,d,x,yT-.17,z])};
- // chandeliers (allowed here, and only here): a bronze ring of candle lights, with crystal drops or linen shades
- const chandelier=(x,yc,z,s=1)=>{const g=new THREE.Group();g.position.set(x,yc,z);house.add(g);const cr=S.chand==='crystal',dr=.9*s,y=-dr-.42*s;
-  cyl(.012,.012,dr,m.bronzeD,0,-dr/2,0,g,6);cyl(.07*s,.035*s,.55*s,cr?m.crys:m.bronze,0,y+.1*s,0,g,12);const tor=new THREE.Mesh(new THREE.TorusGeometry(.55*s,.022*s,6,36),m.bronze);tor.rotation.x=Math.PI/2;tor.position.y=y;g.add(tor);
-  for(let i=0;i<8;i++){const t=i/8*TAU,cx=Math.cos(t)*.55*s,cz=Math.sin(t)*.55*s;cyl(.016*s,.016*s,.12*s,m.ceram,cx,y+.07*s,cz,g,8);const b=sph(.034*s,m.bulb,cx,y+.16*s,cz,g);b.castShadow=false;if(!cr)cyl(.07*s,.1*s,.13*s,m.lampW,cx,y+.18*s,cz,g,12)}
-  if(cr){const og=new THREE.OctahedronGeometry(.032*s);for(let i=0;i<24;i++){const t=i/24*TAU,rr=(.2+.3*((i%3)/2))*s,d2=new THREE.Mesh(og,m.crys);d2.position.set(Math.cos(t)*rr,y-.12*s-(i%3)*.09*s,Math.sin(t)*rr);d2.scale.y=1.8;g.add(d2)}}
-  const p=PL(x,yc+y,z,0xffcf96,7*s,16*s,'chand');p.decay=2};
+ // chandeliers (allowed here, and only here): silver and crystal only, three silver rings in tiers hung with strands of crystal drops
+ const chandelier=(x,yc,z,s=1,drop=.9)=>{const g=new THREE.Group();g.position.set(x,yc,z);house.add(g);const dr=drop*s,y=-dr-.42*s,P=[],B=[];
+  cyl(.01,.01,dr,m.silver,0,-dr/2,0,g,6);cyl(.12*s,.04*s,.06*s,m.silver,0,-.03*s,0,g,16);cyl(.03*s,.03*s,1.1*s,m.silver,0,y-.15*s,0,g,8);
+  for(const [rr,yy,n,L] of [[.62,0,28,5],[.44,.28,20,4],[.26,.5,14,3]]){const R=rr*s,Y=y+yy*s;const tor=new THREE.Mesh(new THREE.TorusGeometry(R,.016*s,6,40),m.silver);tor.rotation.x=Math.PI/2;tor.position.y=Y;g.add(tor);
+   for(let i=0;i<n;i++){const t=i/n*TAU;for(let j=0;j<L;j++)P.push([Math.cos(t)*R,Y-.05*s-j*.075*s,Math.sin(t)*R,.022*s]);
+    if(i%2===0)for(let j=1;j<6;j++){const f=j/6,rx=R*(1-f*.85);B.push([Math.cos(t)*rx,Y-Math.sin(f*Math.PI)*.12*s,Math.sin(t)*rx,.016*s])}}}
+  for(let j=0;j<6;j++)P.push([0,y-.72*s-j*.09*s,0,(.05-j*.006)*s]);P.push([0,y-1.3*s,0,.07*s]);
+  inst(new THREE.OctahedronGeometry(1),m.crys,P.concat(B),g,(o,q)=>{o.scale.set(q[3],q[3]*1.7,q[3])});
+  const p=PL(x,yc+y,z,0xffd6a8,3*s,14*s,'chand');p.decay=2};
  const skyHole=(x,z,r,yC)=>{const c=new THREE.Mesh(new THREE.CircleGeometry(r,28),m.skyW);c.rotation.x=Math.PI/2;c.position.set(x,yC-.01,z);house.add(c);const k=new THREE.Mesh(new THREE.TorusGeometry(r+.04,.05,6,28),m.millS);k.rotation.x=Math.PI/2;k.position.set(x,yC-.03,z);house.add(k)};
 
  /* ---------- the ring: rooms looking into the sunken court, a panelled hallway behind them, the earth banked over it all ---------- */
@@ -695,15 +700,16 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+4.2,RT=HT+.
   L('Heimweg’s garage, at the end of the ring',xg,gH+2.2,(gz0+gz1)/2)}
 
  /* ---------- the sunken court ---------- */
- plateN(circ(0,0,rC,120),[],F0,.4,m.gravelC,earthG);
+ plateN(circ(0,0,rC,120),[],F0,.4,m.court,earthG);
  {const zL0=11,zL1=Math.min(rC-4,Math.sqrt(rC*rC-14.5*14.5)-1.5);for(const s of [-1,1])plateN([[s*3.4,zL0],[s*14,zL0],[s*14,zL1],[s*3.4,zL1]],[],F0+.03,.03,m.lawn,earthG);
   if(S.pool){box(4.4,.32,zL1-zL0+.4,m.stone,0,F0+.16,(zL0+zL1)/2,earthG);box(3.8,.02,zL1-zL0-.2,m.water,0,F0+.3,(zL0+zL1)/2,earthG);L('Reflecting pool on the axis',0,F0+1.6,(zL0+zL1)/2)}
   // four lindens, bare in winter
-  for(const sx of [-1,1])for(const z of [15,23]){const x=sx*17.5;if(Math.hypot(x,z)>rC-2.5)continue;cyl(.16,.24,3.2,m.bark,x,F0+1.6,z,house,8);const c=sph(1,m.tree,x,F0+4.8,z);c.scale.set(2.5,2.2,2.5);G.crowns.push(c)}
+  for(const sx of [-1,1])for(const z of [15,23]){const x=sx*17.5;if(Math.hypot(x,z)>rC-2.5)continue;cyl(.16,.24,3.2,m.bark,x,F0+1.6,z,house,8);for(const [bx2,by,bz2,bl] of [[.9,3.7,.3,.5],[-.7,3.9,-.5,-.6]]){const br=cyl(.06,.1,1.6,m.bark,x+bx2*.5,F0+by-.4,z+bz2*.5,house,6);br.rotation.z=-bl;br.rotation.x=bz2*.6}
+   for(const [dx,dy,dz,r,k] of [[0,5.2,0,2.1,1],[1.3,4.5,.6,1.6,.86],[-1.2,4.6,-.4,1.7,1.1],[.3,4.3,-1.3,1.5,.92],[-.4,4.2,1.3,1.5,1.04],[.2,6.3,.2,1.3,1.16]]){const tm=m.tree.clone(),c=sph(1,tm,x+dx,F0+dy,z+dz);c.scale.set(r,r*.85,r);c.userData.k=k;G.crowns.push(c)}}
   L('The sunken court, '+fmtL(S.ring)+' across and '+fmtL(S.sink)+' below the plain',-20,F0+2.5,-14)}
 
  /* ---------- das Zuhause: half-sunk in the court ---------- */
- {const winX=[-14.4,-10.8,-7.2,-3.6,3.6,7.2,10.8,14.4],ww=1.8,wH=F0+3.9;
+ {const winX=[-14.4,-10.8,-7.2,-3.6,3.6,7.2,10.8,14.4],ww=2.4,wH=GF-.7;
   box(2*HX+.4,.6,2*HZ+.4,m.concD,0,F0-.3,0);
   box(12.7,.03,2*HZ-.9,m.stone,0,F0+.015,0);for(const s of [-1,1])box(9.9,.03,2*HZ-.9,m.oakH,s*11.6,F0+.015,0);
   // the front wall rises to the roof terrace's parapet; tall windows to the floor, the door in the middle
@@ -718,9 +724,20 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+4.2,RT=HT+.
    for(const d of [-1,1]){const g2=new THREE.Group();g2.position.set(s*6.5+d*.15+(d<0?-.06:0),F0,0);g2.rotation.y=Math.PI/2;house.add(g2);extr(casingShape(2.8,3.2,.16),.06,m.millS,g2)}}
   // panelling and coffers in the three main halls
   const fS=winX.map(x=>[x-ww/2,x+ww/2]).concat([[-1.25,1.25]]),bS=[-14.4,-10.8,-7.2,7.2,10.8,14.4].map(x=>[x-ww/2,x+ww/2]).concat([[-2.75,2.75]]),eS=[[-3.4,-1.6],[1.6,3.4]];
-  for(const [x0,x1] of [[-HX+.45,-6.65],[-6.35,6.35],[6.65,HX-.45]]){panelsL('x',HZ-.45,x0,x1,-1,fS,F0,GF);panelsL('x',-HZ+.45,x0,x1,1,bS,F0,GF);coffers(x0,x1,-HZ+.45,HZ-.45,GF)}
+  const EX=6.5,EZ=BZ1,EH=UB;for(const [x0,x1] of [[-HX+.45,-6.65],[-6.35,6.35],[6.65,HX-.45]]){panelsL('x',HZ-.45,x0,x1,-1,fS,F0,GF);panelsL('x',-HZ+.45,x0,x1,1,bS,F0,GF);if(x0<0&&x1>0){coffers(x0,x1,-HZ+.45,EZ,GF);coffers(x0,x1,EZ+.2,HZ-.45,EH)}else coffers(x0,x1,-HZ+.45,HZ-.45,GF)}
   for(const s of [-1,1]){panelsL('z',s*(HX-.45),-HZ+.45,HZ-.45,-s,s>0?eS.concat([[-1.6,1.6]]):eS,F0,GF);for(const d of [-1,1])panelsL('z',s*6.5+d*.15,-HZ+.45,HZ-.45,d,[[-1.65,1.65]],F0,GF)}
-  box(2*HX-.9,.02,2*HZ-.9,m.plasterK,0,GF-.01,0,hroofG);box(2*HX+.4,.45,2*HZ+.4,m.conc,0,GF+.225,0,hroofG);
+  box(2*HX-.9,.02,EZ+HZ-.45,m.plasterK,0,GF-.01,(EZ-HZ+.45)/2,hroofG);box(2*HX+.4,.45,EZ+HZ+.2,m.conc,0,GF+.225,(EZ-HZ-.2)/2,hroofG);
+  for(const s of [-1,1]){box(HX-EX-.45,.02,HZ-.45-EZ,m.plasterK,s*(EX+HX-.45)/2,GF-.01,(EZ+HZ-.45)/2,hroofG);box(HX+.2-EX,.45,HZ+.2-EZ,m.conc,s*(EX+HX+.2)/2,GF+.225,(EZ+HZ+.2)/2,hroofG)}
+  // the entry hall rises two storeys, in front of the bar: a tall lantern of concrete, plaster inside, coffered at the top
+  // a low horizontal ribbon of clerestory windows in its upper walls, above the roof terrace's parapet; its back wall is the bar's front wall
+  const CY0=UF+1.4,CY1=CY0+1;
+  for(const s of [-1,1]){for(const [y0,y1] of [[GF,CY0],[CY1,EH]]){box(.3,y1-y0,HZ-EZ,m.conc,s*EX,(y0+y1)/2,(EZ+HZ)/2,hroofG);box(.02,y1-y0,HZ-.45-EZ,m.plaster,s*(EX-.16),(y0+y1)/2,(EZ+HZ-.45)/2,hroofG)}
+   const n=2,dz=(HZ-EZ-.2)/n;for(let i=0;i<n;i++){const z0=EZ+.1+i*dz;glaze('z',s*EX,z0+.08,z0+dz-.08,CY0,CY1,0);box(.3,CY1-CY0,.16,m.conc,s*EX,(CY0+CY1)/2,z0,hroofG)}box(.3,CY1-CY0,.16,m.conc,s*EX,(CY0+CY1)/2,HZ-.1,hroofG)}
+  box(2*EX+.3,EH-CY1,.45,m.conc,0,(CY1+EH)/2,HZ-.225,hroofG);box(2*EX-.3,CY0-GF,.02,m.plaster,0,(GF+CY0)/2,HZ-.46,hroofG);box(2*EX-.3,EH-CY1,.02,m.plaster,0,(CY1+EH)/2,HZ-.46,hroofG);
+  {const n=3,dx=(2*EX)/n;for(let i=0;i<n;i++){const x0=-EX+i*dx;glaze('x',HZ-.225,x0+.12,x0+dx-.12,CY0,CY1,0);if(i)box(.2,CY1-CY0,.45,m.conc,x0,(CY0+CY1)/2,HZ-.225,hroofG)}}
+  box(2*EX-.3,EH-GF,.02,m.plaster,0,(GF+EH)/2,EZ+.02,hroofG);
+  box(2*EX-.3,.02,HZ-.45-EZ,m.plasterK,0,EH-.01,(EZ+HZ-.45)/2,hroofG);box(2*EX+.3,.45,HZ-EZ,m.conc,0,EH+.225,(EZ+.2+HZ+.2)/2,hroofG);
+  box(2*EX-.3,.3,.12,m.millS,0,GF+.15,HZ-.51,hroofG);for(const s of [-1,1])box(.12,.3,HZ-.45-EZ,m.millS,s*(EX-.21),GF+.15,(EZ+HZ-.45)/2,hroofG);
   // dining room: a long table under one chandelier
   {const cx=-11.6;box(5.8,.08,1.4,m.oakD,cx,F0+.78,0);for(const x of [cx-2,cx+2])box(.3,.7,.9,m.oakD,x,F0+.37,0);for(let i=0;i<6;i++){const x=cx-2.5+i;for(const s of [-1,1]){box(.48,.05,.48,m.oakD,x,F0+.47,s*1.05);box(.48,.62,.05,m.velvet,x,F0+.8,s*1.3)}}box(7,.012,3.6,m.rug,cx,F0+.036,0);chandelier(cx,GF,0,1.1);box(3,.9,.5,m.oakD,cx,F0+.45,-HZ+.8);tlamp(cx-1,F0+.9,-HZ+.8);tlamp(cx+1,F0+.9,-HZ+.8)}
   // living hall: a stone fireplace on the end wall, sofas facing across it, two chandeliers
@@ -728,17 +745,17 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+4.2,RT=HT+.
    for(const s of [-1,1]){box(3.0,.42,.95,m.cush,12.2,F0+.21,s*2.3);box(3.0,.48,.2,m.cush,12.2,F0+.64,s*2.78);box(.5,.4,.5,m.oakD,10.2,F0+.2,s*2.4);tlamp(10.2,F0+.4,s*2.4)}box(1.6,.4,.8,m.oakD,12.2,F0+.2,0);box(5.4,.012,4.8,m.rug2,12.4,F0+.036,0);for(const s of [-1,1]){box(.9,.45,.9,m.velvet,8.6,F0+.22,s*.9);box(.9,.5,.16,m.velvet,8.2,F0+.6,s*.9).rotation.y=Math.PI/2}
    chandelier(9.4,GF,0,1);chandelier(14.0,GF,0,1)}
   // entry hall: a round table under the largest chandelier, the glass core beyond
-  {cyl(.85,.85,.06,m.oakD,0,F0+.8,1.6,house,32);cyl(.16,.32,.77,m.oakD,0,F0+.39,1.6,house,16);cyl(.16,.1,.5,m.ceram,0,F0+1.08,1.6,house,16);chandelier(0,GF,1.6,1.45);for(const x of [-4.8,4.8]){box(1.6,.86,.45,m.oakD,x,F0+.43,-HZ+.75);tlamp(x,F0+.86,-HZ+.75)}}
+  {const ez=(EZ+HZ-.45)/2;cyl(.85,.85,.06,m.oakD,0,F0+.8,ez,house,32);cyl(.16,.32,.77,m.oakD,0,F0+.39,ez,house,16);cyl(.16,.1,.5,m.ceram,0,F0+1.08,ez,house,16);chandelier(0,EH,ez,1.6,2.2);for(const x of [-4.8,4.8]){box(1.6,.86,.45,m.oakD,x,F0+.43,-HZ+.75);tlamp(x,F0+.86,-HZ+.75)}}
   // the floor hatch over the glass chamber's ladder
   if(S.chamber)box(1.1,.02,1.1,m.bronzeD,6.8+.01,F0+.038,0);
   // the bar above: bedrooms behind a long band of glass, a solid back, solar on the roof (the main roof only)
-  {const xs=[];for(let i=0;i<=10;i++)xs.push(-HX+i*3.4);wallL('x',BZ1-.2,-HX,HX,xs.slice(0,-1).map((x,i)=>[x+.25,xs[i+1]-.25,UF+.1,UB-.35]),UF,UB,.4,m.conc,hroofG);for(let i=0;i<10;i++)glaze('x',BZ1-.25,xs[i]+.25,xs[i+1]-.25,UF+.1,UB-.35,0);
+  {const xs=[];for(let i=0;i<=5;i++)xs.push(-HX+i*6.8);const bay=i=>xs[i+1]<=-6.5-.3||xs[i]>=6.5+.3;wallL('x',BZ1-.2,-HX,HX,xs.slice(0,-1).map((x,i)=>[x+.25,xs[i+1]-.25,UF+.1,UB-.35]).filter((q,i)=>bay(i)),UF,UB,.4,m.conc,hroofG);for(let i=0;i<5;i++)if(bay(i))glaze('x',BZ1-.25,xs[i]+.25,xs[i+1]-.25,UF+.1,UB-.35,0);
    wallL('x',BZ0+.2,-HX,HX,winX.map(x=>[x-.6,x+.6,UF+.9,UB-.6]),UF,UB,.4,m.conc,hroofG);for(const s of [-1,1])wallL('z',s*(HX-.2),BZ0,BZ1,[],UF,UB,.4,m.conc,hroofG);
    box(2*HX+.4,.45,BZ1-BZ0+.4,m.conc,0,UB+.225,(BZ0+BZ1)/2,hroofG);for(const [w,d,x,z] of [[2*HX+.4,.3,0,BZ0-.05],[2*HX+.4,.3,0,BZ1+.05],[.3,BZ1-BZ0,-HX-.05,(BZ0+BZ1)/2],[.3,BZ1-BZ0,HX+.05,(BZ0+BZ1)/2]])box(w,.55,d,m.conc,x,UR+.27,z,hroofG);
-   box(2*HX-1,UB-UF-.6,.01,m.glowW,0,(UF+UB)/2,BZ1-.6,hroofG);
-   const SP=[];for(let j=0;j<3;j++)for(let i=0;i<14;i++)SP.push([-14.3+i*2.2,UR+.55,BZ0+1.4+j*2.3]);inst(new THREE.BoxGeometry(2,.04,1.1),m.solar,SP,hroofG,o=>o.rotation.set(.42,0,0));G.roofPV=SP.length;
+   for(const s of [-1,1])box(HX-.5-6.8,UB-UF-.6,.01,m.glowW,s*(HX-.5+6.8)/2,(UF+UB)/2,BZ1-.6,hroofG);
+   if(!S.roofPV){box(2*HX-.6,.12,BZ1-BZ0-.6,m.berm,0,UR+.06,(BZ0+BZ1)/2,hroofG);G.roofPV=0}else{const SP=[];for(let j=0;j<3;j++)for(let i=0;i<14;i++)SP.push([-14.3+i*2.2,UR+.55,BZ0+1.4+j*2.3]);inst(new THREE.BoxGeometry(2,.04,1.1),m.solar,SP,hroofG,o=>o.rotation.set(.42,0,0));G.roofPV=SP.length}
    // the roof terrace over the halls, behind the front parapet
-   box(2*HX-.4,.05,HZ-BZ1-.5,m.stone,0,UF+.025,(BZ1+HZ)/2-.2,hroofG);for(const s of [-1,1])box(.4,1.1,HZ-BZ1,m.conc,s*(HX-.2),UF+.55,(BZ1+HZ)/2,hroofG);
+   for(const s of [-1,1])box(HX-.4-EX-.15,.05,HZ-BZ1-.5,m.stone,s*(EX+.15+HX-.4)/2,UF+.025,(BZ1+HZ)/2-.2,hroofG);for(const s of [-1,1])box(.4,1.1,HZ-BZ1,m.conc,s*(HX-.2),UF+.55,(BZ1+HZ)/2,hroofG);
    L('das Zuhause, half-sunk: three classical halls on the court floor, bedrooms in the bar above, the roof terrace in front',-8,UR+3.5,0)}
   // the glass core: twin glass lifts from the cistern floor to a lantern on the roof
   {const z0=-6.45,z1=-3.55,cz=(z0+z1)/2,yb=CB,yt=UR+1.5;
@@ -748,10 +765,12 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+4.2,RT=HT+.
     L('The glass core: twin glass lifts from the cistern to a lantern on the roof',0,yt+1.6,cz)}
    else{box(5.4,yt-yb-1.5,z1-z0,m.concS,0,(yb+yt-1.5)/2,cz);for(const x of [-1.3,1.3])box(1.4,2.6,.05,m.bronzeD,x,F0+1.3,z1+.03);L('A solid core, with the lifts inside',0,yt,cz)}}
   // the colonnade: tall round arches from the court floor to the roof line, along the front and back along each end
-  if(S.cols){const zc=HZ+3,top=UR,spr=top-1.85,PC=[],xs=[];for(let i=0;i<=10;i++)xs.push(-17.5+i*3.5);for(const x of xs)PC.push([.7,spr-F0,.7,x,(F0+spr)/2,zc]);
-   for(let i=0;i<10;i++){const g=new THREE.Group();g.position.set((xs[i]+xs[i+1])/2,spr,zc-.35);house.add(g);extr(archShape(2.8,1.85,.35),.7,m.conc,g)}
-   for(const s of [-1,1]){const zs=[zc,zc-3.5,zc-7];for(const z of zs.slice(1))PC.push([.7,spr-F0,.7,s*17.5,(F0+spr)/2,z]);for(let i=0;i<2;i++){const g=new THREE.Group();g.position.set(s*17.5-.35,spr,(zs[i]+zs[i+1])/2);g.rotation.y=Math.PI/2;house.add(g);extr(archShape(2.8,1.85,.35),.7,m.conc,g)}PC.push([.8,.32,7.8,s*17.5,top+.16,zc-3.5])}
-   PC.push([35.8,.32,.8,0,top+.16,zc]);merged(PC,m.conc);L('The colonnade, from the court floor to the roof line',12,top+2,zc)}}
+  if(S.cols){const zc=HZ+3,top=UR,spr=top-2.3,PC=[],n=S.colN|0,hx=n*2.5,CA=colArc(n,zc),dA=2*CA.T/n;for(let i=0;i<=n;i++){const t=-CA.T+i*dA;PC.push([.7,spr-F0,.7,CA.R*Math.sin(t),(F0+spr)/2,CA.cz+CA.R*Math.cos(t)])}
+   // the front bows out toward the stair: each arch and its stretch of beam turned to face out from the curve's centre
+   for(let i=0;i<n;i++){const t=-CA.T+(i+.5)*dA,c=2*CA.R*Math.sin(dA/2),r=CA.R*Math.cos(dA/2),nx=Math.sin(t),nz=Math.cos(t),g=new THREE.Group();g.position.set(nx*(r-.35),spr,CA.cz+nz*(r-.35));g.rotation.y=t;house.add(g);extr(archShape(c-.7,2.3,.35),.7,m.conc,g);box(c+.8,.32,.8,m.conc,nx*r,top+.16,CA.cz+nz*r).rotation.y=t}
+   if(S.colEnds==='ends'){const nb=hx>HX+.4?3:1,bay=nb>1?(zc-BZ1-.35)/3:zc-HZ-.35,zs=[];for(let i=0;i<=nb;i++)zs.push(zc-i*bay);// past the house ends, the end runs reach back to the bar's front wall; short of them, they stop at the house front
+   for(const s of [-1,1]){for(const z of zs.slice(1))PC.push([.7,spr-F0,.7,s*hx,(F0+spr)/2,z]);for(let i=0;i<nb;i++){const g=new THREE.Group();g.position.set(s*hx-.35,spr,(zs[i]+zs[i+1])/2);g.rotation.y=Math.PI/2;house.add(g);extr(archShape(bay-.7,2.3,.35),.7,m.conc,g)}PC.push([.8,.32,nb*bay+.8,s*hx,top+.16,zc-nb*bay/2])}}
+   merged(PC,m.conc);L('The colonnade, from the court floor to the roof line',Math.min(12,hx),top+2,zc)}}
 
  /* ---------- under the house: the cistern, the glass chamber, the wine cellar ---------- */
  {const x1=13.3,z1=6.3;box(2*x1+.9,.45,2*z1+.9,m.concD,0,CB-.225,0);for(const z of [-z1-.225,z1+.225])box(2*x1+.9,CT-CB,.45,m.concD,0,(CB+CT)/2,z);for(const s of [-1,1])wallL('z',s*(x1+.225),-z1,z1,s<0?[[-1.1,1.1,yBr-.1,CT]]:[],CB,CT,.45,m.concD);
@@ -928,17 +947,17 @@ function setScene(){const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,fog
  for(const av of site.userData.av||[])av.visible=!wh&&a<.05;
  sun.target.position.set(0,-2,0);
  if(wh){scene.background=new THREE.Color('#e8e9e6');scene.fog=new THREE.Fog('#e8e9e6',900,12000);sun.position.set(60,120,90);sun.intensity=1.35;sun.color.set('#ffffff');hemi.intensity=.55;hemi.color.set('#ffffff');hemi.groundColor.set('#9aa3a6');scene.environment=null;envK='';G.expT=1}
- else{scene.background=hs;scene.fog=fog?new THREE.Fog(hs,30,a>0?520:300):snow?new THREE.Fog(hs,60,2200):new THREE.Fog(hs,a>0?1400:800,a>0?16000:11000);
+ else{scene.background=hs;scene.fog=fog?new THREE.Fog(hs,30,a>0?520:300):snow?new THREE.Fog(hs,60,2200):new THREE.Fog(hs,a>0?500:800,a>0?9000:11000);
   if(a>0){sun.position.copy(dir).multiplyScalar(220);sun.intensity=(.4+2.3*Math.min(1,a*2.6))*(fog?.3:snow?.55:1);sun.color.set('#ffa66a').lerp(new THREE.Color('#fff4e6'),Math.min(1,a*3.2))}else{sun.position.copy(mUp?md:V3(.3,1,.2)).multiplyScalar(220);sun.intensity=mUp?.04+.4*sk.lit:0;sun.color.set('#a9bde0')}
   sun.castShadow=!(V.perf==='light'||(V.perf==='auto'&&SLOW))&&(a>0||(mUp&&sk.lit>.15))&&!fog;sun.position.add(sun.target.position);
-  if(a>0){hemi.color.copy(p.top);hemi.groundColor.copy(C('#7d7a5a')).multiplyScalar(Math.max(.1,Math.min(1,a*3+.2)));hemi.intensity=(.2+.32*cl(a*3+.3))*(fog?1.4:1)}else{hemi.color.set('#46588c');hemi.groundColor.set('#2a2420');hemi.intensity=.1+.28*mw}
+  if(a>0){hemi.color.copy(p.top);hemi.groundColor.copy(C('#b08a5e')).multiplyScalar(Math.max(.1,Math.min(1,a*3+.2)));hemi.intensity=(.2+.32*cl(a*3+.3))*(fog?1.4:1)}else{hemi.color.set('#46588c');hemi.groundColor.set('#2a2420');hemi.intensity=.1+.28*mw}
   envGM.color.copy(C('#6f6a50')).multiplyScalar(Math.max(.05,cl(a*3+.3)));env();G.expT=1+.4*dark;
   if(DRAWV.includes(V.view)&&dark>.3){hemi.intensity=.6;hemi.color.set('#d4d9e6');hemi.groundColor.set('#8a7a6a');G.expT=1.1}
   if(DARKV.includes(V.view)&&dark>.3)G.expT=1+1.1*dark}
  // the season and the weather on the ground
  if(m){const sn=snow&&!wh;
   for(const [k,c] of [['grass',se.grass],['berm',se.grass],['lawn',se.grass]])if(!wh)m[k].color.copy(C(sn?'#f1f2f2':c));if(!wh)m.grassF.color.copy(C(sn?'#f4f4f4':'#ffffff'));
-  if(!wh)m.reed.color.copy(C(sn?'#d8cfb8':se.reed));for(const c of G.crowns||[]){c.visible=!!se.tree;if(se.tree&&!wh)c.material.color.copy(C(se.tree))}
+  if(!wh)m.reed.color.copy(C(sn?'#d8cfb8':se.reed));for(const c of G.crowns||[]){c.visible=!!se.tree;if(se.tree&&!wh)c.material.color.copy(C(se.tree)).multiplyScalar(c.userData.k||1)}
   for(const [v,c] of [[G.vineZ,se.z],[G.vineW,se.w]])if(v){v.visible=!!c;if(c&&!wh)v.material.color.copy(C(c))}for(const gr of [G.grZ,G.grW])if(gr)gr.visible=se.grapes;
   if(!wh){m.vsoil.color.copy(C(sn?'#e9eaea':'#9a8f6e'));m.gravel.color.copy(C(sn?'#eeeeec':'#d2c6ae'));m.gravelC.color.copy(C(sn?'#eeeeec':'#cfc3aa'));m.thatch.color.copy(C(sn?'#e6e4de':'#b49a68'));m.reedTop.color.copy(C(sn?'#e6e2d6':V.month>=5&&V.month<=8?'#8f9460':'#b9a77c'))}}
  // the lights: daylight first; at dusk the lamps, uplights and chandeliers come on; outside only the low amber path lights
@@ -969,7 +988,7 @@ function camFor(v){const g=G,F0=g.F0,e=1.62,pa=(r,a,y)=>{const p=P2(r,a);return[
  case 'cellarv':{const l=Math.hypot(...g.CEL),u=[-g.CEL[0]/l,-g.CEL[1]/l];return w([g.CEL[0]+u[0]*20+u[1]*6,3.2,g.CEL[1]+u[1]*20-u[0]*6],[g.CEL[0],1.6,g.CEL[1]])}
  case 'podv':return w([g.POD[0]+16,4,g.POD[1]-16],[g.POD[0],1.8,g.POD[1]]);
  case 'rowsv':{const r=(g.genRows||[])[0]||[3,g.rL+10];return w([r[0]+9,2.4,r[1]-7],[r[0]-2,.8,r[1]+6])}
- case 'stair':return w([1,e,g.zT+3],[0,F0+1.2,g.rC-8]);
+ case 'stair':return w([1.4,F0*.45+e,g.rC+g.Lst*.45],[0,F0+3.2,0]);
  case 'court':return w([9,F0+e,g.rC-5],[0,F0+4,g.HZ]);
  case 'entry':return w([0,F0+e,g.HZ-1.1],[0,F0+2.4,-4]);
  case 'living':return w([7.4,F0+e,4.8],[16,F0+1.4,-.4]);
@@ -1026,7 +1045,7 @@ function planSheet(){const g=G,f=v=>v.toFixed(1),pp=P=>P.map((p,i)=>(i?'L':'M')+
  s+=`<rect x="${f(-g.SW/2)}" y="${f(g.rC)}" width="${f(g.SW)}" height="${f(g.Lst)}" fill="#efe9dd" stroke="${ink}" stroke-width=".4"/>`;for(let i=1;i<g.NST;i++)s+=`<path d="M${f(-g.SW/2)} ${f(g.rC+i*g.Lst/g.NST)}h${f(g.SW)}" stroke="${ink}" stroke-width=".12"/>`;
  if(S.pool)s+=`<rect x="-2" y="11" width="4" height="${f(Math.min(g.rC-4,Math.sqrt(g.rC*g.rC-14.5*14.5)-1.5)-11)}" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
  s+=`<rect x="${-g.HX}" y="${-g.HZ}" width="${2*g.HX}" height="${2*g.HZ}" fill="#cfc6b6" stroke="${ink}" stroke-width=".8"/><path d="M-6.5 ${-g.HZ}V${g.HZ}M6.5 ${-g.HZ}V${g.HZ}" stroke="${ink}" stroke-width=".3"/><rect x="-2.7" y="-6.45" width="5.4" height="2.9" fill="#b9cbc8" stroke="${ink}" stroke-width=".3"/>`;
- if(S.cols)for(let i=0;i<=10;i++)s+=`<rect x="${f(-17.85+i*3.5)}" y="${f(g.HZ+2.65)}" width=".7" height=".7" fill="${ink}"/>`;
+ if(S.cols){const n=S.colN|0,CA=colArc(n,g.HZ+3);for(let i=0;i<=n;i++){const t=-CA.T+i*2*CA.T/n;s+=`<rect x="${f(CA.R*Math.sin(t)-.35)}" y="${f(CA.cz+CA.R*Math.cos(t)-.35)}" width=".7" height=".7" fill="${ink}"/>`}}
  s+=`<rect x="${f(g.xg-3.7)}" y="${f(g.gz0)}" width="7.4" height="${f(g.gz1-g.gz0)}" fill="#cfc6b6" stroke="${ink}" stroke-width=".5"/>`;
  // boardwalks and their lights
  let bw='';for(const w of g.plan.BW)bw+=pp(w.q||w.p);s+=`<path d="${bw}" fill="none" stroke="#8f7a62" stroke-width="1.8" stroke-linejoin="round"/>`;for(const l of g.plan.lp)s+=`<circle cx="${f(l.x)}" cy="${f(l.z)}" r=".45" fill="#e39a3a"/>`;
@@ -1136,7 +1155,7 @@ function loop(){requestAnimationFrame(loop);const t=RM?0:clock.getElapsedTime(),
  AN.door+=((V.door?1:0)-AN.door)*k;for(const d of G.fdoor||[])d.g.rotation.y=d.s*ease(cl(AN.door))*1.35;
  AN.gd+=(gdT-AN.gd)*Math.min(1,dt*1.2);if(G.gdoor){G.gdoor.position.y=ease(cl(AN.gd))*3.1;G.gdoor.visible=AN.gd<.97}
  // the chandeliers come up slowly
- {const tgt=ARR?G.chT:(G.on?1:0);if(Math.abs(tgt-AN.ch)>.002||G.chK!==AN.ch){AN.ch+=(tgt-AN.ch)*(RM?1:Math.min(1,dt*.7));G.chK=AN.ch;const e=AN.ch;for(const l of G.lights)if(l.kind==='chand')l.p.intensity=wh?0:l.i*e;if(G.m){G.m.crys.emissiveIntensity=wh?0:.6*e;G.m.bulb.color.copy(C('#ffd9a0')).multiplyScalar(.15+.85*e)}}}
+ {const tgt=ARR?G.chT:(G.on?1:0);if(Math.abs(tgt-AN.ch)>.002||G.chK!==AN.ch){AN.ch+=(tgt-AN.ch)*(RM?1:Math.min(1,dt*.7));G.chK=AN.ch;const e=AN.ch;for(const l of G.lights)if(l.kind==='chand')l.p.intensity=wh?0:l.i*e;if(G.m){G.m.crys.emissiveIntensity=wh?0:.22*e;G.m.bulb.color.copy(C('#ffd9a0')).multiplyScalar(.15+.85*e)}}}
  // the boardwalk lights: on at night; lit one after another when you light them
  if(G.bol){let ch=false;G.bol.lp.forEach((l,i)=>{const tg=LAN>1?(now-LAN>i*120?1:0):G.nightL?1:0;if(Math.abs(tg-l.v)>.002){l.v+=(tg-l.v)*Math.min(1,dt*(tg?3:1.4));ch=true;G.bol.glow.setColorAt(i,tmpC.copy(AMB).multiplyScalar(wh?0:l.v*2.2));G.bol.pool.setColorAt(i,tmpC.copy(APL).multiplyScalar(wh?0:l.v*.42))}});if(ch){G.bol.glow.instanceColor.needsUpdate=true;G.bol.pool.instanceColor.needsUpdate=true}}
  // wind: the turbines on the bank and on the Parndorf plain; the lifts move up and down the glass core
