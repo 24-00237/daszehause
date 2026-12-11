@@ -394,7 +394,7 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.ring=new THREE.MeshBasicMaterial({color:C('#e6c79a'),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
  m.hill=new THREE.MeshBasicMaterial({color:0x8899aa,fog:false});
  m.fig=st('#c8573a',{roughness:.7});m.skin=st('#b98a68',{roughness:.7});m.trou=st('#34363a',{roughness:.85});m.hair=st('#2a211b',{roughness:.9});m.shirts=['#e9e4d8','#5d6f7e','#a4553c','#7d8a6a'].map(c=>st(c,{roughness:.85}));
- if(xr){for(const k of ['rockF','rock','carve','grass'])Object.assign(m[k],{transparent:true,opacity:k==='rockF'||k==='grass'?.08:.2,depthWrite:false,side:DS});m.bam.transparent=true;m.bam.opacity=.2;m.bam.depthWrite=false;m.glass.opacity=.1}
+ if(xr){for(const k of ['rockF','rock','carve','grass'])Object.assign(m[k],{userData:{xg:1},transparent:true,opacity:k==='rockF'||k==='grass'?.08:.2,depthWrite:false,side:DS});m.bam.transparent=true;m.bam.opacity=.2;m.bam.depthWrite=false;m.glass.opacity=.1}
  return m}
 const add=(o,x=0,y=0,z=0,g=house)=>{o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
 // box with UVs in metres (so textures keep their scale); vo shifts the side faces' v
@@ -858,13 +858,14 @@ let GHN=0;
 // the cutaway ghost is drawn as an X-ray: faint faces with fine edge lines, light on a dark sky and dark on a light one
 const GHL=new THREE.LineBasicMaterial({color:'#2a2520',transparent:true,opacity:.3,depthWrite:false});
 function ghlTone(){const b=scene.background;if(!b||!b.isColor)return;const l=.2126*b.r+.7152*b.g+.0722*b.b,dk=l<.4;GHL.color.set(dk?'#ece6da':'#2a2520');GHL.opacity=dk?.26:.3}
-function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData;
- if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}
- if(u.gl)u.gl.visible=!!on})}
+function gEdge(o,on){const u=o.userData;if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||o.renderOrder||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}if(u.gl)u.gl.visible=!!on}
+// X-ray mode: every see-through exterior (earth, concrete, stone, roofs) also gets the fine ghost lines
+function xLines(){const on=V.mode==='xray';if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData,m=u.m0||o.material,xg=Array.isArray(m)?m.some(x=>x&&x.userData&&x.userData.xg):!!(m&&m.userData&&m.userData.xg);if(on&&xg)gEdge(o,true);else if(u.gl)u.gl.visible=false})}
+function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;gEdge(o,on)})}
 function ghost0(g,on){g.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!u.m0){u.m0=o.material;u.cs=o.castShadow;u.ro=o.renderOrder;u.gro=20+(GHN++%400)}
  if(!on){o.material=u.m0;o.castShadow=u.cs;o.renderOrder=u.ro;return}o.renderOrder=u.gro;
  const mk=x=>{const c=x.clone();c.transparent=true;c.opacity=.07;c.depthWrite=false;if(c.color)c.color.multiplyScalar(.55);return c};if(!u.gm)u.gm=Array.isArray(u.m0)?u.m0.map(mk):mk(u.m0);o.material=u.gm;o.castShadow=false})}
-function setScene(){const wh=V.mode==='white',dir=sunDir(),a=dir.y,wx=V.weather==='storm'?.9:V.weather==='rain'?.6:V.weather==='mist'?.25:0;
+function setScene(){xLines();const wh=V.mode==='white',dir=sunDir(),a=dir.y,wx=V.weather==='storm'?.9:V.weather==='rain'?.6:V.weather==='mist'?.25:0;
  let p=a>=.22?PAL.day:a>=.02?mix(PAL.gold,PAL.day,(a-.02)/.2):a>=-.1?mix(PAL.night,PAL.gold,(a+.1)/.12):PAL.night;
  if(wx){const gy=C(a>0?(V.weather==='storm'?'#363c40':V.weather==='mist'?'#d9dcd8':'#8f989b'):'#14171b');p={top:p.top.clone().lerp(gy,wx),hor:p.hor.clone().lerp(gy.clone().multiplyScalar(1.1),V.weather==='mist'?.7:wx)}}
  const GL=C(a<.3?'#ffc08a':'#fffaf0'),col=skyG.attributes.color,ps=skyG.attributes.position;
@@ -886,7 +887,7 @@ function setScene(){const wh=V.mode==='white',dir=sunDir(),a=dir.y,wx=V.weather=
   for(const l of G.lights)l.cur=!on?0:l.kind==='up'?l.i*(.75+.25*night):l.kind==='lamp'?l.i*(.6+.4*night):l.kind==='fire'?l.i:l.kind==='vault'?l.i*(V.vault?1:.55):l.kind==='wing'?(wing?l.i:0):l.kind==='data'?l.i:0;
   for(const l of G.lights)if(l.kind!=='greet'&&l.kind!=='fire')l.p.intensity=l.cur;
   BLK.s=.08+.8*night;BLK.t=1.6-.85*night;m.fall.emissiveIntensity=wh?0:.1+.25*night;m.win.emissiveIntensity=on?.32*night:0}
- {const gh=V.cut&&V.mode!=='xray';for(const k of ['faceG','topG','ceilG'])if(G[k])ghost(G[k],gh);if(G.cabinG)G.cabinG.visible=!V.cut;if(G.stub)G.stub.visible=V.cut;for(const o of site.userData.south||[])o.visible=!V.cut}
+ {const gh=V.cut||V.mode==='xray';for(const k of ['faceG','topG','ceilG'])if(G[k])ghost(G[k],gh);if(G.cabinG)G.cabinG.visible=!V.cut;if(G.stub)G.stub.visible=V.cut;for(const o of site.userData.south||[])o.visible=!V.cut}
  saveV()}
 
 /* ---------- cameras ---------- */

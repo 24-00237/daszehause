@@ -370,7 +370,7 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.belt=new THREE.MeshStandardMaterial({color:C('#f0d6ac'),emissive:C('#ffb85e'),emissiveIntensity:0});m.beltS=new THREE.MeshStandardMaterial({color:C('#d8cbb4'),emissive:C('#ffc985'),emissiveIntensity:0});m.lampC=new THREE.MeshStandardMaterial({color:C('#e9ecef'),emissive:C('#f2f6ff'),emissiveIntensity:0});m.lampW=new THREE.MeshStandardMaterial({color:C('#d9a568'),emissive:C('#ff9438'),emissiveIntensity:0,transparent:true,opacity:.95});
  m.rail=new THREE.MeshStandardMaterial({color:C('#dfeef2'),transparent:true,opacity:.18,roughness:.05,metalness:.3,depthWrite:false,side:DS});
  m.port=new THREE.MeshStandardMaterial({color:C('#0a0c0d'),emissive:C('#58d6a6'),emissiveIntensity:wh?0:.12,roughness:.05,metalness:.7});
- if(xr){for(const k of ['conc','slab','mass','fac','vault','lining','roofs','shutter'])Object.assign(m[k],{transparent:true,opacity:k==='fac'||k==='mass'?.1:.22,depthWrite:false,side:DS});m.glass.opacity=.1}
+ if(xr){for(const k of ['conc','slab','mass','fac','vault','lining','roofs','shutter'])Object.assign(m[k],{userData:{xg:1},transparent:true,opacity:k==='fac'||k==='mass'?.1:.22,depthWrite:false,side:DS});m.glass.opacity=.1}
  return m}
 const add=(o,x=0,y=0,z=0,g=house)=>{o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
 // box with UVs in metres (so textures keep their scale); vo shifts the side faces' v
@@ -695,14 +695,15 @@ let flash=0;
 // the cutaway ghost is drawn as an X-ray: faint faces with fine edge lines, light on a dark sky and dark on a light one
 const GHL=new THREE.LineBasicMaterial({color:'#2a2520',transparent:true,opacity:.3,depthWrite:false});
 function ghlTone(){const b=scene.background;if(!b||!b.isColor)return;const l=.2126*b.r+.7152*b.g+.0722*b.b,dk=l<.4;GHL.color.set(dk?'#ece6da':'#2a2520');GHL.opacity=dk?.26:.3}
-function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData;
- if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}
- if(u.gl)u.gl.visible=!!on})}
+function gEdge(o,on){const u=o.userData;if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||o.renderOrder||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}if(u.gl)u.gl.visible=!!on}
+// X-ray mode: every see-through exterior (earth, concrete, stone, roofs) also gets the fine ghost lines
+function xLines(){const on=V.mode==='xray';if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData,m=u.m0||o.material,xg=Array.isArray(m)?m.some(x=>x&&x.userData&&x.userData.xg):!!(m&&m.userData&&m.userData.xg);if(on&&xg)gEdge(o,true);else if(u.gl)u.gl.visible=false})}
+function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;gEdge(o,on)})}
 function ghost0(g,on){g.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!u.m0){u.m0=o.material;u.cs=o.castShadow}
  if(!on){o.material=u.m0;o.castShadow=u.cs;return}
  const mk=x=>{const c=x.clone();c.transparent=true;c.opacity=.075;c.depthWrite=false;if(c.color)c.color.multiplyScalar(.55);return c};if(!u.gm)u.gm=Array.isArray(u.m0)?u.m0.map(mk):mk(u.m0);
  const sy=(c,x)=>{if(x.emissiveIntensity!==undefined)c.emissiveIntensity=x.emissiveIntensity*.18};if(Array.isArray(u.gm))u.gm.forEach((c,i)=>sy(c,u.m0[i]));else sy(u.gm,u.m0);o.material=u.gm;o.castShadow=false})}
-function setScene(){const wh=V.mode==='white',dir=sunDir(),a=dir.y,wx=V.weather==='typhoon'?.9:V.weather==='rain'?.6:0;
+function setScene(){xLines();const wh=V.mode==='white',dir=sunDir(),a=dir.y,wx=V.weather==='typhoon'?.9:V.weather==='rain'?.6:0;
  let p=a>=.22?PAL.day:a>=.02?mix(PAL.gold,PAL.day,(a-.02)/.2):a>=-.1?mix(PAL.night,PAL.gold,(a+.1)/.12):PAL.night;
  if(wx){const gy=C(a>0?(V.weather==='typhoon'?'#353c42':'#8f989d'):'#14181d');p={top:p.top.clone().lerp(gy,wx),hor:p.hor.clone().lerp(gy.clone().multiplyScalar(1.12),wx)}}
  const GL=C(a<.3?'#ffc08a':'#fffaf0'),col=skyG.attributes.color,ps=skyG.attributes.position;
@@ -726,7 +727,7 @@ function setScene(){const wh=V.mode==='white',dir=sunDir(),a=dir.y,wx=V.weather=
   for(const l of G.lights)l.p.intensity=l.kind==='rim'?(wh||V.lights==='off'?0:l.i*(.45+.55*night)):l.kind==='focus'?(focus?l.i*(1-.93*night):0):l.kind==='warm'?(wh||V.lights==='off'?0:l.i*2*Math.max(night,V.mood==='nap'?.6:0)):l.kind==='nap'?(napL?l.i*(V.mood==='nap'?1:.5):0):l.kind==='vault'?l.i*(V.vault?1:.5):l.kind==='bay'?l.i*(wh?0:Math.max(dim,.35)):0;
   const day=cl(a*2.5)*(1-wx*.45)*(V.shut?.12:1)*(V.mood==='nap'?.45:1);G.fill.intensity=wh?.35:.32*day;G.fill.color.set(a<.25?'#ffd8b0':'#f4f8ff');if(!wh){m.brass.emissive.set('#b08a4a');m.brass.emissiveIntensity=.14+.36*night;m.doorF.emissive.set('#a3a5a6');m.doorF.emissiveIntensity=.03+.04*night;m.door.emissive.set('#7d7f80');m.door.emissiveIntensity=.14*night}BLK.s=.04+.85*night;BLK.t=1.8-.95*night;if(G.vpool)G.vpool.opacity=wh||V.lights==='off'||V.mode!=='render'?0:.2+.45*night;if(G.cglow)G.cglow.opacity=wh||V.mode!=='render'?0:(bloomOn()?.06:.2)*night;for(const pm of G.pools||[])pm.opacity=wh||V.lights==='off'||V.mode!=='render'?0:.55*night}
  G.hemiI=hemi.intensity;
- {const gh=V.cut&&V.mode!=='xray';for(const k of ['above','ceil','fin0','below','blocks'])if(G[k]){G[k].visible=true;ghost(G[k],gh)}if(G.stub)G.stub.visible=V.cut;if(G.plaza)G.plaza.visible=V.view!=='garage';if(G.gcap)G.gcap.visible=V.view==='garage'}for(const o of G.glzM||[]){if(o.userData.y0==null){o.userData.y0=o.position.y;o.userData.s0=o.scale.y}const k=V.cut?1.05/S.H:1;o.scale.y=o.userData.s0*k;o.position.y=o.userData.y0*k}
+ {const gh=V.cut||V.mode==='xray';for(const k of ['above','ceil','fin0','below','blocks'])if(G[k]){G[k].visible=true;ghost(G[k],gh)}if(G.stub)G.stub.visible=V.cut;if(G.plaza)G.plaza.visible=V.view!=='garage';if(G.gcap)G.gcap.visible=V.view==='garage'}for(const o of G.glzM||[]){if(o.userData.y0==null){o.userData.y0=o.position.y;o.userData.s0=o.scale.y}const k=V.cut?1.05/S.H:1;o.scale.y=o.userData.s0*k;o.position.y=o.userData.y0*k}
  saveV()}
 
 /* ---------- cameras ---------- */

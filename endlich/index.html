@@ -472,7 +472,7 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.ceram=st('#e9e2d4',{roughness:.4});m.tank=st('#c7cbcd',{roughness:.25,metalness:wh?0:.75});m.batt=st('#d9dad6',{roughness:.6});m.green=st('#56703f',{roughness:.9});
  m.poche=new THREE.MeshBasicMaterial({color:C('#1d1a17'),side:DS});
  m.fig=st('#c8573a',{roughness:.7});m.skin=st('#b98a68',{roughness:.7});m.trou=st('#34363a',{roughness:.85});m.hair=st('#2a211b',{roughness:.9});m.shirts=['#e9e4d8','#5d6f7e','#a4553c','#7d8a6a'].map(c=>st(c,{roughness:.85}));
- if(xr){for(const k of ['grass','berm','lawn','vsoil','gravelC','conc','concD','concS','stone'])Object.assign(m[k],{transparent:true,opacity:k==='conc'||k==='concD'||k==='concS'||k==='stone'?.2:.07,depthWrite:false,side:DS})}
+ if(xr){for(const k of ['grass','berm','lawn','vsoil','gravelC','conc','concD','concS','stone','lime','limeD','roofT'])if(m[k])Object.assign(m[k],{userData:{xg:1},transparent:true,opacity:['conc','concD','concS','stone','lime','limeD'].includes(k)?.2:.07,depthWrite:false,side:DS})}
  return m}
 const add=(o,x=0,y=0,z=0,g=house)=>{o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
 // box with UVs in metres (so textures keep their scale)
@@ -961,15 +961,16 @@ let GHN=0;
 // the cutaway ghost is drawn as an X-ray: faint faces with fine edge lines, light on a dark sky and dark on a light one
 const GHL=new THREE.LineBasicMaterial({color:'#2a2520',transparent:true,opacity:.3,depthWrite:false});
 function ghlTone(){const b=scene.background;if(!b||!b.isColor)return;const l=.2126*b.r+.7152*b.g+.0722*b.b,dk=l<.4;GHL.color.set(dk?'#ece6da':'#2a2520');GHL.opacity=dk?.26:.3}
-function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData;
- if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}
- if(u.gl)u.gl.visible=!!on})}
+function gEdge(o,on){const u=o.userData;if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||o.renderOrder||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}if(u.gl)u.gl.visible=!!on}
+// X-ray mode: every see-through exterior (earth, concrete, stone, roofs) also gets the fine ghost lines
+function xLines(){const on=V.mode==='xray';if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData,m=u.m0||o.material,xg=Array.isArray(m)?m.some(x=>x&&x.userData&&x.userData.xg):!!(m&&m.userData&&m.userData.xg);if(on&&xg)gEdge(o,true);else if(u.gl)u.gl.visible=false})}
+function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;gEdge(o,on)})}
 function ghost0(g,on){g.traverse(o=>{if(!o.isMesh&&!o.isInstancedMesh)return;const u=o.userData;if(!u.m0){u.m0=o.material;u.cs=o.castShadow;u.ro=o.renderOrder;u.gro=20+(GHN++%400)}
  if(!on){o.material=u.m0;o.castShadow=u.cs;o.renderOrder=u.ro;return}o.renderOrder=u.gro;
  const mk=x=>{const c=x.clone();c.transparent=true;c.opacity=.07;c.depthWrite=false;if(c.color)c.color.multiplyScalar(.55);c.clippingPlanes=CLIPS;return c};if(!u.gm)u.gm=Array.isArray(u.m0)?u.m0.map(mk):mk(u.m0);o.material=u.gm;o.castShadow=false})}
 // the season: the vines, the reeds, the lindens and the grass follow the month
 const SEAS=mo=>{const z=[0,0,0,'#9cb866','#6f9a44','#56803a','#4f7834','#4c7232','#5d6f2e','#8e3a28',0,0][mo],w=[0,0,0,'#a9c06a','#7da24a','#5f8a3c','#5a8238','#5a7e36','#8f9a3a','#c9a038',0,0][mo];return{z,w,grapes:mo===7||mo===8,reed:mo>=5&&mo<=8?'#9a9c62':mo===4?'#8f9862':'#c9b48a',tree:mo>=4&&mo<=8?'#55703c':mo===9?'#c9a23a':mo===3?'#8fae5a':0,grass:mo>=3&&mo<=5?'#6f8a48':mo>=6&&mo<=8?'#8f8e58':'#8a8662'}};
-function setScene(){const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,fog=V.weather==='fog',snow=V.weather==='snow',m=G.m,se=SEAS(V.month|0);
+function setScene(){xLines();const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,fog=V.weather==='fog',snow=V.weather==='snow',m=G.m,se=SEAS(V.month|0);
  let p=a>=.22?PAL.day:a>=.02?mix(PAL.gold,PAL.day,(a-.02)/.2):a>=-.12?mix(PAL.night,PAL.gold,(a+.12)/.14):PAL.night;
  if(fog||snow){const gy=C(a>0?'#c9cbc8':'#1a1c20');p={top:p.top.clone().lerp(gy,fog?.75:.6),hor:p.hor.clone().lerp(gy,fog?.9:.6)}}
  const GL=C(a<.3?'#ffc08a':'#fffaf0'),col=skyG.attributes.color,ps=skyG.attributes.position;
@@ -1006,7 +1007,7 @@ function setScene(){const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,fog
   for(const l of G.lights){if(l.kind==='cis')l.p.intensity=wh?0:l.i;else if(l.kind!=='chand')l.p.intensity=o2?l.i:0}
   for(const u of m.UG||[])u.emissiveIntensity=o2?.035:0;m.skyW.color.copy(C(a>0?'#e8eef3':'#2a3346')).multiplyScalar(a>0?1:.4);
   BLK.s=.08+.6*dark;BLK.t=1.5-.8*dark}
- {const cut=V.cut&&V.mode!=='xray';for(const k of ['earthG','roofG','hroofG'])if(G[k])ghost(G[k],cut||V.view==='plan');const cutV=V.cut||V.view==='plan'||!!V.sect;for(const o of site.children){if(o.userData.terr)o.visible=!cutV||!!o.userData.reed&&!V.sect;if(o.userData.under){o.visible=cutV;o.material.color.copy(C(wh?'#d8d5cd':a>0?'#6d5a48':'#16120f'))}}
+ {const cut=V.cut||V.mode==='xray';for(const k of ['earthG','roofG','hroofG'])if(G[k])ghost(G[k],cut||V.view==='plan');const cutV=V.cut||V.view==='plan'||!!V.sect;for(const o of site.children){if(o.userData.terr)o.visible=!cutV||!!o.userData.reed&&!V.sect;if(o.userData.under){o.visible=cutV;o.material.color.copy(C(wh?'#d8d5cd':a>0?'#6d5a48':'#16120f'))}}
   CLIP.normal.copy(WV(V3(-1,0,0)));CLIP.constant=V.sect?0:1e5}
  sched();saveV()}
 

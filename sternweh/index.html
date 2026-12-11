@@ -428,7 +428,7 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.book=[st('#6b2a1e',{roughness:.8}),st('#2f4a5e',{roughness:.8}),st('#c9a35a',{roughness:.8}),st('#e6dfcf',{roughness:.8}),st('#3d5a3a',{roughness:.8})];
  m.jar=st('#b58a4a',{roughness:.3});m.jar2=st('#7a8a4a',{roughness:.3});m.ceram=st('#e9e2d4',{roughness:.4});m.green=st('#56703f',{roughness:.9});m.pump=st('#3d6d86',{roughness:.4,metalness:wh?0:.5});
  m.fig=st('#c8573a',{roughness:.7});m.skin=st('#b98a68',{roughness:.7});m.trou=st('#34363a',{roughness:.85});m.hair=st('#2a211b',{roughness:.9});m.shirts=['#e9e4d8','#5d6f7e','#a4553c','#7d8a6a'].map(c=>st(c,{roughness:.85}));
- if(xr){for(const k of ['sand','sandF','lid','track','conc','concD'])Object.assign(m[k],{transparent:true,opacity:k==='sand'||k==='sandF'||k==='lid'?.07:.22,depthWrite:false,side:DS});m.lens.opacity=.07;m.cloth.opacity=.25;m.cloth.depthWrite=false}
+ if(xr){for(const k of ['sand','sandF','lid','track','conc','concD'])Object.assign(m[k],{userData:{xg:1},transparent:true,opacity:k==='sand'||k==='sandF'||k==='lid'?.07:.22,depthWrite:false,side:DS});m.lens.opacity=.07;m.cloth.opacity=.25;m.cloth.depthWrite=false}
  return m}
 const add=(o,x=0,y=0,z=0,g=house)=>{o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
 // box with UVs in metres (so textures keep their scale)
@@ -929,13 +929,14 @@ let GHN=0;
 // the cutaway ghost is drawn as an X-ray: faint faces with fine edge lines, light on a dark sky and dark on a light one
 const GHL=new THREE.LineBasicMaterial({color:'#2a2520',transparent:true,opacity:.3,depthWrite:false});
 function ghlTone(){const b=scene.background;if(!b||!b.isColor)return;const l=.2126*b.r+.7152*b.g+.0722*b.b,dk=l<.4;GHL.color.set(dk?'#ece6da':'#2a2520');GHL.opacity=dk?.26:.3}
-function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData;
- if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}
- if(u.gl)u.gl.visible=!!on})}
+function gEdge(o,on){const u=o.userData;if(on&&u.gl===undefined){const p=o.geometry&&o.geometry.attributes.position,n=p?p.count:0;u.gl=null;if(n&&n<6000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,30),GHL);e.renderOrder=(u.gro||o.renderOrder||0)+1;e.raycast=()=>{};o.add(e);u.gl=e}}if(u.gl)u.gl.visible=!!on}
+// X-ray mode: every see-through exterior (earth, concrete, stone, roofs) also gets the fine ghost lines
+function xLines(){const on=V.mode==='xray';if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const u=o.userData,m=u.m0||o.material,xg=Array.isArray(m)?m.some(x=>x&&x.userData&&x.userData.xg):!!(m&&m.userData&&m.userData.xg);if(on&&xg)gEdge(o,true);else if(u.gl)u.gl.visible=false})}
+function ghost(g,on){ghost0(g,on);if(on&&typeof CLIPS!=='undefined')GHL.clippingPlanes=CLIPS;g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;gEdge(o,on)})}
 function ghost0(g,on){g.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(!u.m0){u.m0=o.material;u.cs=o.castShadow;u.ro=o.renderOrder;u.gro=20+(GHN++%400)}
  if(!on){o.material=u.m0;o.castShadow=u.cs;o.renderOrder=u.ro;return}o.renderOrder=u.gro;
  const mk=x=>{const c=x.clone();c.transparent=true;c.opacity=.07;c.depthWrite=false;if(c.color)c.color.multiplyScalar(.55);c.clippingPlanes=CLIPS;return c};if(!u.gm)u.gm=Array.isArray(u.m0)?u.m0.map(mk):mk(u.m0);o.material=u.gm;o.castShadow=false})}
-function setScene(){const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,dust=V.weather==='dust',cam2=V.weather==='camanchaca';
+function setScene(){xLines();const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,dust=V.weather==='dust',cam2=V.weather==='camanchaca';
  let p=a>=.22?PAL.day:a>=.02?mix(PAL.gold,PAL.day,(a-.02)/.2):a>=-.12?mix(PAL.night,PAL.gold,(a+.12)/.14):PAL.night;
  if(dust){const gy=C(a>0?'#b99a7a':'#17130f');p={top:p.top.clone().lerp(gy,.5),hor:p.hor.clone().lerp(gy,.8)}}
  const GL=C(a<.3?'#ffc08a':'#fffaf0'),col=skyG.attributes.color,ps=skyG.attributes.position;
@@ -971,7 +972,7 @@ function setScene(){const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=dir.y,dus
   {const cutR=V.cut&&V.mode==='render';m.rib.transparent=cutR;m.rib.opacity=cutR?.3:1;m.rib.depthWrite=!cutR}
   BLK.s=.08+.7*dark;BLK.t=1.5-.8*dark;m.cloth.emissiveIntensity=wh?0:.22*cl(a*4)}
  G.canT=V.canopy==='drawn'||(V.canopy==='auto'&&a>.02)?1:0;
- {const gh=V.cut&&V.mode!=='xray';for(const k of ['earthG','roofG'])if(G[k])ghost(G[k],gh||V.view==='plan');if(G.glassG)G.glassG.visible=V.view!=='plan';const cutV=V.cut||V.view==='plan';for(const o of site.children){if(o.userData.terr)o.visible=!cutV;if(o.userData.under){o.visible=cutV;o.material.color.copy(C(wh?'#d8d5cd':a>0?'#7d6450':'#16120f'))}}CLIP.normal.set(V.sect==='ns'?-1:0,0,V.sect==='ns'?0:-1);CLIP.constant=V.sect?0:1e5;if(G.sectG){G.sectG.visible=!!V.sect;G.sectEW.visible=V.sect==='ew';G.sectNS.visible=V.sect==='ns'}}
+ {const gh=V.cut||V.mode==='xray';for(const k of ['earthG','roofG'])if(G[k])ghost(G[k],gh||V.view==='plan');if(G.glassG)G.glassG.visible=V.view!=='plan';const cutV=V.cut||V.view==='plan';for(const o of site.children){if(o.userData.terr)o.visible=!cutV;if(o.userData.under){o.visible=cutV;o.material.color.copy(C(wh?'#d8d5cd':a>0?'#7d6450':'#16120f'))}}CLIP.normal.set(V.sect==='ns'?-1:0,0,V.sect==='ns'?0:-1);CLIP.constant=V.sect?0:1e5;if(G.sectG){G.sectG.visible=!!V.sect;G.sectEW.visible=V.sect==='ew';G.sectNS.visible=V.sect==='ns'}}
  sched();saveV()}
 
 /* ---------- cameras ---------- */

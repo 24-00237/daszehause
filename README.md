@@ -4,7 +4,7 @@ An interactive 3D design study of das Zuhause: a residence in tropical brutalism
 
 **Live:** https://24-00237.github.io/daszehause/zuhause/
 
-Views: axonometric, perspective, eye level, plan, elevations and a half / full underground section of the cistern (in Full, the house above is drawn as faint X-ray lines so the cistern stands out; the Cutaway views of Denkraum, Geborgenheit, Sternweh and Endlich draw their ghosted roofs, tower floors and earth the same way). Drawing styles: rendered, white model and line drawing, with Day / Dusk / Night lighting, hover labels, an Interiors switch and a design flood line.
+Views: axonometric, perspective, eye level, plan, elevations and a half / full underground section of the cistern (in Full, the house above is drawn as faint X-ray lines so the cistern stands out; the Cutaway views of Denkraum, Geborgenheit, Sternweh and Endlich draw their ghosted roofs, tower floors and earth the same way, and X-ray mode in Bergruhe, Denkraum, Geborgenheit, Sternweh and Endlich draws every exterior (earth, concrete, stone, roofs, cladding) as those ghost lines). Drawing styles: rendered, white model and line drawing, with Day / Dusk / Night lighting, hover labels, an Interiors switch and a design flood line.
 
 A design study for exploring ideas — not a construction drawing.
 
