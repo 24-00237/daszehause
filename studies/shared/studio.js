@@ -54,11 +54,12 @@ const REG={
   ['c5572c3f1e34fa08344fb01d183793eadd331bb0','durchfahrt/','28 Nov 2026','First critique: water-only crossings, slip order, the cab, the pods, a sectioned station and sound.'],
   ['17fb003fbd42898f89d0de72c891ec5d8c9b2e4d','durchfahrt/','28 Nov 2026','Second critique: a route true to the land, timer changes, orange stripes and the story express.'],
   ['f452820b760112f0024bb395bea34b61573cd0c4','durchfahrt/','28 Nov 2026','Keeping the line clear, and the third critique: cab screens with real slip times.']]},
- endlich:{t:'Endlich',s:'endlichS',v:'endlichV',now:'The cornice and carvings built on the colonnade; the entry hall view beside the round table.',rev:[
+ endlich:{t:'Endlich',s:'endlichS',v:'endlichV',now:'The vines drawn as vines: real plants with trunks and grapes near the drive, a leafy canopy beyond, swaying in the wind.',rev:[
   ['8ab48468daffbe2f12c4a440315451af501de348','endlich/','11 Dec 2026','First drawing: the ring sunk into the vineyards by Lake Neusiedl, an embassy for each place, and the two drawn sheets.'],
   ['e690f43ad33b05209630720dd23d9e147ded8663','endlich/','11 Dec 2026','Warm afternoon light, wider windows, a planted roof, a limestone court and colonnade options.'],
   ['c98215a36e34fc4f3262e21302c62ed0ef9343e1','endlich/','11 Dec 2026','A limestone neoclassical facade and portico, a freestanding Doric colonnade, solar turned to the east and six turbines.'],
-  ['1a7d72326fc932745bbcb2895b6fd98c0e20d8fb','endlich/','11 Dec 2026','The colonnade bowed round the house, with round arched heads on every window and the front door.']]}
+  ['1a7d72326fc932745bbcb2895b6fd98c0e20d8fb','endlich/','11 Dec 2026','The colonnade bowed round the house, with round arched heads on every window and the front door.'],
+  ['44f06f9c73568cde376f02e0c12dbc191165ebcd','studies/endlich/','11 Dec 2026','The cornice and carvings built on the colonnade; the entry hall view beside the round table.']]}
 };
 const R=REG[STUDY];if(!R)return;
 const BK='studioMine:'+STUDY,LS=window.localStorage;

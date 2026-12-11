@@ -372,6 +372,51 @@ T.grass=tex((g,r)=>{g.fillStyle='#c8c8c8';g.fillRect(0,0,512,512);for(let k=0;k<
 T.vrow=tex((g,r)=>{g.fillStyle='#cfcfcf';g.fillRect(0,0,128,128);g.fillStyle='#8f8f8f';g.fillRect(44,0,40,128);for(let k=0;k<2600;k++){const x=r()*128,v=x>44&&x<84?90+r()*60|0:150+r()*100|0;g.fillStyle=`rgba(${v},${v},${v},.5)`;g.fillRect(x,r()*128,1,1+r()*3)}},1,1,128,128);
 // leaves for the vine canopy (alpha), 1 tile = 1 m
 T.leaf=(()=>{const c=cvs(128,128,(g,r)=>{g.clearRect(0,0,128,128);for(let k=0;k<480;k++){const v=140+r()*115|0;g.fillStyle=`rgb(${v},${v},${v})`;const x=r()*128,y=r()*128,s=3+r()*6.5;g.beginPath();g.ellipse(x,y,s,s*.82,r()*3,0,7);g.fill()}});const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t})();
+// the vines, drawn leaf by leaf: a grape leaf has five pointed lobes and a toothed edge (grey, so the month can colour it)
+const VLEAF=(g,x,y,s,a,v,w,sy)=>{g.save();g.translate(x,y);g.scale(1,sy||1);g.rotate(a);g.beginPath();
+ for(let i=0;i<=40;i++){const p=-Math.PI+i/40*Math.PI*2;let q=Math.abs(p)>2.75?.42:.66;for(const [c,l] of [[0,1],[.95,.94],[-.95,.94],[1.85,.8],[-1.85,.8]])q=Math.max(q,l*Math.exp(-(((p-c)/.5)**2)));q*=1+.05*Math.sin(p*24);const px=q*Math.sin(p)*s,py=-q*Math.cos(p)*s;i?g.lineTo(px,py):g.moveTo(px,py)}
+ g.closePath();g.fillStyle=`rgb(${Math.min(255,v*(1+w))|0},${v|0},${Math.max(0,v*(1-w))|0})`;g.fill();
+ g.strokeStyle=`rgba(0,0,0,${s>9?.22:.14})`;g.lineWidth=Math.max(.7,s*.05);g.beginPath();for(const c of [0,.95,-.95,1.9,-1.9]){g.moveTo(0,s*.1);g.lineTo(Math.sin(c)*s*.7,-Math.cos(c)*s*.7)}g.stroke();g.restore()};
+// a ragged edge that repeats every W pixels, so the canopy tiles along the row without a seam
+const VEDGE=(r,W)=>{const f=[];for(const k of [1,2,3,5,8,13])f.push([k,r()*7,(.9+r()*.6)/Math.sqrt(k)]);return x=>f.reduce((t,[k,p,a])=>t+a*Math.sin(x/W*Math.PI*2*k+p),0)/2.2};
+// the canopy of a whole row, as one sheet: the top half is the side of the row (2.5 m along, 1.2 m high), the bottom half the row seen from above (2.5 m along, 0.72 m across)
+T.can=(()=>{const W=512,c=cvs(W,512,(g,r)=>{g.clearRect(0,0,W,512);
+  const lf=(x,y,s,v,w,sy,y0,y1)=>{for(const dx of [-W,0,W])if(x+dx>-s*1.3&&x+dx<W+s*1.3){g.save();g.beginPath();g.rect(0,y0,W,y1-y0);g.clip();VLEAF(g,x+dx,y,s,(r()-.5)*1.1,v,w,sy);g.restore()}};
+  // the side: canes rising from the wire, then leaves, dense low down, ragged and open at the top where the shoot tips poke out
+  {const top=VEDGE(r,W),bot=VEDGE(r,W),holes=[];for(let k=0;k<8;k++)holes.push([r()*W,50+r()*150,6+r()*9]);
+   for(let k=0;k<14;k++){const x=r()*W,lean=(r()-.5)*30;g.strokeStyle='rgb(150,150,130)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,244);g.quadraticCurveTo(x+lean*.3,140,x+lean,30+top(x)*22);g.stroke()}
+   const L=[];for(let k=0;k<980;k++){const x=r()*W,t=52+top(x)*40,b=224+bot(x)*14;let y=t+(b-t)*Math.pow(r(),.85),s=12+r()*9;
+    if(r()<.12){y=t-4-r()*30;s*=.62}if(holes.some(([hx,hy,hr])=>Math.hypot(x-hx,y-hy)<hr))continue;
+    L.push([x,y,s,Math.min(255,115+(1-(y-30)/220)*75+r()*65),r()*.14-.04])}
+   L.sort((a,b)=>a[3]-b[3]);for(const q of L)lf(q[0],q[1],q[2],q[3],q[4],1,2,252)}
+  // from above: a band of leaves along the wire, densest in the middle, open and ragged at both edges
+  {const e1=VEDGE(r,W),e2=VEDGE(r,W),L=[];for(let k=0;k<900;k++){const x=r()*W,a=e1(x)*22,b=e2(x)*22,yc=387,hw=88,u=(r()+r()+r())/1.5-1,y=yc+u*(hw+(u<0?a:b));
+    L.push([x,y,12+r()*9,Math.min(255,125+(1-Math.abs(u))*70+r()*60),r()*.14-.04])}
+   L.sort((a,b)=>a[3]-b[3]);for(const q of L)lf(q[0],q[1],q[2],q[3],q[4],.6,262,510)}});
+ const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+// a clump of leaves for one vine seen up close
+T.vl=(()=>{const c=cvs(256,256,(g,r)=>{g.clearRect(0,0,256,256);const ed=VEDGE(r,Math.PI*2);
+  for(let k=0;k<9;k++){const a=-Math.PI/2+(r()-.5)*2.2;g.strokeStyle='rgb(140,140,120)';g.lineWidth=1.6;g.beginPath();g.moveTo(128+(r()-.5)*30,250);g.quadraticCurveTo(128,170,128+Math.cos(a)*90,150+Math.sin(a)*90);g.stroke()}
+  for(let k=0;k<70;k++){let x,y,q=0;do{const a=r()*Math.PI*2,d=Math.sqrt(r());x=128+Math.cos(a)*d*100;y=134+Math.sin(a)*d*96;q++}while(q<20&&Math.hypot(x-128,y-134)>(84+ed(Math.atan2(y-134,x-128))*26));
+   const v=k<25?120+r()*45:165+r()*85;VLEAF(g,x,y,18+r()*12,(r()-.5)*1.4,v,r()*.14-.04,1)}});
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+// grape berries, packed, each with a soft highlight (wraps round a bunch)
+T.gr=(()=>{const c=cvs(64,64,(g,r)=>{g.fillStyle='#5a5a5a';g.fillRect(0,0,64,64);for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=i*12.8+(j%2)*6.4+(r()-.5)*3,y=j*12.8+(r()-.5)*3;for(const dx of [-64,0,64])for(const dy of [-64,0,64]){const gr=g.createRadialGradient(x+dx-2,y+dy-2,1,x+dx,y+dy,7.4);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,'#d8d8d8');gr.addColorStop(1,'#7a7a7a');g.fillStyle=gr;g.beginPath();g.arc(x+dx,y+dy,6.6,0,7);g.fill()}}});
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);t.encoding=THREE.sRGBEncoding;return t})();
+// the wind in the vines: leaves above the wire sway a little, and lean and toss in the north-west wind
+const WIND={t:{value:0},a:{value:.03},l:{value:0}};
+function sway(mt,uvOff){mt.onBeforeCompile=sh=>{sh.uniforms.uT=WIND.t;sh.uniforms.uA=WIND.a;sh.uniforms.uL=WIND.l;
+ sh.vertexShader='uniform float uT;\nuniform float uA;\nuniform float uL;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ {vec3 io=vec3(0.);
+ #ifdef USE_INSTANCING
+ io=instanceMatrix[3].xyz;
+ #endif
+ float rr=fract(sin(dot(io.xz,vec2(12.9898,78.233)))*43758.5453);
+ ${uvOff?'#ifdef USE_UV\n vUv.x+=floor(rr*7.)*.37;\n #endif':''}
+ vec4 wq=modelMatrix*vec4(io+transformed,1.);
+ float hh=max(0.,transformed.y-.72),ph=wq.x*.23+wq.z*.41+rr*6.283,gu=.65+.35*sin(uT*.7-wq.z*.035+wq.x*.02),s=(sin(uT*2.1+ph)*.6+sin(uT*3.4+ph*1.7)*.4)*gu;
+ transformed.x+=(s*uA+uL*gu)*hh;transformed.z+=s*uA*.5*hh;transformed.y-=abs(s)*uA*.2*hh;}`)};
+ mt.customProgramCacheKey=()=>'vsway'+uvOff}
 // common reed (Phragmites), for billboards (alpha)
 T.reed=(()=>{const c=cvs(128,256,(g,r)=>{g.clearRect(0,0,128,256);for(let k=0;k<80;k++){const x=4+r()*120,h=150+r()*100,lean=(r()-.5)*16,v=140+r()*100|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=1+r()*1.5;g.beginPath();g.moveTo(x,256);g.quadraticCurveTo(x+lean*.3,256-h*.5,x+lean,256-h);g.stroke();if(r()<.6){g.fillStyle=`rgb(${Math.min(255,v+25)},${Math.min(255,v+15)},${v})`;g.beginPath();g.ellipse(x+lean,256-h-9,3.6,13,lean*.02,0,7);g.fill()}}});const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
 // reed thatch, combed (1 tile = 1 m)
@@ -463,7 +508,8 @@ function mats(){const wh=V.mode==='white',xr=V.mode==='xray',W0='#efeee9',DS=THR
  m.hull=st('#6a3a22',{map:mp(T.grain),roughness:.25});m.hullW=st('#efe9de',{roughness:.5});m.punt=st('#4a4038',{map:mp(T.grain),roughness:.8});
  m.pod=st('#c9cdd1',{roughness:.28,metalness:wh?0:.6});m.podD=st('#4a5058',{roughness:.4,metalness:wh?0:.5});m.gold=st('#d9a21b',{roughness:.35,metalness:wh?0:.4});m.podG=new THREE.MeshStandardMaterial({color:C(wh?'#c9d0d2':'#12171b'),roughness:.08,metalness:.4});
  m.leafZ=new THREE.MeshStandardMaterial({color:C(wh?W0:'#527a36'),map:wh?null:T.leaf,alphaTest:.45,side:DS,roughness:.95});m.leafW=m.leafZ.clone();
- m.trunk=st('#4a3a2c',{roughness:1});m.post=st('#6f6459',{roughness:.9});m.grapeZ=st('#2c1a30',{roughness:.5});m.grapeW=st('#a7a85a',{roughness:.5});m.red=st('#7b2f3b',{roughness:.6});
+ m.canZ=new THREE.MeshStandardMaterial({color:C(wh?W0:'#527a36'),map:T.can,alphaTest:.42,side:DS,roughness:.9});m.canW=m.canZ.clone();m.vlZ=new THREE.MeshStandardMaterial({color:C(wh?W0:'#527a36'),map:T.vl,alphaTest:.42,side:DS,roughness:.9});m.vlW=m.vlZ.clone();sway(m.canZ,1);sway(m.canW,1);sway(m.vlZ,0);sway(m.vlW,0);
+ m.trunk=st('#4a3a2c',{roughness:1});m.post=st('#6f6459',{roughness:.9});m.grapeZ=st('#3a2242',{map:mp(T.gr),roughness:.4});m.grapeW=st('#bcbd6c',{map:mp(T.gr),roughness:.4});m.red=st('#7b2f3b',{roughness:.6});
  m.reed=new THREE.MeshStandardMaterial({color:C(wh?W0:'#c9b48a'),map:wh?null:T.reed,alphaTest:.4,side:DS,roughness:1});m.reedTop=st('#b9a77c',{map:mp(T.reedTop),roughness:1});
  m.tree=st('#55703c',{roughness:.95});m.bark=st('#5a4a3c',{roughness:1});
  m.turb=new THREE.MeshStandardMaterial({color:C(wh?W0:'#eef0f1'),roughness:.6});m.av=new THREE.MeshBasicMaterial({color:C('#ff2a1a'),toneMapped:false,fog:false});
@@ -920,11 +966,36 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
    circles=[[SA,15],[PT,13],[CEL,15],[POD,16],[CH,14]],
    ok=(x,z)=>{const r=Math.hypot(x,z);if(r<rL+3.5)return false;const qx=x-PD[0],qz=z-PD[1],q1=qx*dC[0]+qz*dC[1],q2=qx*pC[0]+qz*pC[1];if((q1/32)**2+(q2/24)**2<1)return false;if(q1>18&&q1<200&&Math.abs(q2)<12)return false;
     for(const [c,rr] of circles)if(Math.hypot(x-c[0],z-c[1])<rr)return false;if(x>SF[0]-4&&x<SF[1]+4&&z>SF[2]-4&&z<SF[3]+4)return false;for(const p of spurs)for(let i=0;i<p.length-1;i++)if(dSeg(x,z,p[i],p[i+1])<2.8)return false;return true};
-  for(const side of [1,-1])for(let k=0;;k++){const x=side*(x0+k*s);if(Math.abs(x)>150*kE)break;let run=null;const nearR=Math.abs(x)<48;
-   for(let z=zMin;z<zMax-1;z+=segL){const zc=z+segL/2;if(ok(x,zc)&&ok(x,z+1)&&ok(x,z+segL-1)){(side>0?CAZ:CAW).push([x,.75,zc]);COR.push([x,.75,zc]);if(nearR&&zc<rC+250){PST.push([x,.95,z]);for(let t=.5;t<segL;t+=1)TRK.push([x,.38,z+t]);if(zc<rC+200)(side>0?GRZ:GRW).push([x+.29,.98,zc-2],[x-.29,.98,zc+2.6],[x+.29,.98,zc+3.4])}if(run)run[2]=z+segL;else{run=[x,z,z+segL];rows.push(run)}}else run=null}}
-  const cg=geoM(.55,1,segL-.4);cg.translate(0,.5,0);G.vineZ=inst(cg,m.leafZ,CAZ,house);G.vineW=inst(cg,m.leafW,CAW,house);for(const v of [G.vineZ,G.vineW]){v.castShadow=true;v.receiveShadow=true}
-  inst(new THREE.BoxGeometry(.05,.05,segL),m.trunk,COR,house);inst(new THREE.BoxGeometry(.08,1.9,.08),m.post,PST,house);inst(new THREE.BoxGeometry(.07,.76,.07),m.trunk,TRK,house);
-  const gg=new THREE.DodecahedronGeometry(.1);G.grZ=inst(gg,m.grapeZ,GRZ,house,o=>o.scale.set(1,1.5,1));G.grW=inst(gg,m.grapeW,GRW,house,o=>o.scale.set(1,1.5,1));
+  // the rows near the drive and the house have real vines (drawn when you come close); the rest is a soft leafy canopy along each wire
+  const NZ=(x,zc)=>(Math.abs(x)<48&&zc<rC+250)||Math.abs(x)<22,CH={},vw=V.mode==='white',vr=rnd0(57),VCOL=new THREE.Color(),
+   chunk=(x,zc)=>{const side=Math.sign(x),k=Math.floor(x/12.5)+':'+Math.floor(zc/25);return CH[k]||(CH[k]={z:side>0,can:[],wood:[],leaf:[],gr:[],x0:1e9,x1:-1e9,z0:1e9,z1:-1e9})},
+   tint=rk=>{const k=rk*(.86+vr()*.24),h=(vr()-.5)*.14;return [k*(1+h),k,k*(1-h*1.4)]};
+  for(const side of [1,-1])for(let k=0;;k++){const x=side*(x0+k*s);if(Math.abs(x)>150*kE)break;let run=null;const rk=.9+vr()*.2;
+   for(let z=zMin;z<zMax-1;z+=segL){const zc=z+segL/2;if(ok(x,zc)&&ok(x,z+1)&&ok(x,z+segL-1)){const cr=[x,0,zc,0,1,.9+vr()*.2,tint(rk)];COR.push([x,.75,zc]);
+     if(NZ(x,zc)){const c=chunk(x,zc);c.can.push(cr);c.x0=Math.min(c.x0,x);c.x1=Math.max(c.x1,x);c.z0=Math.min(c.z0,z);c.z1=Math.max(c.z1,z+segL);PST.push([x,.95,z]);
+      for(let i=0;i<11;i++){const vz=z+.45+i*.9,sc=.88+vr()*.24;c.wood.push([x,0,vz,vr()<.5?0:Math.PI,1,1,tint(1)]);c.leaf.push([x,0,vz,0,sc,sc,tint(rk)]);c.gr.push([x,0,vz,vr()<.5?0:Math.PI])}}
+     else(side>0?CAZ:CAW).push(cr);
+     if(run)run[2]=z+segL;else{run=[x,z,z+segL];rows.push(run)}}else run=null}}
+  // the canopy of 10 m of row: two leafy sides leaning out from the wire, uneven at the top, and a band of leaves over them
+  const grid=(nc,nr,f)=>{const P=[],U=[],I=[];for(let j=0;j<=nr;j++)for(let i=0;i<=nc;i++){const q=f(i,j);P.push(q[0],q[1],q[2]);U.push(q[3],q[4])}
+    for(let j=0;j<nr;j++)for(let i=0;i<nc;i++){const a=j*(nc+1)+i,c2=a+nc+1;I.push(a,a+1,c2+1,a,c2+1,c2)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g},
+   cL=segL-.1,nc=3,jt=k=>.08*Math.sin(k*2.7+1)+.05*Math.sin(k*5.3+2),
+   canG=mergeG([...[1,-1].map(sx=>grid(nc,1,(i,j)=>{const z=-cL/2+i/nc*cL;return [sx*(.16+j*.11),.66+j*(1.2+jt(i+sx*5)),z,(z+5)/2.5+(sx>0?.31:0),.508+j*.488]})),
+    grid(nc,2,(i,j)=>{const z=-cL/2+i/nc*cL,b=j/2;return [(b-.5)*.74,1.6+.2*(1-(2*b-1)**2)+jt(i*3+j)*.6,z,(z+5)/2.5+.57,.004+b*.484]})]),
+  // one vine: a gnarled trunk up to the wire, two arms along it, leaf clumps on the shoots, and bunches hanging under the arms
+   tube=(pts,r,ts,rs)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V3(p[0],p[1],p[2]))),ts,r,rs,false),
+   woodG=mergeG([tube([[0,0,0],[.035,.2,-.02],[-.03,.42,.035],[.025,.6,-.015],[0,.73,0]],.032,6,4),
+    tube([[0,.71,0],[.012,.765,.1],[-.008,.755,.26],[0,.75,.44]],.019,4,4),tube([[0,.71,0],[-.01,.76,-.12],[.01,.757,-.27],[0,.75,-.44]],.019,4,4)]),
+   card=(w,h,x,y,z,ry,rx)=>{const p=new THREE.PlaneGeometry(w,h);if(rx)p.rotateX(rx);p.rotateY(ry);p.translate(x,y,z);return p},
+   leafG=mergeG([card(.62,.58,.07,1.04,-.2,Math.PI/2),card(.6,.56,-.07,1,.22,Math.PI/2),card(.66,.62,.02,1.37,-.1,Math.PI/4),card(.62,.6,-.02,1.31,.25,-Math.PI/4),card(.56,.55,0,1.14,.02,0),card(.64,.58,0,1.62,.05,.4,-1.2)]),
+   bun=(x,y,z,k)=>{const c=new THREE.ConeGeometry(.055*k,.17*k,6,3);c.rotateX(Math.PI);const p=c.attributes.position;for(let i=0;i<p.count;i++){const f=1+.16*Math.sin(i*2.3);p.setX(i,p.getX(i)*f);p.setZ(i,p.getZ(i)*f)}c.translate(x,y-.085*k,z);c.computeVertexNormals();return c},
+   grG=mergeG([bun(.07,.71,-.2,1),bun(-.065,.71,.22,.9)]),
+   IM=(geo,mat,list,sh)=>{const im=inst(geo,mat,list,house);im.frustumCulled=false;im.castShadow=!!sh;im.receiveShadow=true;if(!vw&&list.length&&list[0][6]){list.forEach((p,i)=>im.setColorAt(i,VCOL.setRGB(p[6][0],p[6][1],p[6][2])));im.instanceColor.needsUpdate=true}return im};
+  G.vf={z:IM(canG,m.canZ,CAZ,1),w:IM(canG,m.canW,CAW,1)};G.vc=[];house.updateMatrixWorld(true);
+  for(const c of Object.values(CH))G.vc.push({z:c.z,b:new THREE.Box3(V3(c.x0-.6,0,c.z0),V3(c.x1+.6,2.2,c.z1)).applyMatrix4(house.matrixWorld),
+   can:IM(canG,c.z?m.canZ:m.canW,c.can,1),wood:IM(woodG,m.trunk,c.wood,1),leaf:IM(leafG,c.z?m.vlZ:m.vlW,c.leaf,1),gr:IM(grG,c.z?m.grapeZ:m.grapeW,c.gr,0)});
+  inst(new THREE.BoxGeometry(.05,.05,segL),m.trunk,COR,house);inst(new THREE.BoxGeometry(.08,1.9,.08),m.post,PST,house);
   G.plan.rows=rows;G.vineLen=rows.reduce((t,r)=>t+r[2]-r[1],0);
   plateN([[-150*kE,zMin],[150*kE,zMin],[150*kE,zMax],[-150*kE,zMax]],[circ(0,0,rL+2.5,120),circ(PT[0],PT[1],5.6,40)],.012,.02,m.vsoil,earthG);
   // a vine row for each generation, its head marked by an oak post with a red cap and a bronze plate
@@ -1067,7 +1138,7 @@ function setScene(){xLines();const wh=V.mode==='white',sk=skyNow(),dir=sk.sun,a=
  if(m){const sn=snow&&!wh;
   for(const [k,c] of [['grass',se.grass],['berm',se.grass],['lawn',se.grass]])if(!wh)m[k].color.copy(C(sn?'#f1f2f2':c));if(!wh)m.grassF.color.copy(C(sn?'#f4f4f4':'#ffffff'));
   if(!wh)m.reed.color.copy(C(sn?'#d8cfb8':se.reed));for(const c of G.crowns||[]){c.visible=!!se.tree;if(se.tree&&!wh)c.material.color.copy(C(se.tree)).multiplyScalar(c.userData.k||1)}
-  for(const [v,c] of [[G.vineZ,se.z],[G.vineW,se.w]])if(v){v.visible=!!c;if(c&&!wh)v.material.color.copy(C(c))}for(const gr of [G.grZ,G.grW])if(gr)gr.visible=se.grapes;
+  G.vs={z:!!se.z,w:!!se.w,g:se.grapes};for(const [k,c] of [['canZ',se.z],['vlZ',se.z],['canW',se.w],['vlW',se.w]])if(c&&!wh)m[k].color.copy(C(c));if(G.vf){G.vf.z.visible=G.vs.z;G.vf.w.visible=G.vs.w}vineLOD();
   if(!wh){m.vsoil.color.copy(C(sn?'#e9eaea':'#9a8f6e'));m.gravel.color.copy(C(sn?'#eeeeec':'#d2c6ae'));m.gravelC.color.copy(C(sn?'#eeeeec':'#cfc3aa'));m.thatch.color.copy(C(sn?'#e6e4de':'#b49a68'));m.reedTop.color.copy(C(sn?'#e6e2d6':V.month>=5&&V.month<=8?'#8f9460':'#b9a77c'))}}
  // the lights: daylight first; at dusk the lamps, uplights and chandeliers come on; outside only the low amber path lights
  const night=a<.12||fog&&a<.25,deep=a<.02;G.nightL=!wh&&deep;
@@ -1250,6 +1321,11 @@ let TOURQ=false;
 
 /* ---------- loop ---------- */
 const ro2=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(CMP)CMP.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});ro2.observe(stage);
+// near the camera the vines are drawn one by one; farther off each row is a canopy, which reads the same and costs far less
+const VLF=new THREE.Frustum(),VLM=new THREE.Matrix4();
+function vineLOD(){const cs=G.vc;if(!cs)return;cam.updateMatrixWorld();VLM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);VLF.setFromProjectionMatrix(VLM);
+ const R=(V.perf==='light'||(V.perf==='auto'&&SLOW))?30:60,vs=G.vs||{z:1,w:1,g:0};
+ for(const c of cs){const det=c.b.distanceToPoint(cam.position)<R&&VLF.intersectsBox(c.b),lv=c.z?vs.z:vs.w;c.can.visible=!det&&!!lv;c.leaf.visible=det&&!!lv;c.wood.visible=det;c.gr.visible=det&&!!vs.g}}
 const clock=new THREE.Clock(),vp=new THREE.Vector3(),vq=new THREE.Vector3(),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;let last=performance.now();const AN={door:V.door?1:0,ch:0,gd:0};const AMB=new THREE.Color('#ff9a3c'),APL=new THREE.Color('#ff8f2e'),tmpC=new THREE.Color();
 function loop(){requestAnimationFrame(loop);const t=RM?0:clock.getElapsedTime(),now=performance.now(),dt=Math.min(.25,(now-last)/1000);last=now;
  fN++;if(fN>20&&fN<=110){fT+=dt;if(fN===110&&fT/90>1/26){SLOW=true;applyPerf();chips()}}
@@ -1278,6 +1354,8 @@ function loop(){requestAnimationFrame(loop);const t=RM?0:clock.getElapsedTime(),
  {const nr=isWalk(V.view)||ARR?2.5:1.2;for(const f of G.figs||[]){vq.copy(f.position);house.localToWorld(vq);f.visible=V.fig&&cam.position.distanceTo(vq)>nr}}
  if(LB.length){const w=stage.clientWidth,h=stage.clientHeight;for(const l of LB){vp.copy(l.p).project(cam);const vis=vp.z<1&&Math.abs(vp.x)<1.1&&Math.abs(vp.y)<1.1;l.el.style.display=vis?'block':'none';if(vis)l.el.style.transform=`translate(${((vp.x+1)/2*w).toFixed(1)}px,${((1-vp.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`}}
  if(G.expT!=null){const k2=RM?1:Math.min(1,dt*2.2);R.toneMappingExposure+=(G.expT-R.toneMappingExposure)*k2}
+ {const we=V.weather,wa=we==='wind'?.11:we==='fog'?.012:we==='snow'?.02:.03,wl=we==='wind'?.07:0,kw=Math.min(1,dt*1.5);WIND.a.value+=(wa-WIND.a.value)*kw;WIND.l.value+=(wl-WIND.l.value)*kw;WIND.t.value=t}
+ vineLOD();
  draw();
  if(!LOADED&&fN>2){LOADED=true;const ld=$('load');ld.classList.add('ready');$('loadMsg').textContent='Click to arrive'}}
 sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:1,far:700});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.06;
