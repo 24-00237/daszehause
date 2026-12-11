@@ -472,9 +472,10 @@ const MOON=new THREE.Sprite(new THREE.SpriteMaterial({map:MOONT,transparent:true
 function paintMoon(E){const g=MOONC.getContext('2d'),r=58;g.clearRect(0,0,128,128);g.save();g.translate(64,64);g.fillStyle='rgba(40,48,70,.35)';g.beginPath();g.arc(0,0,r,0,7);g.fill();
  const f=(1-Math.cos(E))/2;if(f>.01){g.fillStyle='#f3efe2';g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2,false);const k=Math.cos(E);g.ellipse(0,0,r*Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k>0);g.fill();g.globalCompositeOperation='source-atop';g.fillStyle='rgba(120,120,110,.25)';for(const [x,y,s] of [[-14,-18,16],[10,-6,12],[-6,16,13],[18,22,8],[-24,6,9]]){g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
  g.restore();MOONT.needsUpdate=true}
-const pm=new THREE.PMREMGenerator(R),envS=new THREE.Scene();envS.add(new THREE.Mesh(skyG,skyM));const envGM=new THREE.MeshBasicMaterial({color:0x888888,side:THREE.DoubleSide});const envG=new THREE.Mesh(new THREE.CircleGeometry(9000,24),envGM);envG.rotation.x=-Math.PI/2;envG.position.y=-60;envS.add(envG);
-// a pale veil inside the sky, so the light the sky gives the stone in shade stays soft grey, not deep blue
-const envVM=new THREE.MeshBasicMaterial({color:0xe6e0d4,side:THREE.BackSide,transparent:true,opacity:.45,depthWrite:false,fog:false});envS.add(new THREE.Mesh(new THREE.SphereGeometry(8800,24,12),envVM));
+const pm=new THREE.PMREMGenerator(R),envS=new THREE.Scene();const envGM=new THREE.MeshBasicMaterial({color:0x888888,side:THREE.DoubleSide});const envG=new THREE.Mesh(new THREE.CircleGeometry(9000,24),envGM);envG.rotation.x=-Math.PI/2;envG.position.y=-60;envS.add(envG);
+// a pale veil mixed into the reflected sky, so the light the sky gives the stone in shade stays soft grey, not deep blue.
+// It is mixed in the sky's own shader, not laid over it as a see-through sphere: many GPUs cannot blend into the env map's half-float target, and the whole map then turns white
+const envVM={color:new THREE.Color(0xe6e0d4)},envSkyM=skyM.clone();envSkyM.onBeforeCompile=sh=>{sh.uniforms.veil={value:envVM.color};sh.fragmentShader='uniform vec3 veil;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,veil,.45);')};envS.add(new THREE.Mesh(skyG,envSkyM));
 let envRT=null,envK='';
 function env(){const k=V.time.toFixed(1)+V.month+V.weather;if(envRT&&k===envK)return;envK=k;const rt=pm.fromScene(envS,0,.1,16000);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture}
 /* ---------- materials & helpers ---------- */
