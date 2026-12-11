@@ -84,9 +84,11 @@ It opens with an arrival at dusk: Heimweg up the drive and into its garage, then
 
 The home page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://24-00237.github.io/daszehause/
 
-## Sharing a setup, and revisions
+## Sharing a setup, revisions and full screen
 
 Every study and model has two more entries under **Show**:
 
 - **Share this setup** copies a link that carries your design and scene choices. Whoever opens it sees the study exactly as you had it, and a small bar lets them keep it or go back to their own setup.
 - **Revisions** steps through the study's past versions, rebuilt live from this repository's history: das Zuhause from its first version on GitHub (24 Nov 2026, with the first two idea batches already in) to now, Fernweh through its base redesign and idea batches, and so on. Versions from before the repository began are not in it.
+
+A small tab on the right edge of every 3D view turns **full screen** on and off. In full screen the menus and the panel are hidden so the model fills the display; the same tab, Escape or the browser's own exit bring them back. Browsers that allow no true full screen for a page, such as Safari on iPhone, fill the browser window instead.

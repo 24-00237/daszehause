@@ -51,6 +51,7 @@ Every study page loads `shared/studio.js` in its `<head>` (`<script src="../shar
 
 - **Share links** put the saved `S` and `V` into `#setup=` (deflated JSON, base64url). Opening one keeps the visitor's own setup under `studioMine:<study>`, writes the shared one, and reloads; a bar offers Keep it or Back to mine. If you rename a study's storage keys, update `REG`.
 - **Revisions** are `[full commit sha, folder the page lived in then, date, note]`. The page is fetched from raw.githubusercontent.com at that commit and shown in a sandboxed frame with in-memory storage, so old versions never touch saved state. Add an entry when a study gets a notable batch of changes (the newest stop is always the live page). das Zuhause lived at the repo root before `e420faa`, so its early entries use folder `''`.
+- **Full screen** is a tab the script appends to `#stage` (right edge, centred). It adds `stu-full` to `<html>`, which fixes `#stage` over the viewport and hides every child of `#stage` except canvases, `svg`, `#labs`, `#dims`, `.vig`, `.flash`, `.load`, `.titlecard` and `.cap`; it then fires a window `resize`. It asks for true full screen on `<html>` where allowed, and otherwise (iPhone Safari) just fills the window. A new page needs its 3D view in an element with `id="stage"`, and any overlay that should stay visible in full screen added to that list.
 - A new study needs the script tag and a `REG` entry.
 
 ## Design voice

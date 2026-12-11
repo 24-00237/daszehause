@@ -111,7 +111,15 @@ const css=`
 .stu-note{display:flex;gap:12px;align-items:baseline;margin:8px 0 0;font-size:14px;max-width:820px}
 .stu-note b{flex:none;font:700 12px/1.4 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink,#221d18);border-radius:4px;padding:1px 6px}
 .stu-note span{color:var(--ink,#221d18)}.stu-note i{font-style:normal;color:var(--mute,#6d6457)}
-@media (max-width:600px){.stu-rev header{padding:10px 12px}.stu-rev footer{padding:8px 12px 12px}.stu-note{flex-direction:column;gap:4px;font-size:13.5px}.stu-ticks{margin:0 50px}}`;
+@media (max-width:600px){.stu-rev header{padding:10px 12px}.stu-rev footer{padding:8px 12px 12px}.stu-note{flex-direction:column;gap:4px;font-size:13.5px}.stu-ticks{margin:0 50px}}
+.stu-fs{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:9;display:flex;align-items:center;justify-content:center;width:30px;height:48px;padding:0;margin:0;border:1px solid var(--line,#cbbfac);border-right:0;border-radius:6px 0 0 6px;background:var(--panel,#f8f3ea);color:var(--ink,#221d18);opacity:.82;cursor:pointer;transition:opacity .2s,width .15s}
+.stu-fs:hover,.stu-fs:focus-visible{opacity:1;width:34px}.stu-fs:focus-visible{outline:2px solid var(--acc,var(--glow,#b5742a));outline-offset:-4px}
+.stu-fs svg{width:16px;height:16px;display:block}
+html.stu-full,html.stu-full body{overflow:hidden!important}
+html.stu-full #stage{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:99990!important}
+html.stu-full #stage>:not(canvas,svg,#labs,#dims,.vig,.flash,.load,.titlecard,.cap,.stu-fs){display:none!important}
+html.stu-full .stu-fs{opacity:.55;right:env(safe-area-inset-right,0px)}html.stu-full .stu-fs:hover,html.stu-full .stu-fs:focus-visible{opacity:1}
+@media (max-width:600px){.stu-fs{width:26px;height:44px}}`;
 function whenReady(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f,{once:true}):f()}
 whenReady(()=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)});
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
@@ -169,6 +177,32 @@ function revisions(){
  ['keyup','keypress','wheel','pointerdown','click'].forEach(ev=>sheet.addEventListener(ev,e=>e.stopPropagation()));
  document.body.appendChild(sheet);show(0);sheet.querySelector('[data-stx=close]').focus()}
 
+/* ---------- Full screen: a tab on the right edge of the view ---------- */
+const D=document,H=D.documentElement;
+const fsEl=()=>D.fullscreenElement||D.webkitFullscreenElement||null;
+const canFs=()=>!!((D.fullscreenEnabled||D.webkitFullscreenEnabled)&&(H.requestFullscreen||H.webkitRequestFullscreen));
+const ICON_IN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.75 5.5V1.75H5.5M10.5 1.75h3.75V5.5M14.25 10.5v3.75H10.5M5.5 14.25H1.75V10.5"/></svg>';
+const ICON_OUT='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 1.75V5.5H1.75M14.25 5.5H10.5V1.75M10.5 14.25V10.5h3.75M1.75 10.5H5.5v3.75"/></svg>';
+let full=false,fsBtn=null;
+function paint(){if(!fsBtn)return;const l=full?'Exit full screen':'Full screen';fsBtn.innerHTML=full?ICON_OUT:ICON_IN;fsBtn.setAttribute('aria-label',l);fsBtn.title=l+(full?' (Esc)':'');fsBtn.setAttribute('aria-pressed',full?'true':'false')}
+function setFull(on){if(full===on)return;full=on;H.classList.toggle('stu-full',on);paint();
+ requestAnimationFrame(()=>dispatchEvent(new Event('resize')))} // pages that size on window resize redraw at once
+async function enter(){
+ if(canFs())try{await(H.requestFullscreen?H.requestFullscreen({navigationUI:'hide'}):H.webkitRequestFullscreen());setFull(true);return}catch(e){}
+ setFull(true); // no true full screen here: fill the browser window
+ if(!canFs())toast('This browser keeps its own bars, so the view fills the window instead. Tap the tab on the right to come back.',5200)}
+function leave(){setFull(false);if(fsEl())try{(D.exitFullscreen||D.webkitExitFullscreen).call(D)}catch(e){}}
+function onFsChange(){if(fsEl())setFull(true);else if(full)setFull(false)}
+D.addEventListener('fullscreenchange',onFsChange);D.addEventListener('webkitfullscreenchange',onFsChange);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!fsEl()&&!sheet)setFull(false)}); // the browser handles Escape in true full screen
+function addFs(){const st=D.getElementById('stage');if(!st||(fsBtn&&st.contains(fsBtn)))return;
+ if(!fsBtn){fsBtn=el('button','stu-fs');fsBtn.type='button';fsBtn.dataset.stu='fs';
+  fsBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();full?leave():enter()});
+  ['pointerdown','pointerup','mousedown','touchstart','wheel','dblclick'].forEach(ev=>fsBtn.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  paint()}
+ st.appendChild(fsBtn)}
+whenReady(addFs);
+
 /* ---------- chips in the Show menu, after "Save image" (menus are rebuilt often, so keep watching) ---------- */
 function closeMenus(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}
 function addChips(){for(const b of document.querySelectorAll('button')){
@@ -177,6 +211,6 @@ function addChips(){for(const b of document.querySelectorAll('button')){
  const mk=(label,fn)=>{const c=document.createElement('button');c.type='button';c.className=b.className.replace(/\bon\b/,'').trim();c.dataset.stu='1';c.textContent=label;
   c.addEventListener('click',e=>{e.preventDefault();closeMenus();fn()});return c};
  b.after(mk('Share this setup',share),mk('Revisions',revisions))}}
-let q=0;whenReady(()=>{addChips();new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;addChips()})}).observe(document.body,{childList:true,subtree:true})});
-window.STUDIO={share,revisions};
+let q=0;whenReady(()=>{addChips();new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;addChips();addFs()})}).observe(document.body,{childList:true,subtree:true})});
+window.STUDIO={share,revisions,fullscreen:on=>on===undefined?(full?leave():enter()):on?enter():leave()};
 })();
