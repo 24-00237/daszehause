@@ -194,7 +194,7 @@ async function enter(){
 function leave(){setFull(false);if(fsEl())try{(D.exitFullscreen||D.webkitExitFullscreen).call(D)}catch(e){}}
 function onFsChange(){if(fsEl())setFull(true);else if(full)setFull(false)}
 D.addEventListener('fullscreenchange',onFsChange);D.addEventListener('webkitfullscreenchange',onFsChange);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!fsEl()&&!sheet)setFull(false)}); // the browser handles Escape in true full screen
+addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!sheet)leave()},true); // browsers usually take Escape themselves in true full screen; this covers the rest
 function addFs(){const st=D.getElementById('stage');if(!st||(fsBtn&&st.contains(fsBtn)))return;
  if(!fsBtn){fsBtn=el('button','stu-fs');fsBtn.type='button';fsBtn.dataset.stu='fs';
   fsBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();full?leave():enter()});
