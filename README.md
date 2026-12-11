@@ -81,3 +81,10 @@ It opens with an arrival at dusk: Heimweg up the drive and into its garage, then
 ## All studies and models
 
 The home page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://24-00237.github.io/daszehause/
+
+## Sharing a setup, and revisions
+
+Every study and model has two more entries under **Show**:
+
+- **Share this setup** copies a link that carries your design and scene choices. Whoever opens it sees the study exactly as you had it, and a small bar lets them keep it or go back to their own setup.
+- **Revisions** steps through the study's past versions, rebuilt live from this repository's history: das Zuhause from its first version on GitHub (24 Nov 2026, with the first two idea batches already in) to now, Fernweh through its base redesign and idea batches, and so on. Versions from before the repository began are not in it.

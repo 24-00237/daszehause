@@ -45,6 +45,14 @@ All the 3D pages follow the same pattern, so a change to one is usually a model 
 
 `function heimweg(o)` is the shared car builder. It is copied **identically** into `heimweg/index.html`, `bergruhe/index.html` (for Bergruhe's garage), `denkraum/index.html` (for Denkraum's garage), `geborgenheit/index.html` (for the bay on the plateau) `sternweh/index.html` (for the showroom and the stop in the desert) and `endlich/index.html` (for its garage at the end of the ring). Its header comment documents the interface: `heimweg(o) -> {g, up, lights, doors, head}`, with the nose pointing +x, y up and the wheels on y=0. Any change to the car must be made in all six copies. Only the code that calls it should differ between the pages.
 
+## Shared tools: shared/studio.js
+
+Every study page loads `shared/studio.js` in its `<head>` (`<script src="../shared/studio.js" data-study="zuhause"></script>`). It adds **Share this setup** and **Revisions** after the `Save image` chip in the page's Show menu (it watches the DOM, so pages need no other change). Its `REG` table holds each study's localStorage keys, title and revision list.
+
+- **Share links** put the saved `S` and `V` into `#setup=` (deflated JSON, base64url). Opening one keeps the visitor's own setup under `studioMine:<study>`, writes the shared one, and reloads; a bar offers Keep it or Back to mine. If you rename a study's storage keys, update `REG`.
+- **Revisions** are `[full commit sha, folder the page lived in then, date, note]`. The page is fetched from raw.githubusercontent.com at that commit and shown in a sandboxed frame with in-memory storage, so old versions never touch saved state. Add an entry when a study gets a notable batch of changes (the newest stop is always the live page). das Zuhause lived at the repo root before `e420faa`, so its early entries use folder `''`.
+- A new study needs the script tag and a `REG` entry.
+
 ## Design voice
 
 Each page opens its `<style>` with a `VOICE / IDEA / PICTURE / COLOUR and TYPE / LAYOUT` comment that sets that study's look: Archivo type, warm paper tones, one accent colour, a panel beside the 3D view that stacks on narrow screens. Read it before changing the UI and stay within it. The README describes each study's features; update it when you add a notable feature.
