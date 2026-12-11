@@ -991,10 +991,12 @@ function build(){clear();const m=mats(),rC=S.ring/2,F0=-S.sink,HT=F0+5.6,RT=HT+.
    leafG=mergeG([card(.62,.58,.07,1.04,-.2,Math.PI/2),card(.6,.56,-.07,1,.22,Math.PI/2),card(.66,.62,.02,1.37,-.1,Math.PI/4),card(.62,.6,-.02,1.31,.25,-Math.PI/4),card(.56,.55,0,1.14,.02,0),card(.64,.58,0,1.62,.05,.4,-1.2)]),
    bun=(x,y,z,k)=>{const c=new THREE.ConeGeometry(.055*k,.17*k,6,3);c.rotateX(Math.PI);const p=c.attributes.position;for(let i=0;i<p.count;i++){const f=1+.16*Math.sin(i*2.3);p.setX(i,p.getX(i)*f);p.setZ(i,p.getZ(i)*f)}c.translate(x,y-.085*k,z);c.computeVertexNormals();return c},
    grG=mergeG([bun(.07,.71,-.2,1),bun(-.065,.71,.22,.9)]),
-   IM=(geo,mat,list,sh)=>{const im=inst(geo,mat,list,house);im.frustumCulled=false;im.castShadow=!!sh;im.receiveShadow=true;if(!vw&&list.length&&list[0][6]){list.forEach((p,i)=>im.setColorAt(i,VCOL.setRGB(p[6][0],p[6][1],p[6][2])));im.instanceColor.needsUpdate=true}return im};
+   vwood=m.trunk.clone(),
+   // three r128 keeps one shader per material, so every mesh that shares a material must agree on per-instance colours: IM always sets them
+   IM=(geo,mat,list,sh)=>{const im=inst(geo,mat,list,house);im.frustumCulled=false;im.castShadow=!!sh;im.receiveShadow=true;if(!vw){for(let i=0;i<Math.max(1,list.length);i++){const t=list[i]&&list[i][6];im.setColorAt(i,t?VCOL.setRGB(t[0],t[1],t[2]):VCOL.setRGB(1,1,1))}im.instanceColor.needsUpdate=true}return im};
   G.vf={z:IM(canG,m.canZ,CAZ,1),w:IM(canG,m.canW,CAW,1)};G.vc=[];house.updateMatrixWorld(true);
   for(const c of Object.values(VCH))G.vc.push({z:c.z,b:new THREE.Box3(V3(c.x0-.6,0,c.z0),V3(c.x1+.6,2.2,c.z1)).applyMatrix4(house.matrixWorld),
-   can:IM(canG,c.z?m.canZ:m.canW,c.can,1),wood:IM(woodG,m.trunk,c.wood,1),leaf:IM(leafG,c.z?m.vlZ:m.vlW,c.leaf,1),gr:IM(grG,c.z?m.grapeZ:m.grapeW,c.gr,0)});
+   can:IM(canG,c.z?m.canZ:m.canW,c.can,1),wood:IM(woodG,vwood,c.wood,1),leaf:IM(leafG,c.z?m.vlZ:m.vlW,c.leaf,1),gr:IM(grG,c.z?m.grapeZ:m.grapeW,c.gr,0)});
   inst(new THREE.BoxGeometry(.05,.05,segL),m.trunk,COR,house);inst(new THREE.BoxGeometry(.08,1.9,.08),m.post,PST,house);
   G.plan.rows=rows;G.vineLen=rows.reduce((t,r)=>t+r[2]-r[1],0);
   plateN([[-150*kE,zMin],[150*kE,zMin],[150*kE,zMax],[-150*kE,zMax]],[circ(0,0,rL+2.5,120),circ(PT[0],PT[1],5.6,40)],.012,.02,m.vsoil,earthG);
