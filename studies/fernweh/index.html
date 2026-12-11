@@ -582,6 +582,15 @@ function tenderModel(g,lt,bt,m){const top=.62,N=40,X=u=>-lt/2+u*lt,hbT=u=>bt/2*(
  for(const sg of [-1,1]){const z=sg*(bt/2-.14),c=new THREE.CatmullRomCurve3([new THREE.Vector3(X(0)+.12,top,z),new THREE.Vector3(X(0)+.12,top+.32,z),new THREE.Vector3(X(0)+.45,top+.36,z),new THREE.Vector3(X(0)+.62,top,z)]);mk(new THREE.TubeGeometry(c,20,.02,6,false),m.chrome)}}
 function std2(c,m){const x=m.hull.clone();x.clippingPlanes=[];x.side=THREE.FrontSide;return x}
 
+/* ---------- floor plan (drawn by shared/studio.js; decks and spaces from build() above) ---------- */
+window.STUDIO_3D={R,scene,plan(){const at=p=>{const L=G.labs||[],l=L.find(l=>l[0]===p)||L.find(l=>l[0].startsWith(p));return l?[l[1].x,l[1].z]:null},rm=(n,p,lv,sz)=>p&&[n,p[0],p[1],lv,sz],m=S.fb-.1,n=S.decks|0,
+  levels=[['Lower deck',0],['Main deck',m,1.2,at('Main salon')]];if(n>=2)levels.push(['Upper deck',m+S.deckH,1.2,at('Owner’s suite')]);if(G.sk)levels.push(['Sky deck',G.sk.y-.1]);const up=n>=2?2:1,sky=levels.length-1;
+ return {levels,level:1,box:[-S.L/2-6,S.L/2+3,-S.beam/2-3,S.beam/2+3],note:'Deck plans, cut 1.2 m above each deck. Sizes are measured inside, wall to wall.',
+  rooms:[rm('Guest cabins',(p=>p&&[p[0],0])(at('Guest cabins')),0,false),rm('Gym and sauna',at('Beach club gym'),0),rm('Dive centre',at('Dive centre'),0,false),rm('Beach club garage',at('Beach club garage'),0,false),
+   rm('Main salon',at('Main salon'),1,false),rm('Bridge',at('Bridge'),1,false),rm('Bow lounge',at('Bow lounge'),1,false),rm('Aft deck',at('Aft deck'),1,false),rm('Pool',at('Pool'),1,false),rm('Al fresco dining',at('Al fresco'),1,false),
+   ...(n>=2?[rm('Owner’s suite',at('Owner’s suite'),up,false),rm('Art corridor',at('Art corridor'),up,false),rm('Owner’s terrace',at('Owner’s terrace'),up,false)]:[]),
+   ...(G.sk?[rm('Sky lounge',at('Sky lounge'),sky)]:[])].filter(Boolean)}}};
+
 /* ---------- labels ---------- */
 let LB=[];
 function labels(){const box=$('labs');const pr=document.body.classList.contains('present'),list=[...(V.labels&&!pr?G.labs:[]),...(V.dims&&!pr?G.dims.map(d=>[d[0],d[1],'d']):[])];

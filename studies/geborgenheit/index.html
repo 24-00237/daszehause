@@ -845,6 +845,14 @@ function sched(){const P=S.fam+1,Gx=G,cell=S.cellar?Gx.cellarA:0,kg=cell*55,mont
  rows.push(['Lighting','Uplights and lamps','No ceiling lights anywhere: the rock, the weave and the waterfall are lit from below']);
  $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(Gx.area)+' · '+fmtL(S.depth)+' gorge · Bukidnon'}
 
+/* ---------- floor plan (drawn by shared/studio.js; rooms from build() above) ---------- */
+window.STUDIO_3D={R,scene,plan(){const at=p=>{const l=(G.labs||[]).find(l=>l[0].startsWith(p));return l?[l[1].x,l[1].z]:null},rm=(n,p,lv,sz)=>p&&[n,p[0],p[1],lv,sz];
+ return {levels:[['Rooms in the rock',G.FL],['Rim',G.RIM,1.2,null,[-40,8,-28,2]]],box:[-24,20,-20,2],
+  rooms:[rm('River room',at('River room'),0,false),rm('Hearth',at('Hearth'),0,false),rm('Tea corner',at('Highland tea'),0,false),rm('Family table',at('Family table'),0,false),rm('Reading nook',at('Reading nook'),0,false),
+   rm('Sound room',at('Sound room'),0),rm('My room',at('My room'),0),rm('Underground garden',at('Underground garden'),0),rm('Rain room',at('Rain room'),0,false),rm('Data room',at('Data room'),0,false),
+   rm('Vault',at('The vault'),0),rm('Cool cellar',at('Cool cellar'),0),rm('Family archive',at('Family archive'),0,false),rm('Family wing',at('Family wing'),0),rm('Hidden way out',at('Hidden way out'),0,false),
+   rm('Rim cabin',[0,(G.ZH1+G.ZB)/2],1,false),rm('Heimweg bay',at('Heimweg, in'),1)].filter(Boolean)}}};
+
 /* ---------- labels ---------- */
 let LB=[];
 function labels(){const bx=$('labs'),list=V.labels&&!document.body.classList.contains('present')?G.labs:[];bx.innerHTML=list.map(()=>'<div class="dl"></div>').join('');LB=list.map((l,i)=>{const el=bx.children[i];el.textContent=l[0];return{el,p:l[1]}})}

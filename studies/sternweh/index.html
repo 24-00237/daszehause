@@ -919,6 +919,13 @@ function sched(){if(!G.area)return;const g=G,P=2,R0=S.dia/2,panes=g.panes||0,pan
   ['Tonight',gcA>0?'Core '+gcA+'° up':'Core set',MON[V.month]+' at '+fmtT(V.time)+' · the Milky Way’s core is '+(gcA>0?gcA+'° above the horizon':'below the horizon')+' · '+{new:'new moon',crescent:'a crescent moon',half:'a half moon',gibbous:'a gibbous moon',full:'full moon'}[V.moon]+(V.moon!=='new'?(mu?', up':', set'):'')]];
  $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(g.area)+' under glass · Atacama'}
 
+/* ---------- floor plan (drawn by shared/studio.js; rooms from build() above) ---------- */
+window.STUDIO_3D={R,scene,plan(){const at=p=>{const l=(G.labs||[]).find(l=>l[0].startsWith(p));return l?[l[1].x,l[1].z]:null},rm=(n,p,lv,sz)=>p&&[n,p[0],p[1],lv,sz];
+ return {levels:[['Under the glass',G.F1],['A storey down',G.F2]],box:[-22,24,-18,20],
+  rooms:[rm('Sleeping chamber',at('Sleeping chamber'),0,false),rm('Open-sky bath',at('Open-sky bath'),0,false),rm('Star room',at('Star room'),0,false),rm('Guest room',at('Guest room'),0,false),
+   rm('Guest shower and WC',at('Guest shower'),0,false),rm('WC',at('Enclosed WC'),0,false),rm('Hallways',at('The hallways'),0,false),rm('Kitchen, in the court',at('Kitchen'),0,false),
+   rm('White studio',at('White studio'),1,false),rm('Plant room',at('Plant room'),1),rm('Heimweg showroom',at('Heimweg showroom'),1,false)].filter(Boolean)}}};
+
 /* ---------- labels ---------- */
 let LB=[];
 function labels(){const bx=$('labs'),list=V.labels&&!document.body.classList.contains('present')?G.labs:[];bx.innerHTML=list.map(()=>'<div class="dl"></div>').join('');LB=list.map((l,i)=>{const el=bx.children[i];el.textContent=l[0];return{el,p:l[1]}})}

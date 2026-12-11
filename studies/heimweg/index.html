@@ -369,6 +369,12 @@ function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.
  if(FL&&FL.visible){const a=FL.geometry.attributes.position.array;for(let i=1;i<a.length;i+=3){a[i]-=dt*1.2;if(a[i]<0)a[i]+=25}FL.geometry.attributes.position.needsUpdate=true}
  ctl.update();R.render(scene,cam);if(fN===3){const ld=$('load');ld.classList.add('ready');$('loadMsg').textContent='Click to enter'}}
 buildScene();buildCar();sync();chips();go('hero',true);loop();
+/* floor plan (drawn by shared/studio.js): a cabin plan, cut through the seats. Places from heimweg() above */
+window.STUDIO_3D={R,scene,plan(){if(!car)return null;car.g.updateMatrixWorld(true);const w=(x,y,z)=>car.up.localToWorld(V3(x,y,z)),f=w(0,.98,0).y,P=(n,x,z,sz)=>{const p=w(x,.98,z);return [n,p.x,p.z,0,sz]},
+  c=[w(-3,0,-2),w(3.4,0,2)];
+ return {levels:[['Cabin',f,.62]],box:[Math.min(c[0].x,c[1].x),Math.max(c[0].x,c[1].x),Math.min(c[0].z,c[1].z),Math.max(c[0].z,c[1].z)],
+  note:'Cabin plan, cut 0.6 m above the cabin floor.',
+  rooms:[P('Front seats',.15,0,false),P('Back seats',-.78,0,false),P('Boot · ≈ 820 L',-1.5,0,false),P('Dash',1.06,0,false)]}}};
 }
 </script>
 <script>{/* Panel sections fold open and shut. The first starts open; what you open or close is remembered. */

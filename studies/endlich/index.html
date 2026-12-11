@@ -1123,6 +1123,14 @@ function sched(){const g=G;if(!g.rooms)return;const sp=g.span,ringA=sp/2*(g.rD*g
   ['Tonight','Sunset '+fmtT(ss),MON[V.month]+' at '+fmtT(V.time)+' · '+{new:'new moon',crescent:'a crescent moon',half:'a half moon',gibbous:'a gibbous moon',full:'full moon'}[V.moon]+' · '+{clear:'clear',fog:'fog off the salt lakes',wind:'the north-west wind',snow:'snow'}[V.weather]]];
  $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(ringA+hallA+hzA+bgA)+' inside · Seewinkel, 47.8° N'}
 
+/* ---------- floor plan (drawn by shared/studio.js; rooms from build() above) ---------- */
+window.STUDIO_3D={R,scene,plan(){const L=G.labs||[],at=p=>{const l=L.find(l=>l[0].startsWith(p));return l?[l[1].x,l[1].z]:null},all=p=>L.filter(l=>l[0].startsWith(p)).map(l=>[l[1].x,l[1].z]),rm=(n,p,lv,sz)=>p&&[n,p[0],p[1],lv,sz],r=G.rO+4;
+ return {levels:[['Court floor',G.F0],['Suites',G.UF,1.2,null,[-26,16,-36,36]],['Underground chamber',G.B1F,1.2,null,[-26,16,-24,30]]],box:[-r,r,-r,r],reach:30,
+  rooms:[rm('Kitchen and family table',at('Kitchen'),0,false),rm('Archive hall',at('Archive hall'),0,false),rm('Library',at('Library'),0,false),rm('Guest rooms',at('Guest rooms'),0,false),rm('Denkraum studio',at('Denkraum, the studio'),0,false),
+   rm('Batteries and plant',at('Batteries'),0,false),rm('Ring hallway',at('The ring hallway'),0,false),...all('Kept free').map(p=>rm('Kept free',p,0,false)),
+   rm('Generation 1',at('Generation 1’s suite'),1,false),rm('Generation 2',at('Generation 2’s suite'),1,false),rm('Generation 3',at('Generation 3’s suite'),1,false),...all('A suite kept').map(p=>rm('Kept for later',p,1,false)),
+   rm('Underground chamber',(p=>p&&[p[0]+3,p[1]])(at('The underground chamber')),2)].filter(Boolean)}}};
+
 /* ---------- labels ---------- */
 let LB=[];
 function labels(){const bx=$('labs'),list=V.labels&&!document.body.classList.contains('present')?G.labs:[];bx.innerHTML=list.map(()=>'<div class="dl"></div>').join('');LB=list.map((l,i)=>{const el=bx.children[i];el.textContent=l[0];return{el,p:l[1]}})}

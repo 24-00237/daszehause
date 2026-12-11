@@ -683,6 +683,12 @@ function sched(){const P=site0(),h=P.L*P.FF,v10=270/3.6,vz=v10*Math.pow(Math.max
  rows.push(['Lift lobby',fmtA(6.4*(S.D+2.2)),'Two lifts and the fire stair open into it; the hidden door leads on into the studio']);rows.push(['Garage',S.car?'Level B1':'Level B1','One level under the plaza, reached by a ramp from the street'+(S.car?(S.charger?' · Heimweg (115 kWh) charges at 22 kW, flat to full in about 5¼ hours':' · Heimweg parked by the lifts'):'')]);
  $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(S.W*S.D)+' · floor '+P.L}
 
+/* ---------- floor plan (drawn by shared/studio.js; rooms from build() above) ---------- */
+window.STUDIO_3D={R,scene,plan(){const at=p=>{const l=(G.labs||[]).find(l=>l[0].startsWith(p));return l?[l[1].x,l[1].z]:null},rm=(n,p,sz)=>p&&[n,p[0],p[1],0,sz];
+ return {levels:[['Studio floor',0,1.2,[0,0]]],
+  rooms:[rm('Model bench',at('Model bench'),false),rm('Meeting table',at('Meeting table'),false),rm('Lounge',at('Lounge'),false),rm('Reading nook',at('Reading nook'),false),rm('Nap corner',at('Nap corner'),false),
+   rm('Vault room',at('Vault room')),rm('Lift lobby',at('Lift lobby')),rm('Fire stair',at('Fire stair'),false)].filter(Boolean)}}};
+
 /* ---------- labels ---------- */
 let LB=[];
 function labels(){const bx=$('labs'),list=V.labels&&!document.body.classList.contains('present')?G.labs:[];bx.innerHTML=list.map(()=>'<div class="dl"></div>').join('');LB=list.map((l,i)=>{const el=bx.children[i];el.textContent=l[0];return{el,p:l[1]}})}

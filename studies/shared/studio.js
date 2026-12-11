@@ -1,13 +1,14 @@
 /* Design Studies: shared tools for every study page.
    Load it in <head>, before the page's own scripts:
      <script src="../shared/studio.js" data-study="zuhause"></script>
-   It adds three chips after "Save image" in the page's Show menu:
+   It adds chips after "Save image" in the page's Show menu:
    - Share this setup: copies a link that carries the page's saved design (S) and scene (V).
      Opening that link puts that setup in place and keeps the visitor's own to go back to.
    - Revisions: a timeline of the study's past versions, loaded straight from this repo's
      git history (raw.githubusercontent.com) into a live, sealed-off frame.
-   It also adds "Design notes": a short "Why it's built this way" panel from WHY below.
-   A new study: add it to REG below (its localStorage keys, title, revisions), its notes to WHY, and add the tag. */
+   It also adds "Design notes": a short "Why it's built this way" panel from WHY below,
+   and "Floor plan": a top-down plan cut from the page's own 3D scene (see Floor plan below for the page's hook).
+   A new study: add it to REG below (its localStorage keys, title, revisions), its notes to WHY, its STUDIO_3D hook, and add the tag. */
 (function(){
 'use strict';
 if(window.__studioRev)return; // inside a revision frame: stay out of the way
@@ -50,7 +51,7 @@ const REG={
   ['4e546439113ee2b0d1f6df4b992bb814a2e0ab64','sternweh/','28 Nov 2026','First critique: structure, heat, floods, circulation, light and views.'],
   ['0091cdaf87a42fc2f2b3cea55d37e29ff216c5e6','sternweh/','28 Nov 2026','Second critique: glass sizes, heat, light locks, the arrival and water.'],
   ['bacd6aafa1de728ebc3ce75245c2b8e32e0eeb44','sternweh/','28 Nov 2026','Third critique: a lighter lens, a clean sky, doors, fire and floods.']]},
- durchfahrt:{t:'Durchfahrt',s:'durchfahrtS',v:'durchfahrtV',now:'Installs as a home-screen app.',rev:[
+ durchfahrt:{t:'Durchfahrt',plan:false,s:'durchfahrtS',v:'durchfahrtV',now:'Installs as a home-screen app.',rev:[
   ['01a8167e8730fd676d24b05e7f5c6006a41e03ac','durchfahrt/','28 Nov 2026','First drawing: the network map, the journey timer, the 3D train and the typhoon story run.'],
   ['c5572c3f1e34fa08344fb01d183793eadd331bb0','durchfahrt/','28 Nov 2026','First critique: water-only crossings, slip order, the cab, the pods, a sectioned station and sound.'],
   ['17fb003fbd42898f89d0de72c891ec5d8c9b2e4d','durchfahrt/','28 Nov 2026','Second critique: a route true to the land, timer changes, orange stripes and the story express.'],
@@ -135,7 +136,30 @@ html.stu-full .stu-fs{opacity:.55;right:env(safe-area-inset-right,0px)}html.stu-
 .stu-why dt{font:700 11.5px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:0 0 3px}
 .stu-why dd{margin:0;font-size:14px;line-height:1.5;color:var(--ink,#221d18)}
 .stu-why-more{margin:14px 0 0}
-@media (max-width:600px){.stu-why{left:0;right:0;top:auto;bottom:0;width:auto;max-height:72vh;max-height:72dvh;border-radius:12px 12px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.stu-why header{padding:12px 12px 10px 16px}.stu-why-body{padding:12px 16px 16px}}`;
+@media (max-width:600px){.stu-why{left:0;right:0;top:auto;bottom:0;width:auto;max-height:72vh;max-height:72dvh;border-radius:12px 12px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.stu-why header{padding:12px 12px 10px 16px}.stu-why-body{padding:12px 16px 16px}}
+.stu-plan{position:absolute;inset:0;z-index:8;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;color:#221d18;font:500 13px/1.3 Archivo,system-ui,sans-serif}
+.stu-plan:active{cursor:grabbing}
+html.stu-plan-on #stage>:not(canvas,.stu-plan,.stu-fs){display:none!important}
+.stu-plan-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stu-plan-svg line{stroke:#221d18;stroke-width:1.6;stroke-linecap:round}.stu-plan-svg line.gl{stroke:#5f8fa8;stroke-width:2.2}
+.stu-plan-svg polygon{fill:none;stroke:#b5742a;stroke-width:1;stroke-dasharray:4 3;opacity:.75}
+.stu-plan-labs{position:absolute;inset:0;pointer-events:none}
+.stu-plan-room{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;padding:2px 6px;border-radius:4px;background:rgba(247,243,236,.86)}
+.stu-plan-room b{display:block;font:700 12.5px/1.2 Archivo,system-ui,sans-serif;letter-spacing:.02em}
+.stu-plan-room span{display:block;font:500 11px/1.25 Archivo,system-ui,sans-serif;color:#6d6457;font-variant-numeric:tabular-nums}
+.stu-plan-room.sm span{display:none}
+.stu-plan-top{position:absolute;left:12px;top:12px;right:130px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;pointer-events:none}
+.stu-plan-tt{padding:6px 10px;border-radius:6px;background:rgba(247,243,236,.92);border:1px solid #cbbfac}
+.stu-plan-tt b{font:700 14px/1.2 Archivo,system-ui,sans-serif;font-stretch:115%;margin-right:8px}.stu-plan-tt span{color:#6d6457}
+.stu-plan-lv{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.stu-plan .stu-b{background:rgba(247,243,236,.95);border-color:#cbbfac;color:#221d18}
+.stu-plan .stu-b.pri{background:#221d18;color:#f7f3ec;border-color:#221d18}
+.stu-plan-x{position:absolute;right:12px;top:12px}
+.stu-plan-foot{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+.stu-plan-scale{padding:6px 10px;border-radius:6px;background:rgba(247,243,236,.92);font:600 11.5px Archivo,system-ui,sans-serif}
+.stu-plan-scale i{display:block;height:6px;border:1.5px solid #221d18;border-top:0;margin-bottom:3px}
+.stu-plan-foot p{margin:0;max-width:340px;padding:6px 10px;border-radius:6px;background:rgba(247,243,236,.92);color:#6d6457;font-size:12px;text-align:right}
+@media (max-width:600px){.stu-plan-top{right:12px;top:56px}.stu-plan-x{top:10px}.stu-plan-foot p{display:none}.stu-plan-room b{font-size:11.5px}.stu-plan-room span{font-size:10.5px}}`;
 function whenReady(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f,{once:true}):f()}
 whenReady(()=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)});
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
@@ -168,7 +192,7 @@ async function source(r){if(cache.has(r[0]))return cache.get(r[0]);
  let h=await res.text();const head=`<base href="${SITE}${r[1].replace(/^studies\//,'')}" target="_top">`+shim;
  h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+head):head+h;cache.set(r[0],h);return h}
 function revisions(){
- closeNotes();if(sheet){sheet.remove();sheet=null}
+ closeNotes();closePlan();if(sheet){sheet.remove();sheet=null}
  const stops=R.rev.concat([null]),n=stops.length,L=i=>i===n-1?'Now':String.fromCharCode(65+i);
  sheet=el('div','stu-rev',`<header><div><h2>Revisions · ${esc(R.t)}</h2><p>Every version on GitHub, rebuilt from the repository's history. Each one is live: orbit it, open its menus, try its options.</p></div><button class="stu-b" type="button" data-stx="close">Close</button></header>
 <div class="stu-stage"><iframe title="Past revision" sandbox="allow-scripts allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe><div class="stu-msg"></div></div>
@@ -298,6 +322,162 @@ function addFs(){const st=D.getElementById('stage');if(!st||(fsBtn&&st.contains(
  st.appendChild(fsBtn)}
 whenReady(addFs);
 
+/* ---------- Floor plan: the 3D view seen from straight above, cut through one level ----------
+   A page offers it by setting window.STUDIO_3D = {R, scene, plan()} once its scene exists:
+     plan() -> {levels:[[name, floor y, cut height above the floor (default 1.2), [x,z] inside the outer walls to measure the whole level, [x0,x1,z0,z1] to frame this level]…], level: index to open on,
+               box:[x0,x1,z0,z1] (what the plan frames), rooms:[[name, x, z, level, size?]…], up: 'z-'|'z+'|'x-'|'x+' (plan's top), reach? (farthest wall a room looks for, default 16 m), note?}
+   Rooms come from the study's own code. A room's size is measured on the model itself: wall to wall at the cut height,
+   counting only things that rise from the floor to above the cut (walls, glass, tall joinery), never furniture.
+   size: false leaves a room unmeasured (an open zone in a larger room); [w,d] gives sizes the study already states.
+   While the plan is open the page's own drawing pauses (R.render is held), so it costs nothing to keep the 3D scene behind it. */
+let plan=null;
+const P_PAPER='#f7f3ec',P_INK='#221d18',P_MUTE='#6d6457';
+function planOK(){const h=window.STUDIO_3D;return !!(h&&h.R&&h.scene&&typeof h.plan==='function'&&window.THREE)}
+/* Two passes: the tops of things in light tones by height (front faces), then the solids the cut opens up in ink
+   (their back faces, pulled a little toward the eye so a wall's underside wins over the floor slab it stands on). */
+function planMat(back){const T=THREE,m=new T.MeshBasicMaterial({side:back?T.BackSide:T.FrontSide,fog:false,toneMapped:false});
+ if(back){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-12}
+ m.userData.u={uF:{value:0},uC:{value:1.2}};
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,m.userData.u);
+  sh.vertexShader='varying float vWY;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vec4 stuW=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\n stuW=instanceMatrix*stuW;\n#endif\n vWY=(modelMatrix*stuW).y;');
+  sh.fragmentShader='varying float vWY;uniform float uF;uniform float uC;\n'+sh.fragmentShader.replace('#include <dithering_fragment>',back?
+   `#include <dithering_fragment>
+   gl_FragColor=vec4(.133,.114,.094,1.);`:
+   `#include <dithering_fragment>
+   vec3 paper=vec3(.969,.953,.925),hi=vec3(.70,.67,.62),lo=vec3(.80,.82,.83);
+   float up=clamp((vWY-uF)/max(.3,uC-uF),0.,1.),dn=clamp((uF-.05-vWY)/4.,0.,1.);
+   vec3 c=vWY<uF-.05?mix(vec3(.90,.90,.89),lo,dn):mix(paper,hi,pow(up,.8));
+   gl_FragColor=vec4(c,1.);`)};
+ m.customProgramCacheKey=()=>'stuPlan'+(back?'B':'F');return m}
+/* what never belongs in a plan: sky domes, stars, glows, haze, lines and sprites */
+function hideForPlan(scene){const off=[],T=THREE;
+ scene.traverse(o=>{if(!o.visible)return;let h=o.isPoints||o.isLine||o.isSprite;
+  if(!h&&o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material],m=ms[0]||{};
+   if(m.side===T.BackSide||m.blending===T.AdditiveBlending||(m.transparent&&m.opacity<.05))h=true;
+   else if(m.transparent&&(m.depthWrite===false||m.opacity<.6))h=!pane(o)}
+  if(h){o.visible=false;off.push(o)}
+  /* three r128 reuses one program for every instanced mesh under an override material, colour or not,
+     so lend the uncoloured ones a plain white colour while the plan draws */
+  else if(o.isInstancedMesh&&!o.instanceColor){let c=lent.get(o);if(!c||c.count<o.count){c=new T.InstancedBufferAttribute(new Float32Array(o.count*3).fill(1),3);lent.set(o,c)}o.instanceColor=c;off.push({lent:o})}});
+ return off}
+const lent=new WeakMap(),pbb=new WeakMap();
+/* see-through things stay in the plan only as panes of glass (thin and upright); haze, beams and water films go */
+function pane(o){if(o.isInstancedMesh||!o.geometry)return false;let r=pbb.get(o.geometry);
+ if(r===undefined){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();r=o.geometry.boundingBox;pbb.set(o.geometry,r)}
+ const b=r.clone().applyMatrix4(o.matrixWorld),x=b.max.x-b.min.x,y=b.max.y-b.min.y,z=b.max.z-b.min.z;
+ return y>.4&&Math.min(x,z)<.2}
+const unhide=off=>off.forEach(o=>{if(o.lent)o.lent.instanceColor=null;else o.visible=true});
+/* Walls for measuring: meshes that stand on the floor and rise past the cut. */
+function wallsFor(scene,y0,y1){const T=THREE,out=[],bb=new T.Box3();
+ scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.visible||!o.geometry)return;let v=true;for(let p=o.parent;p;p=p.parent)if(!p.visible){v=false;break}if(!v)return;
+  const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.side===T.BackSide||m.blending===T.AdditiveBlending||(m.transparent&&(m.depthWrite===false||m.opacity<.6)&&!pane(o)))return;
+  if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+  if(bb.min.y<=y0+.45&&bb.max.y>=y1+.15&&bb.max.y-bb.min.y<60)out.push(o)});
+ return out}
+/* glass and thin sheets vanish from a plan drawn from above (glass is left out of the render, a sheet is seen edge-on),
+   so the plan slices them at the cut and draws the cut as lines; measuring treats those lines as walls */
+function sheetsFor(scene,c){const T=THREE,out=[],bb=new T.Box3(),A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3();
+ scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.visible||!o.geometry)return;for(let p=o.parent;p;p=p.parent)if(!p.visible)return;
+  const g=o.geometry,pa=g.attributes&&g.attributes.position;if(!pa)return;
+  const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.blending===T.AdditiveBlending||m.side===T.BackSide)return;
+  const glass=m.transparent&&m.opacity>=.05&&m.depthWrite!==false;if(!glass&&pa.count>64)return;
+  if(!g.boundingBox)g.computeBoundingBox();bb.copy(g.boundingBox).applyMatrix4(o.matrixWorld);
+  if(!(bb.min.y<c-.02&&bb.max.y>c+.02&&bb.max.y-bb.min.y<60))return;
+  if(!glass){const sx=bb.max.x-bb.min.x,sz=bb.max.z-bb.min.z;if(Math.min(sx,sz)>.12&&!(pa.count<=6))return}
+  const ix=g.index,n=ix?ix.count:pa.count;if(n>60000)return;const mw=o.matrixWorld,get=(k,v)=>v.fromBufferAttribute(pa,ix?ix.getX(k):k).applyMatrix4(mw);
+  for(let k=0;k+2<n;k+=3){get(k,A);get(k+1,B);get(k+2,C);const q=[];
+   for(const [u,v] of [[A,B],[B,C],[C,A]]){const du=u.y-c,dv=v.y-c;if((du<0)!==(dv<0)){const t=du/(du-dv);q.push([u.x+(v.x-u.x)*t,u.z+(v.z-u.z)*t])}}
+   if(q.length===2&&Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])>.02)out.push({a:q[0],b:q[1],glass})}});
+ return out}
+function hitSheet(sh,x,z,a,b,far){let best=null;
+ for(const s of sh){const ex=s.b[0]-s.a[0],ez=s.b[1]-s.a[1],den=a*ez-b*ex;if(Math.abs(den)<1e-9)continue;
+  const t=((s.a[0]-x)*ez-(s.a[1]-z)*ex)/den,u=((s.a[0]-x)*b-(s.a[1]-z)*a)/den;
+  if(t>.03&&t<=far&&u>=0&&u<=1&&(best==null||t<best))best=t}
+ return best}
+function measure(walls,x,y,z,far,sh){const T=THREE,rc=new T.Raycaster(),d=[[1,0],[-1,0],[0,1],[0,-1]],r=[];rc.far=far||16;
+ for(const [a,b] of d){rc.set(new T.Vector3(x,y,z),new T.Vector3(a,0,b));
+  const h=rc.intersectObjects(walls,false).find(i=>i.distance>.03),k=sh?hitSheet(sh,x,z,a,b,rc.far):null;r.push(h&&k!=null?Math.min(h.distance,k):h?h.distance:k)}
+ return r} // [+x,-x,+z,-z]
+const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p};
+const fmtM=v=>(v<10?v.toFixed(1):Math.round(v)).toString().replace(/\.0$/,'');
+
+function openPlan(){
+ if(plan)return closePlan();
+ if(!planOK()){toast('The floor plan appears once the 3D view has loaded.');return}
+ closeNotes();
+ const H3=window.STUDIO_3D,T=THREE,R3=H3.R,scene=H3.scene,st=D.getElementById('stage')||R3.domElement.parentNode;
+ let cfg;try{cfg=H3.plan()}catch(e){cfg=null}
+ if(!cfg||!cfg.levels||!cfg.levels.length){toast('This study has no floor plan yet.');return}
+ const levels=cfg.levels,rooms=(cfg.rooms||[]).filter(r=>r&&isFinite(r[1])&&isFinite(r[2]));
+ const box=cfg.box||(rooms.length?rooms.reduce((b,r)=>[Math.min(b[0],r[1]-5),Math.max(b[1],r[1]+5),Math.min(b[2],r[2]-5),Math.max(b[3],r[2]+5)],[1e9,-1e9,1e9,-1e9]):[-20,20,-20,20]),upd=cfg.up||'z-';
+ /* plan axes: screen right = (ax,az) in the world, screen up = (bx,bz) */
+ const AX={'z-':[[1,0],[0,-1]],'z+':[[-1,0],[0,1]],'x-':[[0,1],[-1,0]],'x+':[[0,-1],[1,0]]}[upd]||[[1,0],[0,-1]];
+ const cam=new T.OrthographicCamera(-1,1,1,-1,.1,4000);cam.up.set(AX[1][0],0,AX[1][1]);
+ const mat=planMat(false),matB=planMat(true),orig=R3.render;let hold=true,lv=Math.max(0,Math.min(levels.length-1,cfg.level|0)),cx=(box[0]+box[1])/2,cz=(box[2]+box[3])/2,span=0,raf=0;
+ R3.render=function(){if(hold)return;return orig.apply(this,arguments)};
+ const w0=el('div','stu-plan');w0.innerHTML=`<svg class="stu-plan-svg" aria-hidden="true"></svg><div class="stu-plan-labs"></div>
+<div class="stu-plan-top"><div class="stu-plan-tt"><b>Floor plan</b><span></span></div><div class="stu-plan-lv" role="group" aria-label="Level"></div></div>
+<button class="stu-b stu-plan-x" type="button">Back to 3D</button>
+<div class="stu-plan-foot"><div class="stu-plan-scale"><i></i><span></span></div><p></p></div>`;
+ w0.setAttribute('role','region');w0.setAttribute('aria-label','Floor plan of '+R.t);
+ const svg=w0.querySelector('svg'),labsEl=w0.querySelector('.stu-plan-labs'),lvEl=w0.querySelector('.stu-plan-lv'),sub=w0.querySelector('.stu-plan-tt span'),scl=w0.querySelector('.stu-plan-scale'),foot=w0.querySelector('.stu-plan-foot p');
+ levels.forEach((l,i)=>{const b=el('button','stu-b');b.type='button';b.textContent=l[0];b.onclick=()=>setLevel(i);lvEl.appendChild(b)});
+ if(levels.length<2)lvEl.style.display='none';
+ foot.textContent=cfg.note||'Cut 1.2 m above each floor. Sizes are measured inside, wall to wall.';
+ st.appendChild(w0);H.classList.add('stu-plan-on');
+ let measured=[],curBox=box,sheets=[];
+ function setLevel(i){if(levels[i][4]||levels[lv][4]){const b=levels[i][4]||box;cx=(b[0]+b[1])/2;cz=(b[2]+b[3])/2;span=0;curBox=b}lv=i;[...lvEl.children].forEach((b,j)=>{b.classList.toggle('pri',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});
+  const L=levels[i],f=L[1],c=f+(L[2]||1.2),walls=wallsFor(scene,f,c),hy=f+Math.min(1.1,(c-f)*.9);sheets=sheetsFor(scene,hy);sub.textContent=L[0];
+  if(L[3]){const m=measure(walls,L[3][0],hy,L[3][1],cfg.reach*2||40,sheets);if(m.every(v=>v!=null)){const a=m[0]+m[1],b=m[2]+m[3];sub.textContent+=` · ${fmtM(a)} × ${fmtM(b)} m inside · ${Math.round(a*b)} m²`}}
+  measured=rooms.filter(r=>(r[3]|0)===i).map(r=>{let s=null,rect=null;
+   if(Array.isArray(r[4]))s=r[4];else if(r[4]!==false){const m=measure(walls,r[1],hy,r[2],cfg.reach,sheets);
+    if(m.every(v=>v!=null)){rect=[r[1]-m[1],r[1]+m[0],r[2]-m[3],r[2]+m[2]];s=[m[0]+m[1],m[2]+m[3]]}}
+   return {n:r[0],x:r[1],z:r[2],s,rect}});
+  labsEl.innerHTML=measured.map(m=>`<div class="stu-plan-room"><b>${esc(m.n)}</b>${m.s?`<span>${fmtM(m.s[0])} × ${fmtM(m.s[1])} m · ${Math.round(m.s[0]*m.s[1])} m²</span>`:''}</div>`).join('');
+  draw()}
+ function frame(){const w=st.clientWidth||1,h=st.clientHeight||1,a=w/h;
+  if(!span){const B=curBox,bw=Math.abs(AX[0][0]?B[1]-B[0]:B[3]-B[2]),bh=Math.abs(AX[1][0]?B[1]-B[0]:B[3]-B[2]);span=Math.max(bh,bw/a)*1.08}
+  const hh=span/2,hw=hh*a;cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;cam.position.set(cx,400,cz);cam.lookAt(cx,0,cz);cam.updateProjectionMatrix();cam.updateMatrixWorld();return [w,h]}
+ const toScr=(x,z,w,h)=>{const dx=x-cx,dz=z-cz,u=dx*AX[0][0]+dz*AX[0][1],v=dx*AX[1][0]+dz*AX[1][1];return [w/2+u/(cam.right-cam.left)*w,h/2-v/(cam.top-cam.bottom)*h]};
+ function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!plan)return;const [w,h]=frame(),L=levels[lv],f=L[1],c=f+(L[2]||1.2);
+  for(const q of [mat,matB]){q.userData.u.uF.value=f;q.userData.u.uC.value=c}
+  const planes=[new T.Plane(new T.Vector3(0,-1,0),c)];
+  const sv={cp:R3.clippingPlanes,bg:scene.background,fog:scene.fog,ov:scene.overrideMaterial,au:R3.shadowMap.autoUpdate,ac:R3.autoClear,tm:R3.toneMapping,rt:R3.getRenderTarget(),sc:R3.getScissorTest(),cc:R3.getClearColor(new T.Color()),ca:R3.getClearAlpha()};
+  const off=hideForPlan(scene);
+  try{R3.clippingPlanes=planes;scene.background=null;scene.fog=null;scene.overrideMaterial=mat;R3.shadowMap.autoUpdate=false;R3.autoClear=true;R3.toneMapping=T.NoToneMapping;
+   R3.setRenderTarget(null);R3.setScissorTest(false);const sz=R3.getSize(new T.Vector2());R3.setViewport(0,0,sz.x,sz.y);R3.setClearColor(P_PAPER,1);
+   hold=false;R3.render(scene,cam);R3.autoClear=false;scene.overrideMaterial=matB;R3.render(scene,cam)}
+  catch(e){console.warn('floor plan',e)}
+  finally{hold=true;unhide(off);R3.clippingPlanes=sv.cp;scene.background=sv.bg;scene.fog=sv.fog;scene.overrideMaterial=sv.ov;R3.shadowMap.autoUpdate=sv.au;R3.autoClear=sv.ac;R3.toneMapping=sv.tm;R3.setRenderTarget(sv.rt);R3.setScissorTest(sv.sc);R3.setClearColor(sv.cc,sv.ca)}
+  /* labels, room outlines and the scale bar */
+  const ppm=w/(cam.right-cam.left);
+  const put=[];[...labsEl.children].forEach((d,i)=>{const m=measured[i],p=toScr(m.x,m.z,w,h);d.classList.toggle('sm',ppm<14);
+   /* nudge a label down past any label it would cover */
+   const lw=d.offsetWidth,lh=d.offsetHeight;let y=p[1];for(let k=0;k<6;k++){const hit=put.find(q=>Math.abs(q[0]-p[0])<(q[2]+lw)/2&&Math.abs(q[1]-y)<(q[3]+lh)/2);if(!hit)break;y=hit[1]+(hit[3]+lh)/2+1}
+   put.push([p[0],y,lw,lh]);d.style.transform=`translate(${p[0].toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`});
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.innerHTML=sheets.map(q=>{const p=toScr(q.a[0],q.a[1],w,h),r=toScr(q.b[0],q.b[1],w,h);return `<line class="${q.glass?'gl':''}" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${r[0].toFixed(1)}" y2="${r[1].toFixed(1)}"/>`}).join('')+measured.filter(m=>m.rect).map(m=>{const r=m.rect,ps=[[r[0],r[2]],[r[1],r[2]],[r[1],r[3]],[r[0],r[3]]].map(q=>toScr(q[0],q[1],w,h));return `<polygon points="${ps.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}"/>`}).join('');
+  const m1=nice(110/ppm);scl.querySelector('i').style.width=(m1*ppm).toFixed(1)+'px';scl.querySelector('span').textContent=m1+' m'})}
+ /* pan and zoom: drag, wheel, pinch */
+ const pts=new Map();let pinch=0;
+ const zoom=(k,sx,sy)=>{const w=st.clientWidth,h=st.clientHeight,ns=Math.max(2,Math.min(3000,span*k));
+  if(sx!=null){const u=(sx/w-.5)*(span*w/h),v=(.5-sy/h)*span,f=1-ns/span;cx+=(u*AX[0][0]+v*AX[1][0])*f;cz+=(u*AX[0][1]+v*AX[1][1])*f}span=ns;draw()};
+ w0.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;w0.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ w0.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===2){pts.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d){const r=st.getBoundingClientRect();zoom(pinch/d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}pinch=d;return}
+  const h=st.clientHeight,k=span/h,du=-(e.clientX-p[0])*k,dv=(e.clientY-p[1])*k;cx+=du*AX[0][0]+dv*AX[1][0];cz+=du*AX[0][1]+dv*AX[1][1];pts.set(e.pointerId,[e.clientX,e.clientY]);draw()});
+ const up=e=>{pts.delete(e.pointerId);pinch=0};w0.addEventListener('pointerup',up);w0.addEventListener('pointercancel',up);
+ w0.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const r=st.getBoundingClientRect();zoom(Math.exp(e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ ['keydown','keyup','keypress','click','dblclick','mousedown','touchstart','touchmove'].forEach(ev=>w0.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ w0.querySelector('.stu-plan-x').onclick=closePlan;
+ const ro=window.ResizeObserver?new ResizeObserver(()=>draw()):null;if(ro)ro.observe(st);
+ const onR=()=>setTimeout(draw,60);addEventListener('resize',onR);
+ plan={close(){cancelAnimationFrame(raf);if(ro)ro.disconnect();removeEventListener('resize',onR);R3.render=orig;w0.remove();H.classList.remove('stu-plan-on');mat.dispose();matB.dispose();
+  dispatchEvent(new Event('resize'))}};
+ setLevel(lv);w0.querySelector('.stu-plan-x').focus({preventScroll:true})}
+function closePlan(){if(plan){const p=plan;plan=null;p.close()}}
+addEventListener('keydown',e=>{if(e.isTrusted&&e.key==='Escape'&&plan&&!sheet&&!notes){e.preventDefault();e.stopImmediatePropagation();closePlan()}},true);
+
 /* ---------- chips in the Show menu, after "Save image" (menus are rebuilt often, so keep watching) ---------- */
 function closeMenus(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}
 function addChips(){for(const b of document.querySelectorAll('button')){
@@ -305,7 +485,7 @@ function addChips(){for(const b of document.querySelectorAll('button')){
  const nx=b.nextElementSibling;if(nx&&nx.dataset.stu)continue;
  const mk=(label,fn)=>{const c=document.createElement('button');c.type='button';c.className=b.className.replace(/\bon\b/,'').trim();c.dataset.stu='1';c.textContent=label;
   c.addEventListener('click',e=>{e.preventDefault();closeMenus();fn()});return c};
- b.after(mk('Share this setup',share),mk('Revisions',revisions),mk('Design notes',why))}}
+ b.after(...[R.plan!==false&&mk('Floor plan',openPlan),mk('Share this setup',share),mk('Revisions',revisions),mk('Design notes',why)].filter(Boolean))}}
 let q=0;whenReady(()=>{addChips();new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;addChips();addFs()})}).observe(document.body,{childList:true,subtree:true})});
-window.STUDIO={share,revisions,why,fullscreen:on=>on===undefined?(full?leave():enter()):on?enter():leave()};
+window.STUDIO={share,revisions,why,plan:openPlan,fullscreen:on=>on===undefined?(full?leave():enter()):on?enter():leave()};
 })();

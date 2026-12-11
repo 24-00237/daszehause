@@ -827,6 +827,16 @@ const ro=new ResizeObserver(()=>{size();if(ctl&&V.view!=='walk')setView(V.view)}
 (function loop(){if(ctl)ctl.update();const tt=performance.now()/1000,n=STOPS.length-1;
  for(const c of CAB){let u=(tt*.22+c.ph)%(2*n);if(u>n)u=2*n-u;const k=Math.min(n-1,Math.floor(u)),f=u-k,e=f<.3?0:f>.7?1:(f-.3)/.4,s2=e*e*(3-2*e);c.g.position.y=STOPS[k]+(STOPS[k+1]-STOPS[k])*s2}{const t=performance.now(),dt=Math.min(.05,(t-(window._lt||t))/1000);window._lt=t;rainStep(dt);lapseStep(dt);shutStep(dt)}walkStep();renderAll();labels();requestAnimationFrame(loop)})();
 V.compare=false;V.rain=false;if(!V.shut)V.shut={g:false,u:false,b:false};size();syncUI();build();setView(V.view);
+/* floor plan (drawn by shared/studio.js): levels and rooms from the room tags build() puts in dims */
+window.STUDIO_3D={R,scene,plan(){const T=dims.filter(d=>d.tag&&d.mid),at=p=>{const d=T.find(d=>d.txt===p)||T.find(d=>d.txt.startsWith(p));return d?[d.mid.x,d.mid.z,d.mid.y]:null},
+  rm=(n,p,lv,sz)=>p&&[n,p[0],p[1],lv,sz],eh=at('The empty hall'),b1=at('Bedroom 1'),lv=[['Pavilion',EXT.ph,1.2,at('Dining')]];
+ if(eh)lv.push(['Upper hall',eh[2]-2.2]);if(b1)lv.push(['Bedrooms',b1[2]-1.6]);const u=eh?1:-1,q=lv.length-1;lv.push(['Cistern',EXT.fl,1.2,[EXT.wx,EXT.cz0]]);
+ return {levels:lv,box:[EXT.cx-EXT.w/2,EXT.cx+EXT.w/2,EXT.cz-EXT.d/2,EXT.cz+EXT.d/2],note:V.interiors?undefined:'Turn on Interiors to see the rooms. Cut 1.2 m above each floor.',
+  rooms:[rm('Living',at('Living'),0,false),rm('Dining',at('Dining'),0,false),rm('Kitchen',at('Kitchen'),0,false),rm('Entry hall',at('Entry hall'),0,false),rm('Powder room',at('Powder room'),0,false),rm('Utility',at('Utility'),0,false),
+   rm('Tea house',at('Tea house'),0),rm('Rain room',at('Rain room'),0,false),rm('Staff quarters',at('Staff quarters'),0,false),rm('Laundry yard',at('Laundry'),0,false),rm('Engawa',at('Engawa'),0,false),
+   ...(u>0?[rm('The empty hall',at('The empty hall'),u,false),rm('Restroom',at('Restroom'),u)]:[]),
+   ...(b1?[rm('Bedroom 1',b1,q,false),rm('Bedroom 2',at('Bedroom 2'),q,false),rm('Master suite',at('Master suite'),q,false),rm('Master bath',at('Master bath'),q,false)]:[])].filter(Boolean)}}};
+
 }
 </script>
 <script>{const tc=document.getElementById('titlecard'),go=()=>{tc.classList.add('gone');setTimeout(()=>tc.style.display='none',950)};tc.addEventListener('click',go);tc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});if(!window.THREE)tc.querySelector('.enter').textContent='The 3D engine couldn’t load. Check your connection and refresh.'}</script>

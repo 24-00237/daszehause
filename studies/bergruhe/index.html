@@ -604,6 +604,12 @@ function sched(){const A=G.areas,liv=A.main+A.upper+A.lower+A.glass,sk=.4*(1+(S.
  if(S.garage)rows.push(['Garage',fmtA(A.garage),'Side entry from the east, in the middle of the lower level behind the hearth base · door 2.7 × 2.3 m']);if(S.cistern)rows.push(['Snowmelt cistern','≈ '+Math.round((S.W/2-.5)*4.15*1.5)+' m³','Roof meltwater, filtered · seen through a glass floor in the storage room']);if(S.lift&&S.garage)rows.push(['Glass lift','≈ 17 m run','From a station at the road down to the garage apron']);if(S.sauna||S.tub)rows.push(['Wellness',[S.sauna?'Sauna':'',S.tub?'Hot tub':''].filter(Boolean).join(' + '),S.tub?'Tub about 1,400 L, 5–6 people':'']);
  $('sched').innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</td><td class="n">${r[1]}</td></tr>`).join('');$('tbSize').textContent='≈ '+fmtA(liv)+' · '+fmtAlt(S.alt)}
 
+/* ---------- floor plan (drawn by shared/studio.js; rooms and levels from build() above) ---------- */
+window.STUDIO_3D={R,scene,plan(){const W=S.W,D=S.D,at=(p,dx=0,dz=0)=>{const l=(G.labs||[]).find(l=>l[0].startsWith(p));return l?[l[1].x+dx,l[1].z+dz]:null},rm=(n,p,lv,sz)=>p&&[n,p[0],p[1],lv,sz];
+ return {levels:[['Lower level',-3],['Main floor',0,1.2,[0,D/2-2]],['Upper floor',3]],level:1,box:[-W/2-3,W/2+(S.cant?S.CL:0)+3,-D/2-3,D/2+(S.deck?5:3)],
+  rooms:[rm('Sauna',at('Sauna'),0),rm('Snug',at('Snug'),0,false),rm('Garage',S.garage&&[(-2.3+W/2-.28)/2,-2.1],0),rm('Wine wall',at('Wine wall'),0,false),
+   rm('Kitchen',at('Dark oak kitchen'),1,false),rm('Stone bath',at('Stone bathtub'),1,false),rm('Living',[0,D/2-2],1,false),
+   rm('Open loft',at('Upper floor'),2,false)].filter(Boolean)}}};
 /* ---------- labels ---------- */
 let LB=[];
 function labels(){const bx=$('labs'),list=V.labels&&!document.body.classList.contains('present')?G.labs:[];bx.innerHTML=list.map(()=>'<div class="dl"></div>').join('');LB=list.map((l,i)=>{const el=bx.children[i];el.textContent=l[0];return{el,p:l[1]}})}

@@ -88,10 +88,11 @@ The Design Studies page introduces the eight Design Studies (the places: das Zuh
 
 The site lives at https://parrocho.org/, a short home page with the name and a way into Design Studies. The old addresses (https://24-00237.github.io/daszehause/ and the study folders at the root) forward to the new ones, shared setups included.
 
-## Sharing a setup, revisions, design notes and full screen
+## Floor plans, sharing a setup, revisions, design notes and full screen
 
-Every study and model has three more entries under **Show**:
+Every study and model has more entries under **Show**:
 
+- **Floor plan** flips the 3D view to a clean top-down plan of the model as it stands, cut 1.2 m above the floor, with room names and, where a room is closed by walls or glass, its size measured inside, wall to wall. Buttons step through the levels; drag to pan, scroll or pinch to zoom, and Back to 3D (or Escape) returns. Fernweh's are deck plans and Heimweg's a cabin plan. Durchfahrt has none: its view is a route map and a moving train.
 - **Share this setup** copies a link that carries your design and scene choices. Whoever opens it sees the study exactly as you had it, and a small bar lets them keep it or go back to their own setup.
 - **Revisions** steps through the study's past versions, rebuilt live from this repository's history: das Zuhause from its first version on GitHub (24 Nov 2026, with the first two idea batches already in) to now, Fernweh through its base redesign and idea batches, and so on. Versions from before the repository began are not in it.
 - **Design notes** opens a short panel, *Why it's built this way*, on the thinking behind the study: its site, structure, materials, light and how it copes with weather, water and power. It sits beside the view on a computer and slides up from the bottom on a phone, and links on to the Revisions.
