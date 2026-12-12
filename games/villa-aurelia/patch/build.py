@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the Villa Aurelia test page (night lighting + spoken guide) from the live game.
 
-  python3 games/villa-aurelia/test/build.py          # writes games/villa-aurelia/test/index.html
-  python3 games/villa-aurelia/test/build.py --live   # patches games/villa-aurelia/index.html itself (the swap)
+  python3 games/villa-aurelia/patch/build.py --live   # adds night + spoken guide to games/villa-aurelia/index.html
+  python3 games/villa-aurelia/patch/build.py          # or writes an unlinked trial at games/villa-aurelia/test/index.html
 
 The live game file is Andre's own build. Night lighting can only live inside the game's lighting code and
 shaders, so it is a short list of marked text replacements below; each must match exactly once, or the script
@@ -130,7 +130,8 @@ def main():
     if out.count("</body>") != 1:
         sys.exit("expected one </body>")
     out = out.replace("</body>", guide + "\n</body>")
-    target = GAME if live else HERE / "index.html"
+    target = GAME if live else HERE.parent / "test" / "index.html"
+    target.parent.mkdir(exist_ok=True)
     target.write_text(out, encoding="utf-8")
     print("wrote", target.relative_to(HERE.parent.parent.parent), len(out), "bytes")
 
