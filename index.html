@@ -6,7 +6,7 @@
 <title>Andre Parrocho</title>
 <link rel="icon" type="image/png" sizes="192x192" href="studies/icons/icon-192.png"><link rel="apple-touch-icon" href="studies/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#24211c">
-<meta name="description" content="Andre Parrocho. Design Studies: interactive 3D studies of eight places and the models that travel between them.">
+<meta name="description" content="Andre Parrocho. Design Studies: interactive 3D studies of eight places and the models that travel between them. Villa Aurelia: a walk through a neoclassical villa by the sea.">
 <meta property="og:title" content="Andre Parrocho"><meta property="og:description" content="Design Studies: interactive 3D studies of eight places and the models that travel between them."><meta property="og:type" content="website"><meta property="og:url" content="https://parrocho.org/">
 <link rel="canonical" href="https://parrocho.org/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
    IDEA: a name cast into a board-formed concrete wall, and one deep-set opening that leads inside.
    PICTURE: a tall concrete band carrying the name, then a single sheet set into the wall: the star map of the studies.
    COLOUR and TYPE: warm board-formed concrete, charcoal ink, tropical green, one amber accent; Archivo wide and heavy, as on the studies.
-   LAYOUT: the name fills the band, left-aligned; below it one wide sheet (map beside text) that stacks below 760px. Add new work as more sheets in the same grid. */
+   LAYOUT: the name fills the band, left-aligned; below it a grid of wide sheets (drawing beside text) that stack below 760px: Design Studies, then Villa Aurelia (a game, drawn as its plan). Add new work as more sheets in the same grid; a short note can sit under a sheet. */
 :root{color-scheme:light;--ink:#1e1b17;--mute:#5e574d;--amber:#f0b44c;--green:#2f4a3a}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
@@ -32,6 +32,7 @@ h1{font-size:clamp(48px,11.5vw,150px);line-height:.9;margin:0;font-stretch:125%;
 main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(34px,5vw,64px) max(5vw,16px) 48px}
 .ghead{border-top:3px solid #24211c;padding-top:14px;margin:0 0 clamp(18px,3vw,30px)}
 .kind{font:700 12px Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0}
+.grid{display:grid;gap:clamp(26px,4vw,44px)}
 .sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);text-decoration:none;background:linear-gradient(#cec7b9,#c4bcad);padding:16px;gap:clamp(16px,3vw,40px);align-items:center;box-shadow:0 2px 0 #b2aa9b,0 22px 34px -20px rgba(0,0,0,.45);transition:transform .35s ease,box-shadow .35s ease}
 a.sheet:hover{transform:translateY(-4px);box-shadow:0 2px 0 #b2aa9b,0 30px 40px -20px rgba(0,0,0,.5)}
 a.sheet:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
@@ -45,6 +46,8 @@ h2{font-size:clamp(32px,4.4vw,56px);line-height:.95;margin:8px 0 14px;font-stret
 .go{display:inline-flex;align-items:center;gap:10px;font:700 13px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 18px;background:#24211c;color:#efe9de}
 .go i{width:8px;height:8px;background:var(--amber);box-shadow:0 0 8px var(--amber)}
 a.sheet:hover .go{background:#3a3530}
+.aside{margin:12px 2px 0;font-size:14px;color:var(--mute)}.aside a{color:var(--ink);font-weight:600;text-underline-offset:3px}.aside a:hover{color:var(--green)}
+.plan text{font:600 12px Archivo,sans-serif;fill:#24211c}.plan .n{font:700 10px Archivo,sans-serif;fill:#efe9de;text-anchor:middle}
 footer{width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13.5px;display:flex;align-items:center;gap:12px}
 @media(max-width:760px){.sheet{grid-template-columns:minmax(0,1fr)}.txt{padding:4px 6px 8px}}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}a.sheet:hover{transform:none}}
@@ -59,6 +62,7 @@ footer{width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;co
 </header>
 <main>
   <div class="ghead"><p class="kind">Work</p></div>
+  <div class="grid">
   <a class="sheet" href="studies/">
     <div class="pic">
       <svg class="map" viewBox="0 0 460 320" aria-hidden="true" focusable="false">
@@ -77,6 +81,41 @@ footer{width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;co
       <span class="go"><i></i>Open the studies</span>
     </div>
   </a>
+  <div>
+  <a class="sheet" href="games/villa-aurelia/">
+    <div class="pic">
+      <svg class="map plan" viewBox="0 0 460 320" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#5e574d" stroke-width=".9" opacity=".7"><path d="M120 14q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0"/><path d="M135 26q15-6 30 0t30 0 30 0 30 0 30 0 30 0"/></g>
+      <g fill="none" stroke="#24211c" stroke-width="1.4">
+        <rect x="150" y="42" width="160" height="30"/><path d="M156 66h148" stroke-dasharray="1.5 4" stroke-width="2.4"/>
+        <path d="M216 72v14M244 72v14"/>
+        <rect x="62" y="110" width="132" height="40"/><rect x="266" y="110" width="132" height="40"/>
+        <circle cx="230" cy="130" r="38" fill="#e4ddd0"/><circle cx="230" cy="130" r="27" stroke-width=".9"/><circle cx="230" cy="130" r="17" stroke-width=".9"/><circle cx="230" cy="130" r="6"/>
+        <rect x="92" y="172" width="92" height="30"/><rect x="276" y="172" width="92" height="30"/>
+        <path d="M216 168v8M244 168v8"/>
+        <rect x="186" y="176" width="88" height="24"/>
+        <path d="M184 206h92M182 211h96" stroke-width=".9"/>
+        <rect x="210" y="222" width="40" height="70" stroke-width="1.1"/><circle cx="230" cy="246" r="9"/><circle cx="230" cy="246" r="3.5"/>
+        <path d="M150 300V218h50M310 300V218h-50" stroke-width=".9" stroke-dasharray="4 3"/>
+      </g>
+      <g fill="#24211c"><circle cx="196" cy="194" r="2.6"/><circle cx="209.6" cy="194" r="2.6"/><circle cx="223.2" cy="194" r="2.6"/><circle cx="236.8" cy="194" r="2.6"/><circle cx="250.4" cy="194" r="2.6"/><circle cx="264" cy="194" r="2.6"/></g>
+      <path d="M200 304V258q0-12 12-12M212 246h-2M200 206v-26M230 176v-8M192 130h-50M268 130h50M230 92V72" fill="none" stroke="#f0b44c" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <g><circle cx="174" cy="262" r="8" fill="#24211c"/><text class="n" x="174" y="265.5">1</text><circle cx="382" cy="187" r="8" fill="#24211c"/><text class="n" x="382" y="190.5">2</text><circle cx="230" cy="130" r="8" fill="#24211c"/><text class="n" x="230" y="133.5">3</text><circle cx="78" cy="130" r="8" fill="#24211c"/><text class="n" x="78" y="133.5">4</text><circle cx="382" cy="130" r="8" fill="#24211c"/><text class="n" x="382" y="133.5">5</text><circle cx="320" cy="57" r="8" fill="#24211c"/><text class="n" x="320" y="60.5">6</text></g>
+      <text x="332" y="61">Sea terrace</text><text x="62" y="102">West gallery</text><text x="398" y="102" text-anchor="end">East library</text>
+      <text x="392" y="221" text-anchor="end">Ionic portico</text><text x="144" y="266" text-anchor="end">Reflecting court</text><text x="262" y="164">Rotunda</text>
+      <text class="gl" x="20" y="300">Villa Aurelia</text><text class="gl" x="208" y="312">Start</text>
+    </svg>
+    </div>
+    <div class="txt">
+      <p class="kind">Game · Walk in 3D</p>
+      <h2>Villa Aurelia</h2>
+      <p>A walk through a fictional neoclassical villa by the sea, from the reflecting court to the sea terrace. Find one detail in each of its six spaces. Best on a computer: walk with W A S D and look with the mouse.</p>
+      <span class="go"><i></i>Begin the walk</span>
+    </div>
+  </a>
+  <p class="aside"><a href="games/villa-aurelia/villa-aurelia-guide.pdf">Field guide</a> with the route and the controls (PDF, 2 pages)</p>
+  </div>
+  </div>
 </main>
 <footer><span class="mark" aria-hidden="true"></span>Andre Parrocho</footer>
 </body>

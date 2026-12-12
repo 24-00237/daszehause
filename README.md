@@ -82,6 +82,12 @@ It opens with an arrival at dusk: Heimweg up the drive and into its garage, then
 
 **Live:** https://parrocho.org/studies/endlich/
 
+## Villa Aurelia — Game
+
+A separate project, not one of the Design Studies: a first-person walk through a fictional neoclassical villa by the sea, from the reflecting court past the Ionic portico and the rotunda to the west gallery, the east library and the sea terrace. Find one architectural detail in each of the six spaces and the field journal fills in. Walk with W A S D, look with the mouse; Light, Balanced and Ultra graphics; golden hour, midday and dusk. One self-contained file that works offline.
+
+**Live:** https://parrocho.org/games/villa-aurelia/ · Field guide (PDF): https://parrocho.org/games/villa-aurelia/villa-aurelia-guide.pdf
+
 ## All studies and models
 
 The Design Studies page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://parrocho.org/studies/
