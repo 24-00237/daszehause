@@ -110,6 +110,12 @@ section.shut>:not(h2){display:none!important}section.shut{padding-bottom:0}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>if(!window.THREE)document.getElementById('loadMsg').textContent='The 3D engine couldn’t load. Check your connection and refresh the page.'</script>
 <script>
 /* Heimweg: the shared car builder (an original design). Used by /heimweg/, Bergruhe's garage, Denkraum's garage, Geborgenheit's bay and Sternweh's showroom.
@@ -250,6 +256,20 @@ const world=new THREE.Group(),carHold=new THREE.Group();scene.add(world,carHold)
 const pm=new THREE.PMREMGenerator(R),envS=new THREE.Scene(),skyG=new THREE.SphereGeometry(500,32,16);skyG.setAttribute('color',new THREE.BufferAttribute(new Float32Array(skyG.attributes.position.count*3),3));
 const skyM=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,toneMapped:false,depthWrite:false});envS.add(new THREE.Mesh(skyG,skyM));const sky=new THREE.Mesh(skyG,skyM);scene.add(sky);
 let envRT=null;function env(){const rt=pm.fromScene(envS,0,.1,2000);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture}
+// glow and corner shadows: at night the lamps and the car's lights bloom a little; soft shade gathers where surfaces meet (STUDIO_AO in shared/studio.js).
+// Both are off in X-ray (glow also in the white model), and when the page runs slowly.
+let CMP=null,BLOOM=null,OUTP=null,AO=null,SLOW=false,fT=0;
+function bloomOn(){return !!THREE.UnrealBloomPass&&V.mode==='render'&&!SLOW}
+function mkCmp(){const w=stage.clientWidth||800,h=stage.clientHeight||600,o={type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,stencilBuffer:true};
+ const rt=R.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);
+ CMP=new THREE.EffectComposer(R,rt);CMP.setPixelRatio(R.getPixelRatio());CMP.setSize(w,h);CMP.addPass(new THREE.RenderPass(scene,cam));if(AO)CMP.addPass(AO.pass(scene,cam));
+ BLOOM=new THREE.UnrealBloomPass(new THREE.Vector2(w,h),.4,.5,.9);CMP.addPass(BLOOM);
+ OUTP=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},exposure:{value:1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D tDiffuse;uniform float exposure;varying vec2 vUv;vec3 fit(vec3 v){vec3 a=v*(v+.0245786)-.000090537;vec3 b=v*(.983729*v+.432951)+.238081;return a/b;}'+
+  'void main(){vec4 t=texture2D(tDiffuse,vUv);vec3 c=t.rgb*exposure/.6;c=mat3(vec3(.59719,.076,.0284),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777))*c;c=fit(c);c=mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602))*c;c=clamp(c,0.,1.);'+
+  'c=mix(pow(c,vec3(.41666))*1.055-.055,c*12.92,vec3(lessThanEqual(c,vec3(.0031308))));gl_FragColor=vec4(c,1.);}'});CMP.addPass(OUTP)}
+function draw(){if(!AO&&window.STUDIO_AO)AO=STUDIO_AO(R,{r:.5,k:.65});if(AO)AO.on=V.mode!=='xray'&&!SLOW;const b=bloomOn(),tm=b?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;if(R.toneMapping!==tm)R.toneMapping=tm;
+ if(b){if(!CMP)mkCmp();const k=nightish()?1:0;OUTP.uniforms.exposure.value=R.toneMappingExposure;BLOOM.strength=.08+.5*k;BLOOM.threshold=1.5-.8*k;(window.STUDIO_UNTONE?STUDIO_UNTONE(scene,OUTP.uniforms.exposure.value,()=>CMP.render()):CMP.render())}else if(AO)AO.draw(scene,cam);else R.render(scene,cam)}
 function paintSky(top,hor,gl){const c=skyG.attributes.color,p=skyG.attributes.position,T=new THREE.Color(top),H=new THREE.Color(hor);for(let i=0;i<p.count;i++){const y=p.getY(i)/500,col=y>0?H.clone().lerp(T,Math.pow(y,.6)):H.clone().multiplyScalar(gl||.7);c.setXYZ(i,col.r,col.g,col.b)}c.needsUpdate=true}
 const rnd0=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
@@ -338,16 +358,16 @@ function chips(){const ch=(on,a,t)=>`<button class="chip${on?' on':''}" type="bu
 const present=on=>{document.body.classList.toggle('present',on);ctl.autoRotate=on;ctl.autoRotateSpeed=.5};
 $('pexit').onclick=()=>present(false);$('snapX').onclick=()=>$('snap').style.display='none';
 addEventListener('keydown',e=>{if(e.key==='Escape'){present(false);$('snap').style.display='none';if(MENU){MENU=null;chips()}}});
-$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.menu){MENU=MENU===b.dataset.menu?null:b.dataset.menu;chips();return}MENU=null;chips();const x=b.dataset.x;if(x==='present')present(true);else if(x==='welcome')sweep=performance.now();else if(x==='snap'){R.render(scene,cam);const u=cv.toDataURL('image/png');$('snapImg').src=u;$('snapDl').href=u;$('snap').style.display='flex'}else if(b.dataset.v)go(b.dataset.v)});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.menu){MENU=MENU===b.dataset.menu?null:b.dataset.menu;chips();return}MENU=null;chips();const x=b.dataset.x;if(x==='present')present(true);else if(x==='welcome')sweep=performance.now();else if(x==='snap'){draw();const u=cv.toDataURL('image/png');$('snapImg').src=u;$('snapDl').href=u;$('snap').style.display='flex'}else if(b.dataset.v)go(b.dataset.v)});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.menu){MENU=MENU===b.dataset.menu?null:b.dataset.menu;chips();return}const k=b.dataset.t;
  if(b.dataset.m){MENU=null;V.mode=b.dataset.m;buildScene();buildCar()}else if(b.dataset.sc){V.scene=b.dataset.sc;applyV('scene')}else if(k==='units'){V.units=V.units==='m'?'ft':'m';sched()}else if(k==='night'){V.night=!V.night;if(V.night&&V.scene==='studio')V.scene='alpine';applyV('night')}else if(k==='doors'){V.doors=!V.doors}saveV();sync();chips()});
 let hinted=false;cv.addEventListener('pointerdown',()=>{if(MENU){MENU=null;chips()}if(!hinted){hinted=true;$('hint').style.opacity=0}});ctl.addEventListener('start',()=>{tw=null});
 {const ld=$('load'),enter=()=>{if(!ld.classList.contains('ready')||ld.classList.contains('done'))return;ld.classList.add('done');setTimeout(()=>ld.style.display='none',950);sweep=performance.now()+400};ld.addEventListener('click',enter);ld.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}})}
 
 /* loop */
-const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(stage);
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(CMP){CMP.setPixelRatio(R.getPixelRatio());CMP.setSize(w,h)}cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(stage);
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;let last=performance.now(),fN=0;
-function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;fN++;
+function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;fN++;if(fN>20&&fN<=110){fT+=dt;if(fN===110&&fT/90>1/26)SLOW=true}
  if(tw){const f=Math.min(1,(now-tw.s)/1300),e=ease(f);cam.position.lerpVectors(tw.p0,tw.p,e);ctl.target.lerpVectors(tw.t0,tw.t,e);if(f>=1)tw=null}
  if(car){const tl=(V.doors||V.camp)?-.08:HT[S.h]-.3;car.lift+=(tl-car.lift)*Math.min(1,dt*2.2);if(Math.abs(tl-car.lift)<.001)car.lift=tl;car.up.position.y=car.lift;const td=V.doors?1:0;car.dA+=(td-car.dA)*Math.min(1,dt*2.5);if(Math.abs(td-car.dA)<.004)car.dA=td;for(const d of car.doors){if(d.seam)d.g.visible=car.dA<.02;else if(d.gate)d.g.rotation.y=-1.55*Math.max(car.dA,car.cA||0);else d.g.rotation.y=d.side*car.dA*1.05;if(d.ap)d.ap.visible=car.dA>.02}
   {const tc=V.camp?1:0;car.cA+=(tc-car.cA)*Math.min(1,dt*1.6);if(Math.abs(tc-car.cA)<.003)car.cA=tc;const X=car.X,c=car.cA;
@@ -367,7 +387,7 @@ function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.
    l.m.emissive.copy(col);l.m.emissiveIntensity=k}if(sv>3)sweep=-1;
   heads.forEach((h,i)=>{const p=car.head[i],w=V3(p.x,p.y+car.lift,p.z).applyMatrix4(car.g.matrixWorld);h.position.copy(w);h.target.position.copy(V3(p.x+12,0,p.z).applyMatrix4(car.g.matrixWorld))})}
  if(FL&&FL.visible){const a=FL.geometry.attributes.position.array;for(let i=1;i<a.length;i+=3){a[i]-=dt*1.2;if(a[i]<0)a[i]+=25}FL.geometry.attributes.position.needsUpdate=true}
- ctl.update();R.render(scene,cam);if(fN===3){const ld=$('load');ld.classList.add('ready');$('loadMsg').textContent='Click to enter'}}
+ ctl.update();draw();if(fN===3){const ld=$('load');ld.classList.add('ready');$('loadMsg').textContent='Click to enter'}}
 buildScene();buildCar();sync();chips();go('hero',true);loop();
 /* floor plan (drawn by shared/studio.js): a cabin plan, cut through the seats. Places from heimweg() above */
 window.STUDIO_3D={R,scene,plan(){if(!car)return null;car.g.updateMatrixWorld(true);const w=(x,y,z)=>car.up.localToWorld(V3(x,y,z)),f=w(0,.98,0).y,P=(n,x,z,sz)=>{const p=w(x,.98,z);return [n,p.x,p.z,0,sz]},

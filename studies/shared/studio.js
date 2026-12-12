@@ -9,6 +9,85 @@
    It also adds "Design notes": a short "Why it's built this way" panel from WHY below,
    and "Floor plan": a top-down plan cut from the page's own 3D scene (see Floor plan below for the page's hook).
    A new study: add it to REG below (its localStorage keys, title, revisions), its notes to WHY, its STUDIO_3D hook, and add the tag. */
+/* Soft corner shadows (screen-space ambient occlusion), shared by every study.
+   Where walls meet floors and ceilings, and under things that sit on the ground, the light
+   is a little dimmer. A page makes one with STUDIO_AO(R,{r,k}) once THREE has loaded
+   (r: reach in metres, k: how dark, 0 to 1; gs/gp: how the shade is eased for the screen and
+   for a composer's linear buffer), sets ao.on each frame (off in light mode,
+   X-ray and line drawing), then either
+     draws with ao.draw(scene,cam)           instead of R.render(scene,cam), or
+     adds ao.pass(scene,cam) to its composer right after the RenderPass.
+   It costs one extra pass over the scene at half size, plus two small blurs. Glass, water,
+   leaves, sky and anything see-through are left out of it; everything goes through R.render,
+   so Floor plan's hold covers it too. Defined before the revision-frame check below, so a
+   page loaded inside Revisions still finds it. */
+window.STUDIO_AO=window.STUDIO_AO||function(R,o){
+ o=o||{};const T=THREE,L=Math.log2(30001),api={on:true,r:o.r||.7,k:o.k==null?.6:o.k,gs:o.gs||.6,gp:o.gp||1,n:o.n||12};
+ if(!R.capabilities.isWebGL2&&!R.extensions.get('OES_standard_derivatives')){api.on=false;api.draw=(s,c)=>R.render(s,c);api.pass=()=>({enabled:false,needsSwap:false,setSize(){},render(){}});return api}
+ const VQ='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+ /* 1. a view of the scene's depth and facing, packed in one ordinary 8-bit target */
+ const NM=new T.ShaderMaterial({side:T.DoubleSide,clipping:true,extensions:{derivatives:true},
+  vertexShader:'#include <common>\n#include <logdepthbuf_pars_vertex>\n#include <clipping_planes_pars_vertex>\nvarying vec3 vP;void main(){\n#include <begin_vertex>\n#include <project_vertex>\n#include <logdepthbuf_vertex>\n#include <clipping_planes_vertex>\nvP=mvPosition.xyz;}',
+  fragmentShader:'#include <common>\n#include <logdepthbuf_pars_fragment>\n#include <clipping_planes_pars_fragment>\nvarying vec3 vP;uniform float fl;\n'+
+  'vec2 oct(vec3 n){n/=abs(n.x)+abs(n.y)+abs(n.z);vec2 r=n.xy;if(n.z<0.)r=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);return r*.5+.5;}\n'+
+  'void main(){\n#include <clipping_planes_fragment>\n#include <logdepthbuf_fragment>\nvec3 n=normalize(cross(dFdx(vP),dFdy(vP)));float d=clamp(log2(1.-vP.z)/'+L.toFixed(6)+',0.,1.);float v=floor(d*65535.+.5),hi=floor(v/256.);'+
+  'gl_FragColor=vec4(fl>.5?vec2(0.):max(oct(n),vec2(2./255.)),hi/255.,(v-hi*256.)/255.);}',uniforms:{fl:{value:0}}});
+ const HIDE=new T.MeshBasicMaterial({visible:false}),C=new WeakMap();
+ const skip=m=>!m||m.visible===false||m.transparent||m.alphaTest>0||m.alphaMap||m.side===T.BackSide||m.depthWrite===false||m.wireframe||m.colorWrite===false||m.isShaderMaterial||m.isRawShaderMaterial||m.isPointsMaterial||m.isLineBasicMaterial||m.isSpriteMaterial||m.userData.noAO;
+ function mapM(m){if(skip(m))return HIDE;let a=C.get(m);if(!a){a=NM.clone();a.uniforms={fl:{value:m.isMeshBasicMaterial?1:0}};C.set(m,a)}
+  if(a.clippingPlanes!==m.clippingPlanes)a.clippingPlanes=m.clippingPlanes;a.clipIntersection=m.clipIntersection;return a}
+ /* 2. how much of each point's surroundings is blocked, then two blurs that stop at edges */
+ const DEC='float dz(vec4 c){return exp2((c.b*65280.+c.a*255.)/65535.*'+L.toFixed(6)+')-1.;}\n';
+ const AM=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tN:{value:null},P:{value:new T.Matrix4()},ort:{value:0},rad:{value:1},res:{value:new T.Vector2()}},vertexShader:VQ,
+  fragmentShader:'uniform sampler2D tN;uniform mat4 P;uniform float ort,rad;uniform vec2 res;varying vec2 vUv;\n'+DEC+
+  'vec3 pos(vec2 uv,float d){vec2 c=uv*2.-1.;return ort>.5?vec3((c.x-P[3][0])/P[0][0],(c.y-P[3][1])/P[1][1],-d):vec3(d*(c.x+P[2][0])/P[0][0],d*(c.y+P[2][1])/P[1][1],-d);}\n'+
+  'vec2 prj(vec3 p){return (ort>.5?vec2(P[0][0]*p.x+P[3][0],P[1][1]*p.y+P[3][1]):vec2(P[0][0]*p.x+P[2][0]*p.z,P[1][1]*p.y+P[2][1]*p.z)/(-p.z))*.5+.5;}\n'+
+  'vec3 dec(vec2 e){e=e*2.-1.;vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));float t=max(-n.z,0.);n.x+=n.x>=0.?-t:t;n.y+=n.y>=0.?-t:t;return normalize(n);}\n'+
+  'void main(){vec4 c=texture2D(tN,vUv);if(c.b*65280.+c.a*255.>65530.||c.r+c.g<1./255.){gl_FragColor=vec4(1.);return;}\n'+
+  'float d=dz(c);vec3 p=pos(vUv,d),n=dec(c.rg);\n'+
+  'float pxm=(ort>.5?P[1][1]:P[1][1]/d)*res.y*.5;float r=rad*(1.+d*.004);r=clamp(r,3./pxm,res.y*.22/pxm);\n'+
+  'vec3 t=normalize(cross(abs(n.y)<.95?vec3(0.,1.,0.):vec3(1.,0.,0.),n)),b=cross(n,t);\n'+
+  'float nz=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float oc=0.;\n'+
+  'for(int i=0;i<N;i++){float fi=float(i),u=(fi+.5)/float(N),a=fi*2.39996+nz*6.28318,s=sqrt(u);vec3 h=vec3(cos(a)*s,sin(a)*s,sqrt(1.-u));\n'+
+  ' float sc=mix(.12,1.,fract(fi*.618034+nz));sc*=sc;vec3 q=p+(t*h.x+b*h.y+n*h.z)*r*sc;vec2 su=prj(q);if(su.x<0.||su.y<0.||su.x>1.||su.y>1.)continue;\n'+
+  ' vec4 cs=texture2D(tN,su);float sz=-dz(cs);float bias=.0006*d+.03*r;\n'+
+  ' oc+=step(q.z+bias,sz)*smoothstep(0.,1.,r/max(abs(p.z-sz),1e-4));}\n'+
+  'gl_FragColor=vec4(vec3(1.-oc/float(N)),1.);}',defines:{N:api.n}});
+ const BM=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tA:{value:null},tN:{value:null},dir:{value:new T.Vector2()}},vertexShader:VQ,
+  fragmentShader:'uniform sampler2D tA,tN;uniform vec2 dir;varying vec2 vUv;\n'+DEC+'void main(){float d0=dz(texture2D(tN,vUv)),s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 u=vUv+dir*float(i);float d=dz(texture2D(tN,u)),k=(4.-abs(float(i)))*max(0.,1.-abs(d-d0)/(.03*d0+.05));s+=texture2D(tA,u).r*k;w+=k;}gl_FragColor=vec4(vec3(w>0.?s/w:1.),1.);}'});
+ /* 3. darken what was drawn: dst = dst × shade */
+ const CM=new T.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.ZeroFactor,blendDst:T.SrcColorFactor,
+  uniforms:{tA:{value:null},k:{value:.6},gm:{value:1}},vertexShader:VQ,fragmentShader:'uniform sampler2D tA;uniform float k,gm;varying vec2 vUv;void main(){float a=texture2D(tA,vUv).r;float v=pow(mix(1.,smoothstep(0.,1.,a),k),gm);gl_FragColor=vec4(v,v,v,1.);}'});
+ const QC=new T.OrthographicCamera(-1,1,1,-1,0,1),QS=new T.Scene(),Q=new T.Mesh(new T.PlaneGeometry(2,2),AM);Q.frustumCulled=false;QS.add(Q);
+ const rt=(lin,dep)=>new T.WebGLRenderTarget(4,4,{minFilter:lin?T.LinearFilter:T.NearestFilter,magFilter:lin?T.LinearFilter:T.NearestFilter,format:T.RGBAFormat,type:T.UnsignedByteType,depthBuffer:dep,stencilBuffer:false,generateMipmaps:false});
+ const rN=rt(0,true),rA=rt(1,false),rB=rt(1,false),V2=new T.Vector2(),CC=new T.Color(),SW=[],SV=[];
+ function quad(m,target){Q.material=m;R.setRenderTarget(target);R.render(QS,QC)}
+ function pre(scene,cam,W,H){
+  const s=Math.min(.5,1400/Math.max(W,H)),w=Math.max(1,Math.round(W*s)),h=Math.max(1,Math.round(H*s));if(rN.width!==w||rN.height!==h){rN.setSize(w,h);rA.setSize(w,h);rB.setSize(w,h)}
+  const prt=R.getRenderTarget(),pac=R.autoClear,pa=R.getClearAlpha(),bg=scene.background,ov=scene.overrideMaterial,au=R.shadowMap.autoUpdate,nu=R.shadowMap.needsUpdate;R.getClearColor(CC);
+  scene.traverseVisible(x=>{if(x.isMesh){SW.push(x,x.material);x.material=Array.isArray(x.material)?x.material.map(mapM):mapM(x.material)}else if(x.isPoints||x.isLine||x.isSprite){SV.push(x);x.visible=false}});
+  scene.background=null;scene.overrideMaterial=null;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=false;R.autoClear=true;R.setClearColor(0x8080ff,1);
+  try{R.setRenderTarget(rN);R.render(scene,cam)}finally{
+   for(let i=0;i<SW.length;i+=2)SW[i].material=SW[i+1];for(const x of SV)x.visible=true;SW.length=SV.length=0;
+   scene.background=bg;scene.overrideMaterial=ov;R.shadowMap.autoUpdate=au;R.shadowMap.needsUpdate=nu;R.setClearColor(CC,pa)}
+  const U=AM.uniforms;U.tN.value=rN.texture;U.P.value.copy(cam.projectionMatrix);U.ort.value=cam.isOrthographicCamera?1:0;U.rad.value=api.r;U.res.value.set(w,h);quad(AM,rA);
+  BM.uniforms.tN.value=rN.texture;BM.uniforms.tA.value=rA.texture;BM.uniforms.dir.value.set(1/w,0);quad(BM,rB);BM.uniforms.tA.value=rB.texture;BM.uniforms.dir.value.set(0,1/h);quad(BM,rA);
+  R.autoClear=pac;R.setRenderTarget(prt)}
+ function apply(target,g){CM.uniforms.tA.value=rA.texture;CM.uniforms.k.value=api.k;CM.uniforms.gm.value=g;const pac=R.autoClear;R.autoClear=false;quad(CM,target);R.autoClear=pac}
+ api.draw=function(scene,cam){if(!api.on){R.render(scene,cam);return}R.getDrawingBufferSize(V2);pre(scene,cam,V2.x,V2.y);R.render(scene,cam);apply(null,api.gs)};
+ api.pass=function(scene,cam){return{enabled:true,needsSwap:false,clear:false,renderToScreen:false,setSize(){},
+  render(r,wb,rb){if(!api.on)return;const c=typeof cam==='function'?cam():cam;pre(scene,c,rb.width,rb.height);apply(rb,api.gp)}}};
+ return api};
+/* Fog and a plain background colour are mixed in after tone mapping when a page draws
+   straight to the screen, but before it when a composer does ACES itself in its last pass,
+   so they come out paler there. STUDIO_UNTONE(scene,exposure,fn) draws fn() with those two
+   colours turned back through that last pass, so they look the same either way. */
+window.STUDIO_UNTONE=window.STUDIO_UNTONE||function(scene,e,fn){const T=window.THREE,F=scene.fog&&scene.fog.color,B=scene.background&&scene.background.isColor?scene.background:null;
+ if(!T||(!F&&!B)){fn();return}const U=STUDIO_UNTONE,M=U.M||(U.M=[new T.Matrix3().set(1.60475,-.53108,-.07367,-.10208,1.10813,-.00605,-.00327,-.07276,1.07602).invert(),new T.Matrix3().set(.59719,.35458,.04823,.076,.90834,.01566,.0284,.13383,.83777).invert()]);
+ const un=c=>{let x=[c.r,c.g,c.b].map(t=>t<=.04045?t/12.92:Math.pow((t+.055)/1.055,2.4));let y=new T.Vector3(x[0],x[1],x[2]).applyMatrix3(M[0]);
+  const f=q=>{q=Math.min(Math.max(q,0),1);const A=1-.983729*q,Bq=.0245786-.432951*q,C=-.000090537-.238081*q;return(-Bq+Math.sqrt(Math.max(Bq*Bq-4*A*C,0)))/(2*A)};
+  y.set(f(y.x),f(y.y),f(y.z)).applyMatrix3(M[1]).multiplyScalar(.6/(e||1));return new T.Color(Math.max(y.x,0),Math.max(y.y,0),Math.max(y.z,0))};
+ const f0=F&&F.clone(),b0=B&&B.clone();if(F)F.copy(un(F));if(B)B.copy(un(B));try{fn()}finally{if(F)F.copy(f0);if(B)B.copy(b0)}};
 (function(){
 'use strict';
 if(window.__studioRev)return; // inside a revision frame: stay out of the way

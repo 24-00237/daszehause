@@ -1687,7 +1687,10 @@ $('reset').onclick=()=>{push();S=Object.assign({},DEF);changed(true)};
 $('copy').onclick=()=>{const c=$('code');c.select();try{navigator.clipboard.writeText(c.value)}catch(e){document.execCommand('copy')}$('msg').textContent='Copied.'};
 $('loadC').onclick=()=>{try{const o=JSON.parse(atob($('code').value.trim()));push();S=Object.assign({},DEF,o);changed(true);$('msg').textContent='Loaded.'}catch(e){$('msg').textContent='That code didn’t work.'}};
 svg.addEventListener('pointerdown',()=>{if(RIDE)RIDE.follow=false});
-function render3(){const T=T3;T.R.render(T.scene,T.cam)}
+/* soft corner shadows (shared/studio.js); turned off for good if the train view runs slowly on this screen */
+function render3(){const T=T3;if(!T.AO&&window.STUDIO_AO)T.AO=STUDIO_AO(T.R,{r:.45,k:.6});if(!T.AO){T.R.render(T.scene,T.cam);return}
+ const n=performance.now();if(T.aL&&n-T.aL<200&&(T.aN||0)<110){T.aN=(T.aN||0)+1;if(T.aN>20)T.fT=(T.fT||0)+(n-T.aL)/1000;if(T.aN===110&&T.fT/90>1/26)T.aSlow=true}T.aL=n;
+ T.AO.on=!T.aSlow;T.AO.draw(T.scene,T.cam)}
 let last=performance.now(),clkT=0,tmpV=null;
 function loop(){requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!tmpV&&window.THREE)tmpV=new THREE.Vector3();
  story.tick();

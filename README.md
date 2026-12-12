@@ -98,3 +98,7 @@ Every study and model has more entries under **Show**:
 - **Design notes** opens a short panel, *Why it's built this way*, on the thinking behind the study: its site, structure, materials, light and how it copes with weather, water and power. It sits beside the view on a computer and slides up from the bottom on a phone, and links on to the Revisions.
 
 A small tab on the right edge of every 3D view turns **full screen** on and off. In full screen the menus and the panel are hidden so the model fills the display; the same tab, Escape or the browser's own exit bring them back. Browsers that allow no true full screen for a page, such as Safari on iPhone, fill the browser window instead.
+
+## Light: corner shadows, reflections and night glow
+
+Every 3D view now has soft corner shadows: where walls meet floors and ceilings, and under anything that sits on the ground, the light dims a little, the way it does in a real room. They show in the rendering and the white model, and are left out of the X-ray and line drawing. das Zuhause's glass, water and metal now pick up the sky, as Fernweh's and Endlich's do, and its lit windows, uplights and pool glow softly at night. Bergruhe, Fernweh and Heimweg glow at night too, matched to Endlich, Sternweh and Denkraum. On a slow screen, or in light mode, the shadows and the glow switch off so the model keeps moving smoothly.
