@@ -1,0 +1,87 @@
+<!-- parrocho.org spoken guide: reads each study's note aloud when you study it (E or the Study button), like a museum audio guide.
+     Added outside the game, after everything else. It uses the browser's own voices (speechSynthesis), so it downloads nothing.
+     It reads the note the game itself puts in the study panel, adds an on/off switch under Settings > Spoken guide (saved as
+     "aurelia_guide" in local storage), and stays quiet while the game's sound is off (the speaker button or M). -->
+<style>
+#vgRow .vgnote{font-size:13px;color:#b6bcad}
+#vgRow input:disabled+span{opacity:.5}
+</style>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id), say=window.speechSynthesis, KEY="aurelia_guide";
+  let on=true;
+  try{on=localStorage.getItem(KEY)!=="0"}catch{}
+
+  // The switch, under Lighting in Settings.
+  const light=document.querySelector('#settings [data-set="sun"]'), row=document.createElement("div");
+  row.className="row";row.id="vgRow";
+  row.innerHTML='<label><input type="checkbox" id="vgOn"><span>Spoken guide</span></label><span class="vgnote"></span>';
+  if(light)light.closest(".row").after(row);
+  const box=row.querySelector("input"), note=row.querySelector(".vgnote");
+  const muted=()=>{const a=$("audio");return !!a&&a.classList.contains("muted")};
+  function show(){
+    box.checked=on&&!!say;box.disabled=!say;
+    note.textContent=!say?"Not available in this browser":muted()?"Turn sound on to hear it":"Reads each study aloud";
+  }
+  box.addEventListener("change",()=>{on=box.checked;try{localStorage.setItem(KEY,on?"1":"0")}catch{}if(!on)stop();show()});
+  show();
+  if(!say)return;
+
+  // The calmest English voice the device has: Apple's Premium and Enhanced voices first, never the novelty voices.
+  const ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy/i;
+  const LIKE=["Daniel","Serena","Ava","Zoe","Evan","Allison","Susan","Tom","Samantha","Karen","Moira","Tessa","Google UK English","Google US English","Microsoft"];
+  let voice=null;
+  function pick(){
+    let best=null,top=-1;
+    for(const v of say.getVoices()){
+      if(!/^en([-_]|$)/i.test(v.lang)||ODD.test(v.name))continue;
+      let s=0;
+      if(/premium/i.test(v.name))s+=6;else if(/enhanced|natural/i.test(v.name))s+=4;
+      if(LIKE.some(n=>v.name.includes(n)))s+=2;
+      if(/en[-_](GB|US)/i.test(v.lang))s+=1;
+      if(v.localService)s+=1;
+      if(s>top){top=s;best=v}
+    }
+    voice=best;
+  }
+  pick();say.addEventListener?.("voiceschanged",pick);
+
+  function stop(){try{say.cancel()}catch{}}
+  let last="",lastAt=0;
+  function read(){
+    const d=$("detail"), t=$("detailTitle"), p=$("detailP");
+    if(!on||muted()||!d||d.hidden||!p||!p.textContent.trim())return;
+    const text=(t?t.textContent.trim()+". ":"")+p.textContent.trim();
+    const now=performance.now();
+    if(text===last&&now-lastAt<1500)return;
+    last=text;lastAt=now;
+    stop();
+    // One sentence at a time: some browsers cut off a long utterance after about fifteen seconds.
+    for(const part of text.match(/[^.!?]+[.!?]+["')’]*\s*|[^.!?]+$/g)||[text]){
+      const u=new SpeechSynthesisUtterance(part.trim());
+      if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-GB";
+      u.rate=.92;u.pitch=.98;u.volume=1;
+      say.speak(u);
+    }
+  }
+
+  // The study panel is the game's own; read it whenever it opens with a note.
+  const watch=new MutationObserver(()=>read());
+  for(const id of ["detail","detailP"]){const el=$(id);if(el)watch.observe(el,{attributes:true,attributeFilter:["hidden"],childList:true,characterData:true,subtree:true})}
+  // A tap on Study reads straight away, inside the tap, which iPhone Safari wants for speech.
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#inspect"))read()});
+  // iPhone Safari also lets a page speak later only after it has spoken once from a tap or key press.
+  let woke=false;
+  const wake=()=>{if(woke||!on)return;woke=true;const u=new SpeechSynthesisUtterance(" ");u.volume=0;try{say.speak(u)}catch{}};
+  for(const t of ["pointerdown","keydown"])window.addEventListener(t,wake,{capture:true});
+
+  // Silence when sound goes off, at the title screen, and when the page is put away.
+  const audio=$("audio");
+  if(audio)new MutationObserver(()=>{if(muted())stop();show()}).observe(audio,{attributes:true,attributeFilter:["class"]});
+  $("home")?.addEventListener("click",stop);
+  window.addEventListener("pagehide",stop);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+  const settings=$("settings");
+  if(settings)new MutationObserver(show).observe(settings,{attributes:true,attributeFilter:["hidden"]});
+})();
+</script>
