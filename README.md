@@ -88,6 +88,12 @@ A separate project, not one of the Design Studies: a first-person walk through a
 
 **Live:** https://parrocho.org/games/villa-aurelia/ · Field guide (PDF): https://parrocho.org/games/villa-aurelia/villa-aurelia-guide.pdf
 
+## Stone & Willow — Game
+
+A separate project, not one of the Design Studies: a walk through a house of stone and dark oak around a walled garden and its willow, from the long Gallery into the Garden Room, the Reading Nook and Willow Court. Follow the Light is a one-minute guided walk; or explore freely with W A S D and the mouse, or the on-screen joystick on a phone. Daylight, golden hour and blue hour, a floor plan and a photo mode. It loads nothing from outside.
+
+**Live:** https://parrocho.org/games/stone-and-willow/
+
 ## All studies and models
 
 The Design Studies page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://parrocho.org/studies/

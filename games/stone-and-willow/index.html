@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Stone &amp; Willow — A Walk Through Light</title>
+<meta name="theme-color" content="#151713">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--fg:#fffaf0;--line:#fff7dc44;--gl:rgba(24,24,20,.46);--pad:clamp(20px,3.5vw,66px);--serif:'Baskerville','Times New Roman',serif}
+body{margin:0;overflow:hidden;background:#151613;color:var(--fg);font:14px/1.4 'Helvetica Neue',Arial,sans-serif;user-select:none;touch-action:none}
+#scene,.hud,#load,#shade{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+#scene{cursor:grab}#scene:active{cursor:grabbing}
+#load{background:#161712;display:grid;place-content:center;text-align:center;transition:opacity .65s;z-index:5}
+#load div{font:42px var(--serif);letter-spacing:-1.3px}
+#load span{margin:16px auto;width:80px;height:1px;background:#fff6d799;animation:pulse 1.4s infinite alternate}
+@keyframes pulse{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+.hud{pointer-events:none;transition:opacity .32s}
+#edge{background:linear-gradient(#06070555,transparent 21%,transparent 69%,#06070389),radial-gradient(ellipse at center,transparent 55%,#09080540)}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .18s,border-color .18s}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;display:block;flex-shrink:0}
+header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;gap:18px}
+header{top:calc(30px + env(safe-area-inset-top))}footer{bottom:calc(34px + env(safe-area-inset-bottom));align-items:center}
+.brand{display:flex;gap:14px;align-items:center;font:normal 30px/1 var(--serif);letter-spacing:-1px;text-shadow:0 1px 16px #0009}
+.brand svg{width:33px;height:42px;stroke-width:1.3}
+nav,.row{display:flex;gap:10px;align-items:center}
+.round,.pill,.prompt{border-radius:55px;border:1px solid var(--line);background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.round{width:44px;height:44px}.pill{height:46px;padding:0 20px;letter-spacing:.15px}
+button:hover,.round[aria-pressed=true],.pill[aria-pressed=true]{background:#fffae92b;border-color:#fff9dc88}
+.eyebrow{font:500 11px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:2.8px;text-transform:uppercase;color:#f4e5c0}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 42px/1.1 var(--serif);letter-spacing:-1.4px}
+#place{min-width:250px;text-shadow:0 2px 18px #0009}
+#place .eyebrow{display:flex;gap:11px;align-items:center;margin-bottom:8px}
+#place .eyebrow:before{content:'';width:29px;height:1px;background:#f5d79c}
+#hints{position:absolute;left:50%;bottom:calc(42px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:21px;font-size:14px;text-shadow:0 1px 4px #0009;white-space:nowrap;transition:opacity .5s}
+#hints span,.keyrow{display:inline-flex;align-items:center;gap:8px}#hints .keys{gap:3px}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:25px;padding:0 5px;border:1px solid #fffcf280;background:#201f1945;color:var(--fg);border-radius:5px;font:500 12px Arial}
+#reticle{position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#fffefaec;box-shadow:0 0 5px #0007;transition:.18s}
+#reticle.on{box-shadow:0 0 0 5px #170e0638,0 0 0 6px #fff9}
+.prompt{position:absolute;top:calc(50% + 28px);left:50%;transform:translateX(-50%);padding:9px 15px;white-space:nowrap}
+#toast{position:absolute;top:calc(93px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:10px 18px;max-width:90%;text-align:center;font-size:14px;transition:opacity .25s;white-space:nowrap}
+#shade{background:linear-gradient(90deg,#09090614,#0f0e0960);display:flex;align-items:center;justify-content:flex-end;padding:var(--pad);z-index:3}
+.panel{background:rgba(26,27,23,.93);border:1px solid #ede6c129;border-radius:20px;padding:28px;max-height:93dvh;overflow:auto;touch-action:pan-y;width:min(415px,100%);box-shadow:0 10px 70px #0004;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.head,.item{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.head{margin-bottom:24px}.head .round{width:36px;height:36px}
+h2{font-size:34px}h3{font-size:26px;letter-spacing:-.7px}
+.item{border-top:1px solid #fff2;min-height:47px;font-size:15px;padding:9px 0}
+.muted,p{color:#e0ddcf;font-size:15px;line-height:1.55}p{margin:16px 0}
+.choice{display:flex;width:100%;justify-content:start;gap:18px;padding:17px 10px;text-align:left;border-top:1px solid #fff2}
+.choice svg{width:26px;height:26px}.choice small{display:block;color:#d2cdbf;font-size:14px;margin-top:4px}
+.choice.active{color:#f4cd8d}
+#pad{position:absolute;display:none;bottom:120px;left:33px;width:108px;height:108px;border-radius:50%;border:1px solid #fff5;background:#0002;pointer-events:auto;touch-action:none}
+#knob{position:absolute;inset:32px;background:#ffffffe0;border-radius:50%;box-shadow:0 1px 12px #0004}
+#mobile{display:none;position:absolute;right:24px;bottom:136px;flex-direction:column;gap:9px}
+#photoBar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;white-space:nowrap}
+#photoBar .snap{width:60px;height:60px;border:3px solid white;box-shadow:inset 0 0 0 4px #262521;background:#fff}
+#album{max-width:100%;width:100%;height:min(44dvh,420px);object-fit:contain;margin-bottom:20px;background:#151411}
+#plan{width:100%;height:176px;margin:0 0 18px;background:#11130f66;border-radius:12px}
+#shine{position:absolute;inset:0;background:white;pointer-events:none;opacity:0}
+[hidden]{display:none!important}
+@media(max-width:1050px){#hints{bottom:125px}#hints.faded{opacity:0}}
+@media(max-width:720px),(pointer:coarse){
+header{top:calc(19px + env(safe-area-inset-top))}.brand{font-size:24px;gap:8px}.brand svg{width:25px;height:34px}nav{gap:7px}.round{width:38px;height:38px}svg{width:18px;height:18px}
+#place{min-width:0}h1{font-size:32px}footer{bottom:calc(22px + env(safe-area-inset-bottom))}.pill{height:41px;padding:0 14px}
+#hints{bottom:96px;font-size:13px;gap:14px}.panel{padding:20px}.eyebrow{font-size:10px;letter-spacing:2px}
+}
+@media(pointer:coarse){#pad,#mobile{display:flex}#hints{display:none}#full{display:none}}
+@media(max-height:510px){#pad{bottom:78px;width:96px;height:96px}#mobile{bottom:72px}#place .eyebrow{display:none}#hints{display:none}footer{bottom:15px}header{top:14px}}
+@media(max-width:465px){#map span{display:none}#map{width:42px;padding:0}#shoot{display:none}#hints{gap:7px}#hints>span:last-child{display:none}.brand{font-size:22px}}
+@media(max-width:360px){.brand{font-size:19px;gap:6px}.brand svg{width:21px}nav{gap:5px}.round{width:34px;height:34px}#hints{font-size:12px}kbd{min-width:19px;padding:0 3px}}
+#action.rest{top:auto;bottom:155px}
+#photoBar .pill{background:rgba(20,20,18,.7)}
+@media(max-height:510px){#action.rest{bottom:68px}}
+.tour-card{position:absolute;top:calc(89px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;width:max-content;max-width:calc(100% - 24px);padding:9px 12px 9px 16px;border:1px solid var(--line);border-radius:20px;background:#181812ed;pointer-events:auto;z-index:2}
+.tour-card strong,.tour-card small{display:block}.tour-card strong{font:23px/1.05 var(--serif)}.tour-card small{color:#e0d9c4;margin-top:4px;font-size:13px}
+.tour-buttons{display:flex;align-items:center;gap:7px}.tour-card .pill{height:42px;padding:0 13px;font-size:13px;white-space:nowrap}.tour-card .tour-primary{background:#ead6a5;color:#262015;border-color:#ffe8ac}.tour-card .tour-primary:hover{background:#fff0c9}
+#ui.touring :is(nav,footer,#reticle,#action,#pad,#mobile,#hints){display:none}
+@media(max-width:560px){.tour-card{top:calc(72px + env(safe-area-inset-top));flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 10px;text-align:center}.tour-card strong{font-size:20px}.tour-card small{font-size:12px}.tour-card .pill{height:44px}}
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="Walk through Stone &amp; Willow. Use WASD to move, drag to look, or open Controls."></canvas>
+<div id="edge" class="hud"></div>
+<div class="hud" id="ui">
+<header><div class="brand"><svg viewBox="0 0 34 42"><path d="M2 40V17a15 15 0 0 1 30 0v23H2Zm5 0V17a10 10 0 0 1 20 0v23M12 40V17a5 5 0 0 1 10 0v23M17 40V16"/></svg>Stone &amp; Willow</div>
+<nav><button id="sound" class="round" title="Sound · M" aria-label="Toggle sound"></button><button id="light" class="round" title="Time of day · T" aria-label="Time of day"></button><button id="shoot" class="round" title="Photo mode · P" aria-label="Photo mode"></button><button id="full" class="round" title="Full screen · F" aria-label="Full screen"></button><button id="guide" class="round" title="Controls · H" aria-label="Controls"></button></nav></header>
+<section id="tour-invite" class="tour-card" aria-label="Guided walk" hidden>
+ <div><strong>Follow the Light</strong><small id="tour-preview">A one-minute guided walk</small></div>
+ <div class="tour-buttons"><button class="pill tour-primary" id="tour-start">Start guided walk</button><button class="pill" id="tour-free">Explore freely</button></div>
+</section>
+<section id="tour-controls" class="tour-card" aria-label="Guided walk controls" hidden>
+ <div id="tour-status" role="status" aria-live="polite"><strong id="tour-scene">The Gallery</strong><small id="tour-count">1 of 3</small></div>
+ <div class="tour-buttons"><button class="pill tour-primary" id="tour-next" hidden>Next view</button><button class="pill" id="tour-exit">Take control</button></div>
+</section>
+<div id="reticle"></div>
+<button class="prompt" id="action" hidden></button>
+<div class="prompt" id="toast" style="opacity:0"></div>
+<footer><div id="place"><div id="level" class="eyebrow">Ground floor</div><h1 id="room">Garden Room</h1></div><button id="map" class="pill" title="Floor plan · Tab"></button></footer>
+<div id="hints"><span><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move</span><span id="drag"></span><span><kbd>E</kbd> Interact</span><span><kbd>Z</kbd> Zoom</span></div>
+<div id="pad"><div id="knob"></div></div><div id="mobile"><button class="round" id="zoom" aria-label="Zoom"></button><button class="round" id="duck" aria-label="Crouch"></button></div>
+</div>
+<div id="photoBar" hidden><button class="pill" id="minus">−</button><button class="pill" id="plus">+</button><button class="round snap" id="snap" aria-label="Take photo" title="Take photo"></button><button class="pill" id="done">Done</button></div><div id="shine"></div>
+<div id="shade" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading" class="panel"><div class="head"><h2 id="heading"></h2><button id="close" class="round" aria-label="Close"></button></div><div id="content"></div></section></div>
+<div id="load"><div>Stone &amp; Willow</div><span></span><small>Preparing the rooms</small></div>
+<script>window.onerror=(m)=>{if(document.querySelector('#load').style.opacity!=='0')document.querySelector('#load small').textContent=String(m).includes('WebGL')?'Enable hardware acceleration or try a WebGL 2 browser.':String(m).slice(0,120)}</script>
+<script src="house.js?v=8"></script><!-- parrocho.org: a way back to the home page, shown in the opening card only (it leaves with the card). Added outside the game; nothing in the game reads it. -->
+<style>#parrocho{display:inline-block;margin-top:6px;color:#f4e5c0;text-decoration:none;font:500 11px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase;pointer-events:auto}#parrocho:hover{color:#fff}#parrocho:focus-visible{outline:2px solid #fff;outline-offset:3px}</style>
+<script>(function(){var c=document.querySelector('#tour-invite>div');if(!c)return;var a=document.createElement('a');a.id='parrocho';a.href='../../';a.innerHTML='&larr; parrocho.org';c.appendChild(a)})()</script>
+</body></html>
