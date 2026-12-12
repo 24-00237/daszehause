@@ -98,7 +98,7 @@ const me=document.currentScript,STUDY=me&&me.dataset.study,REPO='24-00237/daszeh
 /* Revisions: [commit, folder the page lived in then, date, what changed]. The newest stop is always the live page.
    The folder is the repo path at that commit: 'zuhause/' before the 11 Dec 2026 move, 'studies/zuhause/' after it. */
 const REG={
- zuhause:{t:'das Zuhause',s:'zuhauseS2',v:'zuhauseV',now:'The cistern view draws the house above as X-ray lines.',rev:[
+ zuhause:{t:'das Zuhause',s:'zuhauseS2',v:'zuhauseV',now:'Sky reflections on the glass, water and metal, a soft glow at night, and soft corner shadows.',rev:[
   ['5a62832bd35f125948c47b9fde0e88d4e6b578df','','24 Nov 2026','First version on GitHub. The first two idea batches were already in: the colonnade, the diagonal pool, the cistern with its hanging glass chamber, the glass elevator core, the skylight and the roof solar.'],
   ['1fd536dddb837be22a1aeee0fc1ae25851de22e5','','24 Nov 2026','Study E, the first-home version, with a rough cost. Railings, a staff wing, a water loop, heat control, a smart home and the phase timeline.'],
   ['78df6b62eed398d7dfc9014a6a659bec25835a2a','','24 Nov 2026','Light shaft, water channel, tea house, cinema, stargazing deck and cornerstone. Walk-through, compare and the sun study.'],
@@ -106,42 +106,51 @@ const REG={
   ['eaa6e2510f677d3621f1de48a25753a6f00c54a6','','24 Nov 2026','Langit, the sky room. The cellar moved clear of the chamber behind a glass bridge; a library stair, bedrooms in the glass room and roller storm shutters.'],
   ['3e41d79c360ce5325158570194dc6c9c751fb0c6','','25 Nov 2026','A void round the core, a security and data room, elevator doors across the void, and storm shutters floor by floor.'],
   ['d53fd3c78c31b82dbf7ca132731ef1a263c817c8','zuhause/','25 Nov 2026','Its own page in Design Studies, with a title card and the controls gathered into Camera, Show and Tools menus.'],
-  ['5f23b2daba2aeac166bb6e90c9fd1717a21e2efd','zuhause/','26 Nov 2026','The cistern can flood to 200%, with solid ground in the half section.']]},
- fernweh:{t:'Fernweh',s:'fernwehS',v:'fernwehV',now:'Kept in step with the other studies since 25 Nov.',rev:[
+  ['5f23b2daba2aeac166bb6e90c9fd1717a21e2efd','zuhause/','26 Nov 2026','The cistern can flood to 200%, with solid ground in the half section.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/zuhause/','12 Dec 2026','The cistern view draws the house above as X-ray lines.']]},
+ fernweh:{t:'Fernweh',s:'fernwehS',v:'fernwehV',now:'Soft corner shadows, and lights that glow at night.',rev:[
   ['d1b505e4712390b7ea8fe84c88d645ac203986ce','fernweh/','25 Nov 2026','First drawing of the explorer yacht, docked at das Zuhause.'],
   ['23d88d5eb6043bd9266ac36c95f7c072c86a3c3c','fernweh/','25 Nov 2026','A new base design: dark gloss hull, two decks, 40 m wings and a raked bow. The Philippine flag corrected.'],
   ['ba872b981b60190c6f3d0df453765f650d37fe37','fernweh/','25 Nov 2026','The 25-idea batch.'],
   ['3dd9437188ec995765c9af94ac59ca087deefabd','fernweh/','25 Nov 2026','An underwater observatory and 15 more ideas. The observatory came out again in the next revision.'],
-  ['c9280a5fae63848dee93d11098118129f98d9c59','fernweh/','25 Nov 2026','Grouped menus, a performance mode, the loading screen, the tour and share previews.']]},
- bergruhe:{t:'Bergruhe',s:'bergruheS',v:'bergruheV',now:'Look up from any view, Heimweg in the garage, and X-ray ghost lines.',rev:[
-  ['64647eaf7fbcce9b0babcc070e9c61a876ef38cb','bergruhe/','25 Nov 2026','First drawing of the Alpine cabin.']]},
- heimweg:{t:'Heimweg',s:'heimwegS',v:'heimwegV',now:'A tyre width option, and no gap at the open doorways.',rev:[
+  ['c9280a5fae63848dee93d11098118129f98d9c59','fernweh/','25 Nov 2026','Grouped menus, a performance mode, the loading screen, the tour and share previews.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/fernweh/','12 Dec 2026','Kept in step with the other studies since 25 Nov.']]},
+ bergruhe:{t:'Bergruhe',s:'bergruheS',v:'bergruheV',now:'Soft corner shadows, and lights that glow at night.',rev:[
+  ['64647eaf7fbcce9b0babcc070e9c61a876ef38cb','bergruhe/','25 Nov 2026','First drawing of the Alpine cabin.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/bergruhe/','12 Dec 2026','Look up from any view, Heimweg in the garage, and X-ray ghost lines.']]},
+ heimweg:{t:'Heimweg',s:'heimwegS',v:'heimwegV',now:'Soft corner shadows, and lights that glow at night.',rev:[
   ['d08efb8a4c3cd65ed7a6d0a35a86149f39484e2e','heimweg/','26 Nov 2026','First drawing of the off-roader.'],
   ['75d58130715cc06536513ea8429a0dbb8ed15fc5','heimweg/','26 Nov 2026','Doors that open properly, with their own glass and a doorway.'],
   ['cd029b81d1473c7794a14f50d4007a023c18b81c','heimweg/','26 Nov 2026','A real cabin to sit in, a boot under a lift-up tailgate, and a steeper approach angle.'],
   ['abf18692f7d797e31be2add0d92ff0f4607e6da4','heimweg/','26 Nov 2026','A real B-pillar, a side-hinged tailgate, side tail lights, a taller stance and step boards.'],
   ['7ba4a0a033c32e4e96b8053f8514a42a733ce996','heimweg/','26 Nov 2026','Rear lamps, the spare wheel and high-lift jack, a 2.75 m base height and expedition gear.'],
-  ['46bd1e6212e794e5226b47fd74e255110c7a8f1a','heimweg/','26 Nov 2026','A wider body, a wider track and chunky flares.']]},
- denkraum:{t:'Denkraum',s:'denkraumS',v:'denkraumV',now:'Opens on the facade at night, with streets, traffic, trees and lamps below.',rev:[
-  ['6e24aaaae7cf5f26f747d5a4828b878000d6c078','denkraum/','26 Nov 2026','First drawing of the studio round its vault.']]},
- geborgenheit:{t:'Geborgenheit',s:'geborgenheitS',v:'geborgenheitV',now:'Drawn once, on 27 Nov, and kept in step with the other studies since.',rev:[]},
- sternweh:{t:'Sternweh',s:'sternwehS',v:'sternwehV',now:'Finishing touches: a faster first paint and eased light between views.',rev:[
+  ['46bd1e6212e794e5226b47fd74e255110c7a8f1a','heimweg/','26 Nov 2026','A wider body, a wider track and chunky flares.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/heimweg/','12 Dec 2026','A tyre width option, and no gap at the open doorways.']]},
+ denkraum:{t:'Denkraum',s:'denkraumS',v:'denkraumV',now:'Soft corner shadows where walls meet floors, and under things that stand on the ground.',rev:[
+  ['6e24aaaae7cf5f26f747d5a4828b878000d6c078','denkraum/','26 Nov 2026','First drawing of the studio round its vault.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/denkraum/','12 Dec 2026','Opened on the facade at night, with streets, traffic, trees and lamps below.']]},
+ geborgenheit:{t:'Geborgenheit',s:'geborgenheitS',v:'geborgenheitV',now:'Soft corner shadows where walls meet floors, and under things that stand on the ground.',rev:[
+  ['79974ecf49119f3346b082380026add1f901c073','studies/geborgenheit/','12 Dec 2026','Drawn once, on 27 Nov, and kept in step with the other studies since.']]},
+ sternweh:{t:'Sternweh',s:'sternwehS',v:'sternwehV',now:'Soft corner shadows where walls meet floors, and under things that stand on the ground.',rev:[
   ['9e476da1b7bda6cc4f8df9899b4b0c630cc9b226','sternweh/','27 Nov 2026','First drawing of the observatory home in the Atacama.'],
   ['4e546439113ee2b0d1f6df4b992bb814a2e0ab64','sternweh/','28 Nov 2026','First critique: structure, heat, floods, circulation, light and views.'],
   ['0091cdaf87a42fc2f2b3cea55d37e29ff216c5e6','sternweh/','28 Nov 2026','Second critique: glass sizes, heat, light locks, the arrival and water.'],
-  ['bacd6aafa1de728ebc3ce75245c2b8e32e0eeb44','sternweh/','28 Nov 2026','Third critique: a lighter lens, a clean sky, doors, fire and floods.']]},
- durchfahrt:{t:'Durchfahrt',plan:false,s:'durchfahrtS',v:'durchfahrtV',now:'Opens on the train, one tap per step: How it runs with cutaways and the junction, the typhoon story, then Build-out.',rev:[
+  ['bacd6aafa1de728ebc3ce75245c2b8e32e0eeb44','sternweh/','28 Nov 2026','Third critique: a lighter lens, a clean sky, doors, fire and floods.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/sternweh/','12 Dec 2026','Finishing touches: a faster first paint and eased light between views.']]},
+ durchfahrt:{t:'Durchfahrt',plan:false,s:'durchfahrtS',v:'durchfahrtV',now:'Soft corner shadows where walls meet floors, and under things that stand on the ground.',rev:[
   ['01a8167e8730fd676d24b05e7f5c6006a41e03ac','durchfahrt/','28 Nov 2026','First drawing: the network map, the journey timer, the 3D train and the typhoon story run.'],
   ['c5572c3f1e34fa08344fb01d183793eadd331bb0','durchfahrt/','28 Nov 2026','First critique: water-only crossings, slip order, the cab, the pods, a sectioned station and sound.'],
   ['17fb003fbd42898f89d0de72c891ec5d8c9b2e4d','durchfahrt/','28 Nov 2026','Second critique: a route true to the land, timer changes, orange stripes and the story express.'],
   ['f452820b760112f0024bb395bea34b61573cd0c4','durchfahrt/','28 Nov 2026','Keeping the line clear, and the third critique: cab screens with real slip times.'],
-  ['60fdb4c1034701b82cdf3a79fe22fcbd65733bfe','studies/durchfahrt/','12 Dec 2026','Opened on the typhoon story; a first How it runs tour under Show.']]},
- endlich:{t:'Endlich',s:'endlichS',v:'endlichV',now:'The vines drawn as vines: real plants with trunks and grapes near the drive, a leafy canopy beyond, swaying in the wind.',rev:[
+  ['60fdb4c1034701b82cdf3a79fe22fcbd65733bfe','studies/durchfahrt/','12 Dec 2026','Opened on the typhoon story; a first How it runs tour under Show.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/durchfahrt/','12 Dec 2026','Opened on the train, one tap per step: How it runs with cutaways and the junction, the typhoon story, then Build-out.']]},
+ endlich:{t:'Endlich',s:'endlichS',v:'endlichV',now:'Soft corner shadows where walls meet floors, and under things that stand on the ground.',rev:[
   ['8ab48468daffbe2f12c4a440315451af501de348','endlich/','11 Dec 2026','First drawing: the ring sunk into the vineyards by Lake Neusiedl, an embassy for each place, and the two drawn sheets.'],
   ['e690f43ad33b05209630720dd23d9e147ded8663','endlich/','11 Dec 2026','Warm afternoon light, wider windows, a planted roof, a limestone court and colonnade options.'],
   ['c98215a36e34fc4f3262e21302c62ed0ef9343e1','endlich/','11 Dec 2026','A limestone neoclassical facade and portico, a freestanding Doric colonnade, solar turned to the east and six turbines.'],
   ['1a7d72326fc932745bbcb2895b6fd98c0e20d8fb','endlich/','11 Dec 2026','The colonnade bowed round the house, with round arched heads on every window and the front door.'],
-  ['44f06f9c73568cde376f02e0c12dbc191165ebcd','studies/endlich/','11 Dec 2026','The cornice and carvings built on the colonnade; the entry hall view beside the round table.']]}
+  ['44f06f9c73568cde376f02e0c12dbc191165ebcd','studies/endlich/','11 Dec 2026','The cornice and carvings built on the colonnade; the entry hall view beside the round table.'],
+  ['79974ecf49119f3346b082380026add1f901c073','studies/endlich/','12 Dec 2026','The vines drawn as vines: real plants with trunks and grapes near the drive, a leafy canopy beyond, swaying in the wind.']]}
 };
 const R=REG[STUDY];if(!R)return;
 const BK='studioMine:'+STUDY,LS=window.localStorage;
