@@ -62,7 +62,7 @@ main{padding:calc(var(--top) + env(safe-area-inset-top)) max(var(--pad),env(safe
 .label{font:400 18px/1 var(--display);letter-spacing:.08em;color:var(--mute);margin:0}
 
 /* work toolbar */
-.worktop{display:flex;justify-content:space-between;align-items:center;margin:clamp(10px,1.6vw,22px) 0 18px;border-top:1px solid var(--line);padding-top:14px}
+.worktop{display:flex;justify-content:flex-end;align-items:center;margin:clamp(10px,1.6vw,22px) 0 18px;border-top:1px solid var(--line);padding-top:14px}
 .views{display:inline-flex;background:var(--menu);border-radius:18px;padding:3px}
 .views button{height:30px;padding:2px 14px 0;border-radius:15px;font:400 17px/1 var(--display);letter-spacing:.06em;color:var(--menu-fg)}
 .views button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
