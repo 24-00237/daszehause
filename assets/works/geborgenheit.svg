@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Section through Geborgenheit: rooms carved into the wall of a river gorge just above the water, a light well rising from an underground garden to the plateau with a thin waterfall and a glass lift, the vault beside the garden, and a lantern at the door"><rect width="100%" height="100%" fill="#e4ddd0"/>
+      <rect width="400" height="250" fill="#e4ddd0"/>
+      <path d="M0 40 H258 V250 H0Z" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <path d="M362 46 H400 V250 H340 V214 L352 170 L346 120 L358 80Z" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <path d="M0 40 H258 M362 46 H400" stroke="#2f4a3a" stroke-width="3"/>
+      <g fill="#2f4a3a"><circle cx="30" cy="34" r="7"/><circle cx="48" cy="31" r="9"/><circle cx="222" cy="33" r="7"/><circle cx="384" cy="39" r="8"/></g>
+      <rect x="258" y="212" width="82" height="38" fill="#4d6f6a"/><path d="M262 222h20M296 230h28M270 240h18" stroke="#8fb0aa" stroke-width="1.2"/>
+      <rect x="150" y="40" width="34" height="160" fill="#e9ece8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M153 40 V196" stroke="#8fb0aa" stroke-width="2"/>
+      <path d="M179 48 V198 M184 48 V198" stroke="#221d18" stroke-width=".6"/><rect x="178" y="70" width="7" height="12" fill="none" stroke="#221d18" stroke-width=".8"/>
+      <path d="M178 40 H274 V43 H178Z" fill="#8a5636"/>
+      <rect x="96" y="160" width="162" height="40" fill="#f1eee7" stroke="#221d18" stroke-width=".8"/>
+      <path d="M150 160 V200 M184 160 V200 M122 160 V200 M220 160 V200" stroke="#221d18" stroke-width=".8"/>
+      <g fill="#2f4a3a"><circle cx="160" cy="196" r="4"/><circle cx="170" cy="194" r="5"/><circle cx="163" cy="188" r="3.5"/></g>
+      <rect x="153" y="196" width="10" height="4" fill="#8fb0aa"/>
+      <circle cx="109" cy="182" r="9" fill="#a3a5a6" stroke="#221d18" stroke-width="1"/><circle cx="109" cy="182" r="7" fill="#8a5636"/><circle cx="109" cy="182" r="2.5" fill="none" stroke="#b08a4a" stroke-width="1.2"/>
+      <rect x="126" y="170" width="20" height="26" fill="none" stroke="#221d18" stroke-width=".6"/><path d="M126 178h20M126 186h20" stroke="#221d18" stroke-width=".5"/>
+      <rect x="226" y="176" width="32" height="5" fill="#8a5636"/><path d="M234 181v19M250 181v19" stroke="#8a5636" stroke-width="2"/>
+      <rect x="252" y="184" width="6" height="16" fill="#f0b44c" opacity=".85"/>
+      <rect x="258" y="200" width="16" height="6" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <path d="M270 200 V190" stroke="#221d18" stroke-width="1.2"/><circle cx="270" cy="188" r="3" fill="#f0b44c"/><circle cx="270" cy="188" r="7" fill="#f0b44c" opacity=".25"/>
+      <path d="M86 160 H258" stroke="#c9b27a" stroke-width="3"/>
+      <circle cx="232" cy="167" r="2.5" fill="#d2603a"/><rect x="230.5" y="169.5" width="3" height="6" fill="#d2603a"/>
+    </svg>

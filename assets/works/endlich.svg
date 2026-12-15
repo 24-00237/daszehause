@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Section through Endlich: a ring of concrete sunk into the plain under a grassy earth bank, the classical house half-sunk in its court with lamplit arches, a cistern below, and rows of vines running off to the right"><rect width="100%" height="100%" fill="#e4ddd0"/>
+      <rect width="400" height="250" fill="#e4ddd0"/>
+      <path d="M0 150 H400 V250 H0Z" fill="#d6cdbd"/>
+      <path d="M0 150 C30 148 52 118 88 114 C100 113 108 118 114 126 V150Z" fill="#b5b48c" stroke="#221d18" stroke-width=".8"/>
+      <g stroke="#7d7a55" stroke-width=".6" opacity=".7"><path d="M40 140l8-12M54 138l8-14M68 136l8-16M82 134l8-14M96 134l8-10"/></g>
+      <path d="M298 150 C306 142 314 141 326 150Z" fill="#b5b48c" stroke="#221d18" stroke-width=".8"/>
+      <rect x="114" y="150" width="184" height="44" fill="#ebe4d6"/>
+      <rect x="92" y="126" width="22" height="68" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/><rect x="298" y="146" width="20" height="48" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <rect x="100" y="164" width="12" height="22" fill="#f0b44c" opacity=".85"/><rect x="300" y="164" width="12" height="22" fill="#f0b44c" opacity=".85"/>
+      <rect x="92" y="194" width="226" height="6" fill="#221d18"/>
+      <rect x="168" y="200" width="76" height="26" fill="#9fb3b8" stroke="#221d18" stroke-width=".8"/><path d="M180 200v26M194 200v26M208 200v26M222 200v26M236 200v26" stroke="#221d18" stroke-width=".5"/>
+      <rect x="152" y="140" width="108" height="54" fill="#f1eee7" stroke="#221d18" stroke-width=".8"/>
+      <rect x="164" y="120" width="84" height="20" fill="#e6dccb" stroke="#221d18" stroke-width=".8"/><path d="M168 126h76" stroke="#7d8a9a" stroke-width="3"/>
+      <g fill="#f0b44c" opacity=".9"><rect x="160" y="156" width="10" height="30"/><rect x="178" y="156" width="10" height="30"/><rect x="224" y="156" width="10" height="30"/><rect x="242" y="156" width="10" height="30"/></g>
+      <circle cx="206" cy="158" r="5" fill="#f0b44c"/><path d="M206 140v13" stroke="#221d18" stroke-width=".6"/>
+      <path d="M140 194V156a8 8 0 0 1 16 0V194M260 194V156a8 8 0 0 1 16 0V194" fill="none" stroke="#221d18" stroke-width="1.2"/><rect x="138" y="138" width="140" height="5" fill="#cbc4b6" stroke="#221d18" stroke-width=".8"/>
+      <rect x="196" y="132" width="20" height="62" fill="#9fb3b8" opacity=".7" stroke="#221d18" stroke-width=".6"/>
+      <path d="M62 118v-22M56 98h12v16H56z" fill="none" stroke="#221d18" stroke-width="1"/>
+      <g fill="#6f7a4a"><ellipse cx="336" cy="142" rx="4" ry="7"/><ellipse cx="350" cy="142" rx="4" ry="7"/><ellipse cx="364" cy="142" rx="4" ry="7"/><ellipse cx="378" cy="142" rx="4" ry="7"/><ellipse cx="392" cy="142" rx="4" ry="7"/></g>
+      <g stroke="#221d18" stroke-width=".8"><path d="M336 150v-4M350 150v-4M364 150v-4M378 150v-4M392 150v-4"/></g>
+      <rect x="328" y="128" width="3" height="22" fill="#c8452c"/>
+    </svg>

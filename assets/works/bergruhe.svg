@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Elevation of Bergruhe: a dark timber cabin with a diagonal roof rising toward the valley, a glass wall, a cantilevered glass room and a concrete base set into a snowy slope"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfdbe4"/><stop offset="100%" stop-color="#e9eef2"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#bg)"/>
+      <path d="M0 120 L50 86 L84 104 L132 62 L178 98 L214 78 L262 110 L310 70 L352 96 L400 80 V250 H0Z" fill="#b9c3cc"/>
+      <path d="M118 74 L132 62 L146 74 L139 78 L132 72 L125 78Z M298 80 L310 70 L322 80 L316 83 L310 78 L304 83Z" fill="#f4f6f8"/>
+      <path d="M0 150 L400 214 V250 H0Z" fill="#f4f6f8"/>
+      <g fill="#2f4a3a"><path d="M24 150 l10 -30 l10 30z"/><path d="M44 154 l8 -24 l8 24z"/><path d="M356 214 l9 -28 l9 28z"/></g>
+      <path d="M150 196 L274 196 L274 212 L150 212Z" fill="#cfc9be" stroke="#221d18" stroke-width=".8"/>
+      <path d="M150 160 L150 196 L274 196 L274 146 Z" fill="#c9c3b8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M150 160 L150 110 L274 70 L274 146 Z" fill="#24201d"/>
+      <path d="M144 112 L282 66 L283 70 L145 116Z" fill="#2a2b2d"/>
+      <path d="M144 110 L282 64 L282 66 L144 112Z" fill="#f4f6f8"/>
+      <rect x="236" y="84" width="38" height="62" fill="#9fb3ba" stroke="#1b1b1b"/>
+      <path d="M249 84 v62 M262 84 v62 M236 120 h38" stroke="#1b1b1b" stroke-width="1.2"/>
+      <rect x="274" y="122" width="44" height="24" fill="#9fb3ba" stroke="#1b1b1b"/><rect x="273" y="118" width="46" height="4" fill="#f4f6f8"/>
+      <rect x="216" y="108" width="12" height="38" fill="#8d8881"/><rect x="214" y="60" width="16" height="10" fill="#8d8881"/>
+      <path d="M178 180 h14 v16 h-14z M206 178 h22 v12 h-22z" fill="#9fb3ba" stroke="#1b1b1b"/>
+      <ellipse cx="126" cy="196" rx="14" ry="4" fill="#6f4a2e"/><rect x="112" y="186" width="28" height="10" fill="#6f4a2e"/>
+      <circle cx="244" cy="140" r="3" fill="#c8452c"/>
+    </svg>

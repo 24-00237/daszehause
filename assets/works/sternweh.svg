@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Section through Sternweh at night: a shallow glass lens on the desert, rooms sunk below it round a sunken court, panelled hallways in the ground on either side, a stair cut down to the door and low amber lights along the path, under the Milky Way"><rect width="100%" height="100%" fill="#1c1f33"/>
+      <rect width="400" height="250" fill="#1c1f33"/>
+      <path d="M-10 70 C80 40 170 30 250 -10 L290 -10 C210 40 110 70 -10 110Z" fill="#c9c6d8" opacity=".12"/>
+      <path d="M10 76 C90 50 170 38 236 6" fill="none" stroke="#c9c6d8" stroke-width="10" opacity=".1"/>
+      <g fill="#efe9de"><circle cx="40" cy="30" r="1.2"/><circle cx="96" cy="18" r=".9"/><circle cx="150" cy="58" r="1.4"/><circle cx="210" cy="22" r="1"/><circle cx="262" cy="70" r="1.2"/><circle cx="318" cy="34" r="1.6"/><circle cx="356" cy="88" r="1"/><circle cx="380" cy="20" r=".9"/><circle cx="70" cy="96" r=".8"/><circle cx="300" cy="108" r=".8"/><circle cx="120" cy="40" r=".7"/><circle cx="182" cy="44" r=".7"/></g>
+      <path d="M0 150 H400 V250 H0Z" fill="#c9b195"/>
+      <path d="M118 150 H282 V188 H226 V196 H174 V188 H118Z" fill="#e8e1d4" stroke="#221d18" stroke-width=".8"/>
+      <path d="M118 150 Q200 128 282 150" fill="none" stroke="#efe9de" stroke-width="1.8"/>
+      <path d="M118 150 Q200 128 282 150" fill="none" stroke="#221d18" stroke-width=".6"/>
+      <g stroke="#221d18" stroke-width=".6"><path d="M140 150 V188 M160 150 V188 M240 150 V188 M260 150 V188"/></g>
+      <rect x="98" y="168" width="14" height="20" fill="#f3d9a8" stroke="#221d18" stroke-width=".8"/><rect x="288" y="168" width="14" height="20" fill="#f3d9a8" stroke="#221d18" stroke-width=".8"/>
+      <path d="M99 168 h12 M289 168 h12" stroke="#b08a4a" stroke-width="1.6"/>
+      <path d="M302 188 H312 V184 H316 V180 H320 V176 H324 V172 H328 V168 H332 V164 H336 V160 H340 V156 H344 V152 H348 V150" fill="none" stroke="#221d18" stroke-width=".9"/>
+      <rect x="128" y="182" width="12" height="6" fill="#8a6a4a"/><circle cx="200" cy="193" r="2" fill="#4b4f96"/>
+      <g fill="#f2b257"><circle cx="356" cy="149" r="1.6"/><circle cx="368" cy="149" r="1.6"/><circle cx="380" cy="149" r="1.6"/><circle cx="392" cy="149" r="1.6"/></g>
+      <g fill="#f2b257" opacity=".25"><circle cx="356" cy="149" r="4.5"/><circle cx="368" cy="149" r="4.5"/><circle cx="380" cy="149" r="4.5"/><circle cx="392" cy="149" r="4.5"/></g>
+      <path d="M0 150 H118 M282 150 H400" stroke="#221d18" stroke-width=".9"/>
+    </svg>

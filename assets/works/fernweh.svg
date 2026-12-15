@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Profile of Fernweh: a dark explorer yacht with stacked rounded decks and two tall raked wing sails"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfe0e6"/><stop offset="58%" stop-color="#e3ecee"/><stop offset="58%" stop-color="#2a6f86"/><stop offset="100%" stop-color="#1d5a70"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#bg)"/>
+      <path d="M58 150 L330 150 L352 132 L60 138 Z" fill="#1d2226"/>
+      <path d="M62 156 L336 156" stroke="#ff5a1f" stroke-width="2"/>
+      <path d="M60 138 L352 132 L344 156 L66 160 Z" fill="#2a3036"/>
+      <rect x="140" y="118" width="130" height="16" rx="8" fill="#3e4247"/><rect x="146" y="121" width="118" height="7" fill="#9fb7c2"/>
+      <rect x="165" y="103" width="80" height="15" rx="7" fill="#3e4247"/><rect x="170" y="106" width="70" height="6" fill="#9fb7c2"/>
+      <rect x="185" y="92" width="38" height="11" rx="5" fill="#3e4247"/>
+      <path d="M290 132 L272 18 L284 16 L306 132 Z" fill="#c9d3d6" stroke="#1d2226" stroke-width=".8"/>
+      <path d="M112 136 L94 22 L106 20 L128 136 Z" fill="#c9d3d6" stroke="#1d2226" stroke-width=".8"/>
+      <path d="M30 158 L56 158 L58 152 L32 152 Z" fill="#6b3a1c"/>
+    </svg>
