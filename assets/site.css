@@ -3,7 +3,7 @@
    The studies under studies/ keep their own look and do not load this file. */
 :root{color-scheme:light;--bg:#fff;--fg:#000;--mute:#6e6e6e;--line:#e6e6e6;--menu:#efefef;--menu-fg:#555;--ring:rgba(0,0,0,.08);
  --display:"Bebas Neue","Arial Narrow",Impact,sans-serif;--text:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
- --pad:max(20px,4vw);--top:72px}
+ --pad:max(20px,4vw);--bt:clamp(18px,2.2vw,32px);--top:calc(58px + var(--bt))}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f0f0f;--fg:#f3f3f1;--mute:#9b9b98;--line:#272727;--menu:#1d1d1d;--menu-fg:#b9b9b6;--ring:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -17,7 +17,7 @@ img{display:block;max-width:100%}
 
 /* top bar */
 .bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:calc(14px + env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) 14px max(var(--pad),env(safe-area-inset-left));
+ padding:calc(var(--bt) + env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) 14px max(var(--pad),env(safe-area-inset-left));
  background:linear-gradient(var(--bg) 55%,transparent)}
 .brand{display:flex;align-items:center;gap:16px;min-width:0}
 /* the home page's swapping headline sits in the top bar beside the logo (Andre's ask, 15 Dec 2026) */
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .menubtn{padding:0 16px;font:400 18px/1 var(--display);letter-spacing:.06em;gap:8px;padding-top:2px}
 .menubtn i{display:block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
 .menubtn[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
-.nav{position:fixed;z-index:29;top:calc(62px + env(safe-area-inset-top));right:max(var(--pad),env(safe-area-inset-right));min-width:230px;
+.nav{position:fixed;z-index:29;top:calc(var(--bt) + 48px + env(safe-area-inset-top));right:max(var(--pad),env(safe-area-inset-right));min-width:230px;
  background:var(--menu);border-radius:18px;padding:10px 8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);
  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
