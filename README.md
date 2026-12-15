@@ -86,7 +86,7 @@ It opens with an arrival at dusk: Heimweg up the drive and into its garage, then
 
 A separate project, not one of the Design Studies: a first-person walk through a fictional neoclassical villa by the sea, from the reflecting court past the Ionic portico and the rotunda to the west gallery, the east library and the sea terrace. Find one architectural detail in each of the six spaces and the field journal fills in. Walk with W A S D, look with the mouse; Light, Balanced and Ultra graphics; golden hour, midday, dusk and night (moon, stars, lit lanterns and a glowing pool). A spoken guide reads each study aloud with the browser's own voice (Settings > Spoken guide; silent while sound is off). On an iPhone, a pad walks and a drag looks. One self-contained file that works offline.
 
-**Live:** https://parrocho.org/games/villa-aurelia/ · Field guide (PDF): https://parrocho.org/games/villa-aurelia/villa-aurelia-guide.pdf
+**Offline for now** (since 15 Dec 2026): https://parrocho.org/games/villa-aurelia/ shows a short "back soon" page. The game, its field guide and `patch/` are kept in git history; see CLAUDE.md to bring them back.
 
 ## Stone & Willow — Game
 
