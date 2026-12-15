@@ -37,15 +37,14 @@
   // ---- the ring: square covers standing round a circle, each facing along its radius, turning slowly
   var N=W.length,cards=[],now=document.getElementById('now'),TILT=17;
   function build(){
-    var big=wrap.clientWidth>700,copies=big?5:3,R=Math.min(wrap.clientWidth*(big?.28:.37),380,(innerHeight-330)*(big?.75:1)),c=Math.round(R*(big?.4:.46));
+    var big=wrap.clientWidth>700,copies=1,R=Math.min(wrap.clientWidth*(big?.28:.37),380,(innerHeight-330)*(big?.75:1)),c=Math.round(R*(big?.4:.48));
     var tot=N*copies;ring.textContent='';cards=[];
     for(var j=0;j<tot;j++){
       var i=j%N,w=W[i],b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
       b.style.width=b.style.height=c+'px';b.style.setProperty('--px',w.px||'50%');
       b.style.transform='translate(-50%,-50%) rotateY('+(360*j/tot)+'deg) translateZ('+R.toFixed(1)+'px) rotateY(90deg)';
       b.setAttribute('aria-label',w.name+', '+w.kind+'. Open details');
-      if(j>=N){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
-      b.innerHTML='<span class="cv"><img alt="" decoding="async"></span>';b.querySelector('img').src=pic(w);
+            b.innerHTML='<span class="cv"><img alt="" decoding="async"></span>';b.querySelector('img').src=pic(w);
       ring.appendChild(b);cards.push(b);
     }
     wrap.style.height=Math.round(c*1.6+2*R*Math.sin(TILT*Math.PI/180)*1.15+40)+'px';
@@ -95,7 +94,7 @@
   l.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();if(peek)peek.classList.remove('on');show(+a.dataset.i,a)});
   if(peek&&!touch){
     var img=peek.querySelector('img');
-    l.addEventListener('mouseover',function(e){var a=e.target.closest('a');if(a){img.src=a.dataset.pic;peek.classList.add('on')}});
+    l.addEventListener('mouseover',function(e){var t=e.target.closest('.nm'),a=t&&t.closest('a');if(a){img.src=a.dataset.pic;peek.classList.add('on')}else peek.classList.remove('on')});
     l.addEventListener('mouseleave',function(){peek.classList.remove('on')});
     l.addEventListener('mousemove',function(e){peek.style.left=e.clientX+'px';peek.style.top=e.clientY+'px'});
   }
