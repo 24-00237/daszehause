@@ -55,7 +55,7 @@
   // size the ring so it, the hint under it and the footer all fit on one screen
   function fit(){
     if(g.hidden)return;
-    var big=wrap.clientWidth>700,minR=50,R=Math.min(wrap.clientWidth*(big?.28:.33),380);
+    var big=wrap.clientWidth>700,minR=50,R=Math.min(wrap.clientWidth*(big?.31:.33),400);
     var corner=document.querySelector('.corner');
     var foot=corner?window.innerHeight-corner.getBoundingClientRect().top:60,hh=g.getBoundingClientRect().bottom-wrap.getBoundingClientRect().bottom;
     var top=wrap.getBoundingClientRect().top+window.scrollY,avail=window.innerHeight-top-foot-hh-8;
