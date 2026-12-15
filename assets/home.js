@@ -44,12 +44,10 @@
     rec.appendChild(a);
   });
   function label(i){
-    if(i===cur||!W[i])return;cur=i;var old=lw.firstElementChild,nu=document.createElement('span');
-    nu.textContent=W[i].name;
-    if(still.matches||!old){lw.textContent='';lw.appendChild(nu);return}
-    nu.className='in';lw.appendChild(nu);old.className='out';
-    requestAnimationFrame(function(){requestAnimationFrame(function(){nu.className=''})});
-    setTimeout(function(){old.remove()},600);
+    if(i===cur||!W[i])return;cur=i;var nu=document.createElement('span');nu.textContent=W[i].name;
+    lw.textContent='';lw.appendChild(nu);
+    if(still.matches)return;
+    nu.className='in';requestAnimationFrame(function(){requestAnimationFrame(function(){nu.className=''})});
   }
   // the work nearest the top of the record is the one the label names
   function topmost(a){var k=Math.round(((-a%360)+360)%360/(360/N))%N;return k}
