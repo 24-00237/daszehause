@@ -37,11 +37,9 @@
   <div class="views" role="group" aria-label="Show work as"><button type="button" data-view="gallery" aria-pressed="true">Gallery</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
 </div>
 <div class="deck" id="gallery">
-  <div class="record" id="record" role="list" aria-label="Work, on a turning record">
-    <div class="sheen" aria-hidden="true"></div>
-    <div class="reclabel" aria-hidden="true"><span class="ln">Now showing</span><span class="lw"><span>das Zuhause</span></span></div>
-  </div>
-  <p class="hint">Tap a work to open it. Drag to spin.</p>
+  <div class="ring-wrap" id="ring-wrap" role="group" aria-label="Work, as album covers on a turning ring"><div class="ring" id="ring"></div></div>
+  <p class="now" id="now" aria-hidden="true"></p>
+  <p class="hint">Click a cover to open it. Drag to turn the ring.</p>
 </div>
 <ul class="list" id="list" hidden aria-label="Work, as a list"></ul>
 <div class="peek" aria-hidden="true"><img alt=""></div>

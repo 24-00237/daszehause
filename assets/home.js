@@ -1,7 +1,7 @@
-/* Home page: the works on a turning record (Gallery) or as a List, and a details panel
+/* Home page: the works as square album covers on a turning ring (Gallery) or as a List, and a details panel
    with an Explore section that opens when a work is clicked. Data: assets/works.js. */
 (function(){
-  var W=window.WORKS||[],g=document.getElementById('gallery'),rec=document.getElementById('record'),l=document.getElementById('list'),peek=document.querySelector('.peek');
+  var W=window.WORKS||[],g=document.getElementById('gallery'),wrap=document.getElementById('ring-wrap'),ring=document.getElementById('ring'),l=document.getElementById('list'),peek=document.querySelector('.peek');
   var touch=window.matchMedia('(hover: none)').matches,still=window.matchMedia('(prefers-reduced-motion: reduce)');
   function pic(w){return 'assets/works/'+w.slug+'.svg'}
   function href(w){return 'studies/'+w.slug+'/'}
@@ -34,63 +34,55 @@
   info.addEventListener('touchstart',function(e){sy=info.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
   info.addEventListener('touchend',function(e){if(sy!==null&&e.changedTouches[0].clientY-sy>90)hide();sy=null},{passive:true});
 
-  // ---- the record
-  var N=W.length,lw=rec.querySelector('.lw'),cur=-1;
-  W.forEach(function(w,i){
-    var a=document.createElement('a');a.className='slot';a.href=href(w);a.setAttribute('role','listitem');
-    a.setAttribute('aria-label',w.name+', '+w.kind+'. Open details');a.dataset.i=i;
-    a.style.setProperty('--a',(360*i/N)+'deg');a.style.setProperty('--px',w.px||'50%');
-    a.innerHTML='<span class="disc"><img alt="" decoding="async"></span>';a.querySelector('img').src=pic(w);
-    rec.appendChild(a);
-  });
-  function label(i){
-    if(i===cur||!W[i])return;cur=i;var nu=document.createElement('span');nu.textContent=W[i].name;
-    lw.textContent='';lw.appendChild(nu);
-    if(still.matches)return;
-    nu.className='in';requestAnimationFrame(function(){requestAnimationFrame(function(){nu.className=''})});
+  // ---- the ring: square covers standing round a circle, each facing along its radius, turning slowly
+  var N=W.length,cards=[],now=document.getElementById('now'),TILT=17;
+  function build(){
+    var big=wrap.clientWidth>700,copies=big?5:3,R=Math.min(wrap.clientWidth*(big?.28:.37),380,(innerHeight-330)*(big?.75:1)),c=Math.round(R*(big?.4:.46));
+    var tot=N*copies;ring.textContent='';cards=[];
+    for(var j=0;j<tot;j++){
+      var i=j%N,w=W[i],b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
+      b.style.width=b.style.height=c+'px';b.style.setProperty('--px',w.px||'50%');
+      b.style.transform='translate(-50%,-50%) rotateY('+(360*j/tot)+'deg) translateZ('+R.toFixed(1)+'px) rotateY(90deg)';
+      b.setAttribute('aria-label',w.name+', '+w.kind+'. Open details');
+      if(j>=N){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
+      b.innerHTML='<span class="cv"><img alt="" decoding="async"></span>';b.querySelector('img').src=pic(w);
+      ring.appendChild(b);cards.push(b);
+    }
+    wrap.style.height=Math.round(c*1.6+2*R*Math.sin(TILT*Math.PI/180)*1.15+40)+'px';
   }
-  // the work nearest the top of the record is the one the label names
-  function topmost(a){var k=Math.round(((-a%360)+360)%360/(360/N))%N;return k}
-  var ang=0,vel=0,BASE=6,hover=false,drag=null,t0=0,moved=false;   // BASE: degrees a second (one turn a minute)
-  function set(){rec.style.setProperty('--spin',ang.toFixed(3)+'deg');if(!hover)label(topmost(ang))}
+  build();
+  var rw=wrap.clientWidth;window.addEventListener('resize',function(){if(Math.abs(wrap.clientWidth-rw)>40){rw=wrap.clientWidth;build()}});
+  var ang=0,vel=0,BASE=7,hover=false,drag=null,t0=0,moved=false;   // BASE: degrees a second
+  function set(){ring.style.transform='rotateX('+(-TILT)+'deg) rotateY('+ang.toFixed(3)+'deg)'}
   function step(t){
     var dt=Math.min(0.05,(t-(t0||t))/1000);t0=t;
     if(!drag&&!g.hidden){
-      if(Math.abs(vel)>0.5){ang+=vel*dt;vel*=Math.pow(0.12,dt)}
+      if(Math.abs(vel)>0.5){ang+=vel*dt;vel*=Math.pow(0.15,dt)}
       else if(!hover&&!open&&!still.matches)ang+=BASE*dt;
       set();
     }
     requestAnimationFrame(step);
   }
   set();requestAnimationFrame(step);
-
-  rec.addEventListener('mouseover',function(e){if(touch)return;var s=e.target.closest('.slot');hover=!!s;if(s)label(+s.dataset.i)});
-  rec.addEventListener('mouseleave',function(){hover=false});
-  rec.addEventListener('focusin',function(e){var s=e.target.closest('.slot');if(s){hover=true;label(+s.dataset.i)}});
-  rec.addEventListener('focusout',function(){hover=false});
-
-  var hint=g.querySelector('.hint');if(hint)hint.textContent=touch?'Tap a work to open it. Swipe round to spin.':'Click a work to open it. Drag to spin.';
-  // drag or swipe turns the record; a press that barely moves is a click
-  function angle(e){var r=rec.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI}
-  rec.addEventListener('pointerdown',function(e){
-    if(e.button>0)return;drag={a:angle(e),x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};moved=false;vel=0;
-  });
+  function name(i){if(i<0){now.textContent='';return}var w=W[i];now.textContent=w.name;var sm=document.createElement('small');sm.textContent=w.kind;now.appendChild(sm)}
+  wrap.addEventListener('mouseover',function(e){if(touch)return;var b=e.target.closest('.card');hover=!!b;name(b?+b.dataset.i:-1)});
+  wrap.addEventListener('mouseleave',function(){hover=false;name(-1)});
+  wrap.addEventListener('focusin',function(e){var b=e.target.closest('.card');if(b){hover=true;name(+b.dataset.i)}});
+  wrap.addEventListener('focusout',function(){hover=false;name(-1)});
+  // drag or swipe sideways to turn it; a press that barely moves is a click
+  wrap.addEventListener('pointerdown',function(e){if(e.button>0)return;drag={x:e.clientX,y:e.clientY,lx:e.clientX,t:performance.now(),id:e.pointerId,touch:e.pointerType==='touch'};moved=false;vel=0});
   window.addEventListener('pointermove',function(e){
     if(!drag||e.pointerId!==drag.id)return;
-    if(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){moved=true;rec.classList.add('drag');try{rec.setPointerCapture(e.pointerId)}catch(_){}}
-    if(!moved)return;
-    var a=angle(e),d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;
-    var now=performance.now(),dt=Math.max(1,now-drag.t)/1000;
-    ang+=d;vel=vel*0.6+(d/dt)*0.4;drag.a=a;drag.t=now;set();
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!moved){if(Math.hypot(dx,dy)<7)return;if(drag.touch&&Math.abs(dy)>Math.abs(dx)){drag=null;return}moved=true;wrap.classList.add('drag')}
+    var d=(e.clientX-drag.lx)*.35,now2=performance.now(),dt=Math.max(1,now2-drag.t)/1000;
+    ang+=d;vel=vel*.6+(d/dt)*.4;drag.lx=e.clientX;drag.t=now2;set();
   });
-  function up(e){if(!drag||e.pointerId!==drag.id)return;drag=null;rec.classList.remove('drag');if(!moved)vel=0;vel=Math.max(-720,Math.min(720,vel))}
-  window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
-  rec.addEventListener('click',function(e){
-    var s=e.target.closest('.slot');if(!s)return;e.preventDefault();
-    if(moved){moved=false;return}
-    show(+s.dataset.i,s);
-  });
-  rec.addEventListener('dragstart',function(e){e.preventDefault()});
+  function up(e){if(!drag||e.pointerId!==drag.id)return;drag=null;wrap.classList.remove('drag');if(!moved)vel=0;vel=Math.max(-540,Math.min(540,vel))}
+  window.addEventListener('pointerup',up);window.addEventListener('pointercancel',function(e){if(drag&&e.pointerId===drag.id){drag=null;wrap.classList.remove('drag')}});
+  wrap.addEventListener('click',function(e){var b=e.target.closest('.card');if(!b)return;if(moved){moved=false;return}show(+b.dataset.i,b)});
+  wrap.addEventListener('dragstart',function(e){e.preventDefault()});
+  var hint=g.querySelector('.hint');if(hint)hint.textContent=touch?'Tap a cover to open it. Swipe sideways to turn the ring.':'Click a cover to open it. Drag to turn the ring.';
 
   // ---- List
   W.forEach(function(w,i){
