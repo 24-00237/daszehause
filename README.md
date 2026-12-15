@@ -98,7 +98,7 @@ A separate project, not one of the Design Studies: a walk through a house of sto
 
 The Design Studies page introduces the eight Design Studies (the places: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich) and the Models (the objects that travel between them: Heimweg, with Nebelfänger, the arsenal and the wardrobe still to come), with a star map of how they connect: https://parrocho.org/studies/
 
-The site lives at https://parrocho.org/, Andre's portfolio: a home page with a Gallery and a List of the work, a dark mode and a live Manila clock, and About, Archives, Playground, Contact and Legal pages. The old addresses (https://24-00237.github.io/daszehause/ and the study folders at the root) forward to the new ones, shared setups included.
+The site lives at https://parrocho.org/, Andre's portfolio: a home page that shows the work on a turning record or as a List, with each work opening into its details and an Explore button, a dark mode and a live Manila clock, and About, Archives, Playground, Contact and Legal pages. The old addresses (https://24-00237.github.io/daszehause/ and the study folders at the root) forward to the new ones, shared setups included.
 
 ## Floor plans, sharing a setup, revisions, design notes and full screen
 

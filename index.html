@@ -30,15 +30,35 @@
 </header>
 <nav class="nav" id="nav" aria-label="Main"><a href="./" aria-current="page">Index</a><a href="about/">About</a><a href="archives/">Archives</a><a href="playground/">Playground</a><a href="contact/">Contact</a></nav>
 <main id="main">
-<h1 class="display">Andre<br>Parrocho</h1>
+<h1 class="vh">Andre Parrocho</h1>
 <p class="lede">I design <span class="swap" data-words="residences|sanctuaries|estates|journeys"><span>residences</span></span></p>
 <div class="worktop">
   <p class="label">Work</p>
   <div class="views" role="group" aria-label="Show work as"><button type="button" data-view="gallery" aria-pressed="true">Gallery</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
 </div>
-<div class="gallery" id="gallery" aria-label="Work, as a gallery"></div>
+<div class="deck" id="gallery">
+  <div class="record" id="record" role="list" aria-label="Work, on a turning record">
+    <div class="sheen" aria-hidden="true"></div>
+    <div class="reclabel" aria-hidden="true"><span class="ln">Now showing</span><span class="lw"><span>das Zuhause</span></span></div>
+  </div>
+  <p class="hint">Tap a work to open it. Drag to spin.</p>
+</div>
 <ul class="list" id="list" hidden aria-label="Work, as a list"></ul>
 <div class="peek" aria-hidden="true"><img alt=""></div>
+<div class="shade" id="shade" hidden></div>
+<aside class="info" id="info" role="dialog" aria-modal="true" aria-labelledby="info-name" hidden>
+  <button type="button" class="x" id="info-x">Close</button>
+  <div class="info-pic"><img id="info-img" alt=""></div>
+  <h2 id="info-name"></h2>
+  <dl class="facts" id="info-facts"></dl>
+  <p class="desc" id="info-desc"></p>
+  <section class="explore" aria-labelledby="explore-h">
+    <h3 id="explore-h">Explore</h3>
+    <p>Step inside the 3D study and look around.</p>
+    <a class="go3d" id="info-go" href="studies/"></a>
+    <a class="more" href="studies/">All Design Studies</a>
+  </section>
+</aside>
 <noscript><ul class="list"><li><a href="studies/"><span class="nm">Design Studies</span></a></li><li><a href="playground/"><span class="nm">Playground</span></a></li></ul></noscript>
 </main>
 <footer class="corner">

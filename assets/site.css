@@ -58,28 +58,59 @@ main{padding:calc(var(--top) + env(safe-area-inset-top)) max(var(--pad),env(safe
 .label{font:400 18px/1 var(--display);letter-spacing:.08em;color:var(--mute);margin:0}
 
 /* work toolbar */
-.worktop{display:flex;justify-content:space-between;align-items:center;margin:clamp(48px,8vw,110px) 0 18px;border-top:1px solid var(--line);padding-top:14px}
+.worktop{display:flex;justify-content:space-between;align-items:center;margin:clamp(22px,3vw,40px) 0 18px;border-top:1px solid var(--line);padding-top:14px}
 .views{display:inline-flex;background:var(--menu);border-radius:18px;padding:3px}
 .views button{height:30px;padding:2px 14px 0;border-radius:15px;font:400 17px/1 var(--display);letter-spacing:.06em;color:var(--menu-fg)}
 .views button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
-/* gallery: circles that drift, lift on hover (tap on iPhone) and loop */
-.gallery{position:relative}
-.set{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(20px,5vw,90px);row-gap:clamp(10px,2vw,30px);padding-bottom:clamp(10px,2vw,30px)}
-.orb{display:block;text-decoration:none;justify-self:center;width:var(--s,78%);margin-top:var(--y,0);animation:drift var(--d,8s) ease-in-out var(--dl,0s) infinite alternate}
-.disc{display:block;position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--ring);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.disc img{width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%}
-.cap{display:block;text-align:center;margin-top:12px;font:400 clamp(22px,2.3vw,32px)/1 var(--display);letter-spacing:.03em;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s}
-.cap small{display:block;font:500 11px/1.4 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:4px}
-@media (hover:hover){.orb:hover .disc,.orb:focus-visible .disc{transform:translateY(-26px) scale(1.03);box-shadow:0 30px 50px -28px rgba(0,0,0,.55),0 0 0 1px var(--ring)}
- .orb:hover .cap,.orb:focus-visible .cap{opacity:1;transform:none}}
-.orb.lift .disc{transform:translateY(-22px) scale(1.03);box-shadow:0 30px 50px -28px rgba(0,0,0,.55),0 0 0 1px var(--ring)}
-.orb.lift .cap{opacity:1;transform:none}
-@media (hover:none){.cap{opacity:.85;transform:none}}
-@keyframes drift{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
-.sentinel{height:1px}
-@media (min-width:1100px){.set{grid-template-columns:repeat(4,1fr)}}
-@media (max-width:700px){.set{grid-template-columns:repeat(2,1fr)}}
+/* record: the works round a turning disc, like a vinyl record or a film reel */
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.deck{display:flex;flex-direction:column;align-items:center;padding:clamp(4px,2vw,24px) 0 64px}
+.record{--S:min(92vw,calc(100svh - 340px),720px);position:relative;width:var(--S);height:var(--S);border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+ background:radial-gradient(circle,#202020 0 17%,transparent 17.4%),repeating-radial-gradient(circle,#141414 0 1.6px,#1c1c1c 1.6px 3.4px),#141414;
+ box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px var(--ring)}
+@media (max-width:700px){.record{--S:min(94vw,560px)}.deck{padding-bottom:40px}}
+.record.drag{cursor:grabbing}
+.sheen{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.sheen::before{content:"";position:absolute;inset:0;transform:rotate(var(--spin,0deg));
+ background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.09) 13%,transparent 19% 58%,rgba(255,255,255,.06) 63%,transparent 69%)}
+.slot{position:absolute;left:50%;top:50%;width:calc(var(--S) * .2);height:calc(var(--S) * .2);margin:calc(var(--S) * -.1) 0 0 calc(var(--S) * -.1);border-radius:50%;
+ transform:rotate(calc(var(--a) + var(--spin,0deg))) translateY(calc(var(--S) * -.355)) rotate(calc(-1 * (var(--a) + var(--spin,0deg))))}
+.slot .disc{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #141414,0 0 0 3px rgba(255,255,255,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.slot .disc img{width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%;pointer-events:none;-webkit-user-drag:none}
+.slot:focus-visible{outline:none}.slot:focus-visible .disc{box-shadow:0 0 0 2px #141414,0 0 0 5px #fff}
+@media (hover:hover){.slot:hover .disc{transform:scale(1.16);box-shadow:0 0 0 2px #141414,0 0 0 4px #fff,0 18px 30px -12px rgba(0,0,0,.6)}}
+.reclabel{position:absolute;left:50%;top:50%;width:32%;height:32%;transform:translate(-50%,-50%);border-radius:50%;background:#f3f3f1;color:#000;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;box-shadow:inset 0 0 0 calc(var(--S) * .012) #e4e4e0}
+.reclabel::after{content:"";position:absolute;width:4%;height:4%;border-radius:50%;background:#141414;bottom:18%}
+.reclabel .ln{font:400 calc(var(--S) * .034)/1 var(--display);letter-spacing:.1em;color:#6e6e6e}
+.reclabel .lw{font:400 calc(var(--S) * .066)/.95 var(--display);letter-spacing:.01em;margin-top:.15em;max-width:86%;overflow:hidden;height:1em}
+.reclabel .lw span{display:block;transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .55s}
+.reclabel .lw span.out{transform:translateY(-100%);opacity:0}.reclabel .lw span.in{transform:translateY(100%);opacity:0}
+.hint{margin:18px 0 0;font-size:13px;color:var(--mute);text-align:center}
+
+/* the work's details, opened from the record or the list */
+.shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
+.shade.on{opacity:1}
+.info{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--bg);color:var(--fg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ padding:calc(20px + env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) 28px;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
+.info.on{transform:none}
+@media (max-width:700px){.info{top:auto;left:0;width:auto;max-height:88svh;border-radius:22px 22px 0 0;transform:translateY(100%);padding:12px 22px calc(36px + env(safe-area-inset-bottom))}
+ .info::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}}
+.info .x{position:sticky;top:0;float:right;height:34px;padding:2px 14px 0;border-radius:17px;background:var(--menu);color:var(--menu-fg);font:400 17px/1 var(--display);letter-spacing:.06em;z-index:1}
+.info-pic{clear:both;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin:14px 0 18px;box-shadow:0 0 0 1px var(--ring)}
+.info-pic img{width:100%;height:100%;object-fit:cover}
+.info h2{font:400 clamp(48px,7vw,72px)/.9 var(--display);margin:0 0 14px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 18px;font-size:14px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.info .desc{font-size:16px;margin:0 0 26px}
+.explore{border-top:1px solid var(--line);padding-top:16px}
+.explore h3{font:400 30px/1 var(--display);letter-spacing:.03em;margin:0 0 10px}
+.explore p{font-size:14px;color:var(--mute);margin:0 0 14px}
+.go3d{display:inline-flex;align-items:center;gap:10px;height:46px;padding:3px 22px 0;border-radius:23px;background:var(--fg);color:var(--bg);text-decoration:none;font:400 21px/1 var(--display);letter-spacing:.05em}
+.go3d::after{content:"\2192";font-family:var(--text);font-size:17px;margin-top:-3px}
+.more{display:block;margin-top:14px;font-size:14px;color:var(--mute);text-underline-offset:3px}
 
 /* list */
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -108,4 +139,4 @@ main{padding:calc(var(--top) + env(safe-area-inset-top)) max(var(--pad),env(safe
 .rows .soon .nm{color:var(--mute)}
 @media (max-width:700px){.rows li{grid-template-columns:1fr auto}.rows .dt{grid-column:1/3;order:-1}.rows p{grid-column:1/3}}
 
-@media (prefers-reduced-motion:reduce){.orb{animation:none}.disc,.cap,.swap span,.list .nm,.nav,.peek{transition:none}}
+@media (prefers-reduced-motion:reduce){.slot .disc,.reclabel .lw span,.swap span,.list .nm,.nav,.peek,.info,.shade{transition:none}}
