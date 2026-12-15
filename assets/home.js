@@ -36,21 +36,38 @@
 
   // ---- the ring: square covers standing round a circle, each facing along its radius, turning slowly
   var N=W.length,cards=[],now=document.getElementById('now'),TILT=17;
-  function build(){
-    var big=wrap.clientWidth>700,copies=1,R=Math.min(wrap.clientWidth*(big?.28:.37),380,(innerHeight-330)*(big?.75:1)),c=Math.round(R*(big?.4:.48));
-    var tot=N*copies;ring.textContent='';cards=[];
-    for(var j=0;j<tot;j++){
-      var i=j%N,w=W[i],b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
+  function build(R){
+    var big=wrap.clientWidth>700,c=Math.round(R*(big?.4:.72));ring.textContent='';cards=[];
+    for(var j=0;j<N;j++){
+      var w=W[j],b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=j;
       b.style.width=b.style.height=c+'px';b.style.setProperty('--px',w.px||'50%');
-      b.style.transform='translate(-50%,-50%) rotateY('+(360*j/tot)+'deg) translateZ('+R.toFixed(1)+'px) rotateY(90deg)';
+      b.style.transform='translate(-50%,-50%) rotateY('+(360*j/N)+'deg) translateZ('+R.toFixed(1)+'px) rotateY(90deg)';
       b.setAttribute('aria-label',w.name+', '+w.kind+'. Open details');
-            b.innerHTML='<span class="cv"><img alt="" decoding="async"></span>';b.querySelector('img').src=pic(w);
+      b.innerHTML='<span class="cv"><img alt="" decoding="async"></span>';b.querySelector('img').src=pic(w);
       ring.appendChild(b);cards.push(b);
     }
-    wrap.style.height=Math.round(c*1.6+2*R*Math.sin(TILT*Math.PI/180)*1.15+40)+'px';
   }
-  build();
-  var rw=wrap.clientWidth;window.addEventListener('resize',function(){if(Math.abs(wrap.clientWidth-rw)>40){rw=wrap.clientWidth;build()}});
+  // how much of the screen the ring covers right now, as drawn (perspective included)
+  function bounds(){
+    var t=1e9,bt=-1e9;cards.forEach(function(b){var r=b.getBoundingClientRect();if(r.height){t=Math.min(t,r.top);bt=Math.max(bt,r.bottom)}});
+    return {t:t,b:bt,h:bt-t};
+  }
+  // size the ring so it, the hint under it and the footer all fit on one screen
+  function fit(){
+    if(g.hidden)return;
+    var big=wrap.clientWidth>700,minR=50,R=Math.min(wrap.clientWidth*(big?.28:.33),380);
+    var corner=document.querySelector('.corner');
+    var foot=corner?window.innerHeight-corner.getBoundingClientRect().top:60,hh=g.getBoundingClientRect().bottom-wrap.getBoundingClientRect().bottom;
+    var top=wrap.getBoundingClientRect().top+window.scrollY,avail=window.innerHeight-top-foot-hh-8;
+    wrap.style.height='2000px';ring.style.top='1000px';set();
+    for(var k=0;k<4;k++){
+      build(R);var m=bounds();if(m.h<=avail||R<=minR)break;
+      R=Math.max(minR,R*avail/m.h*.98);
+    }
+    var m=bounds(),wt=wrap.getBoundingClientRect().top,H=Math.max(m.h+16,avail);
+    // centre what is drawn, not the ring's axis: perspective makes the near side larger
+    var mid=(m.t+m.b)/2-wt;ring.style.top=(1000-(mid-H/2)).toFixed(1)+'px';wrap.style.height=Math.round(H)+'px';
+  }
   var ang=0,vel=0,BASE=7,hover=false,drag=null,t0=0,moved=false;   // BASE: degrees a second
   function set(){ring.style.transform='rotateX('+(-TILT)+'deg) rotateY('+ang.toFixed(3)+'deg)'}
   function step(t){
@@ -62,7 +79,8 @@
     }
     requestAnimationFrame(step);
   }
-  set();requestAnimationFrame(step);
+  set();fit();requestAnimationFrame(step);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,150)});
   function name(i){if(i<0){now.textContent='';return}var w=W[i];now.textContent=w.name;var sm=document.createElement('small');sm.textContent=w.kind;now.appendChild(sm)}
   wrap.addEventListener('mouseover',function(e){if(touch)return;var b=e.target.closest('.card');hover=!!b;name(b?+b.dataset.i:-1)});
   wrap.addEventListener('mouseleave',function(){hover=false;name(-1)});
@@ -101,7 +119,7 @@
 
   // ---- Gallery | List switch, remembered
   var KEY='parrochoView',bs=document.querySelectorAll('.views button');
-  function view(v){g.hidden=v!=='gallery';l.hidden=v!=='list';bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});if(peek)peek.classList.remove('on')}
+  function view(v){g.hidden=v!=='gallery';l.hidden=v!=='list';document.documentElement.classList.toggle('one',v==='gallery');if(v==='gallery'){window.scrollTo(0,0);fit()}bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===v))});if(peek)peek.classList.remove('on')}
   var v='gallery';try{v=localStorage.getItem(KEY)||'gallery'}catch(e){}
   view(v);
   bs.forEach(function(b){b.addEventListener('click',function(){view(b.dataset.view);try{localStorage.setItem(KEY,b.dataset.view)}catch(e){}})});
