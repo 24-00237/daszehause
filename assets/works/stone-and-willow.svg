@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Illustrated study of Stone &amp; Willow: a lit ivory gallery beside a willow in a walled courtyard">
+<rect width="400" height="250" fill="#dcd8cb"/>
+<path d="M0 188H400V250H0Z" fill="#b9ad97"/>
+<path d="M0 139 102 92H334L400 117V196H0Z" fill="#c9bfaa" stroke="#302820"/>
+<path d="M0 140 102 88H315V103H102L0 155Z" fill="#61564a" stroke="#302820"/>
+<path d="M17 152 105 106H308V190H17Z" fill="#e7dcc6" stroke="#302820"/>
+<path d="M45 139 105 110V187H45Z" fill="#a99f8e" stroke="#302820"/>
+<g fill="#f2d99d" stroke="#45382b" stroke-width="1.2"><path d="M119 125Q130 111 141 125V188H119Z"/><path d="M151 125Q163 111 175 125V188H151Z"/><path d="M186 125Q197 111 208 125V188H186Z"/><path d="M219 125Q230 111 241 125V188H219Z"/><path d="M252 125Q264 111 276 125V188H252Z"/></g>
+<path d="M192 250 225 190H277L316 250Z" fill="#d9cbb3" stroke="#8f816b"/>
+<path d="M275 208Q299 183 361 188L400 208V250H315Z" fill="#666f56" stroke="#3d4636"/>
+<path d="M318 207Q329 177 323 148Q332 171 331 188Q340 165 354 150Q341 178 330 208Z" fill="#554032"/>
+<path d="M294 149Q282 124 307 109Q317 92 337 104Q353 99 365 123Q384 134 374 166L369 187L365 163L359 179L356 150L347 178L344 149L336 168L333 146L325 170L321 147L311 177L307 150L299 169Z" fill="#455b45" stroke="#364534"/>
+<path d="M298 148Q306 115 334 112M317 146Q332 114 357 123M343 148Q357 130 369 143" fill="none" stroke="#849069" stroke-width="1.5"/>
+<path d="M0 196H193M291 196H318" stroke="#756752"/>
+</svg>

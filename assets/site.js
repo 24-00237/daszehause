@@ -10,7 +10,7 @@
   if(tb)tb.addEventListener('click',function(){var t=root.dataset.theme==='dark'?'light':'dark';apply(t);try{localStorage.setItem(KEY,t)}catch(e){}});
   // follow the Mac or iPhone setting until a choice is made with the switch
   var follow=function(e){var s=null;try{s=localStorage.getItem(KEY)}catch(x){}if(!s)apply(e.matches?'dark':'light')};
-  if(dark.addEventListener)dark.addEventListener('change',follow);else if(dark.addListener)dark.addListener(follow);
+  if(tb){if(dark.addEventListener)dark.addEventListener('change',follow);else if(dark.addListener)dark.addListener(follow)}
 
   // Menu
   var btn=document.querySelector('.menubtn'),nav=document.getElementById('nav');
@@ -18,7 +18,10 @@
   if(btn&&nav){
     btn.addEventListener('click',function(e){e.stopPropagation();var o=!nav.classList.contains('open');nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o))});
     document.addEventListener('click',function(e){if(!nav.contains(e.target))close()});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();btn.focus()}});
+    document.addEventListener('focusin',function(e){
+      if(nav.classList.contains('open')&&e.target!==btn&&!nav.contains(e.target))close();
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){close();btn.focus()}});
   }
 
   // Clock: always Philippine time, wherever the visitor is

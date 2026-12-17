@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="one">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,9 +12,9 @@
 <script>try{var t=localStorage.getItem('parrochoTheme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=06e7a687">
-<script src="assets/site.js?v=b722784c" defer></script>
-<script src="assets/works.js?v=38ff2241" defer></script><script src="assets/home.js?v=8df28f4f" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=228cbacf">
+<script src="assets/site.js?v=774d001b" defer></script>
+<script src="assets/works.js?v=e5f0bdbd" defer></script><script src="assets/home.js?v=8fc3900e" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,16 +31,11 @@
 <nav class="nav" id="nav" aria-label="Main"><a href="./" aria-current="page">Index</a><a href="about/">About</a><a href="archives/">Archives</a><a href="playground/">Playground</a><a href="contact/">Contact</a></nav>
 <main id="main">
 <h1 class="vh">Andre Parrocho</h1>
-<div class="worktop">
-  <div class="views" role="group" aria-label="Show work as"><button type="button" data-view="gallery" aria-pressed="true">Gallery</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
-</div>
 <div class="deck" id="gallery">
   <div class="ring-wrap" id="ring-wrap" role="group" aria-label="Work, as album covers on a turning ring"><div class="ring" id="ring"></div></div>
   <p class="now" id="now" aria-hidden="true"></p>
   <p class="hint">Click a cover to open it. Drag to turn the ring.</p>
 </div>
-<ul class="list" id="list" hidden aria-label="Work, as a list"></ul>
-<div class="peek" aria-hidden="true"><img alt=""></div>
 <div class="shade" id="shade" hidden></div>
 <aside class="info" id="info" role="dialog" aria-modal="true" aria-labelledby="info-name" hidden>
   <button type="button" class="x" id="info-x">Close</button>
@@ -51,11 +46,10 @@
   <section class="explore" aria-labelledby="explore-h">
     <h3 id="explore-h">Explore</h3>
     <p>Step inside the 3D study and look around.</p>
-    <a class="go3d" id="info-go" href="studies/"></a>
-    <a class="more" href="studies/">All Design Studies</a>
+    <a class="go3d" id="info-go"></a>
   </section>
 </aside>
-<noscript><ul class="list"><li><a href="studies/"><span class="nm">Design Studies</span></a></li><li><a href="playground/"><span class="nm">Playground</span></a></li></ul></noscript>
+<noscript><a href="archives/">Browse the project archives</a></noscript>
 </main>
 <footer class="corner">
   <p class="clock" style="margin:0" aria-label="Time in Manila"><b>Manila</b><span>&nbsp;</span></p>

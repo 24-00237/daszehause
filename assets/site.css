@@ -1,6 +1,6 @@
 /* parrocho.org: the personal portfolio frame (home page and the menu pages).
    Black type on white, Bebas Neue for display, Inter for text, one dark mode.
-   The studies under studies/ keep their own look and do not load this file. */
+   Individual project pages under studies/ keep their own look. */
 :root{color-scheme:light;--bg:#fff;--fg:#000;--mute:#6e6e6e;--line:#e6e6e6;--menu:#efefef;--menu-fg:#555;--ring:rgba(0,0,0,.08);
  --display:"Bebas Neue","Arial Narrow",Impact,sans-serif;--text:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
  --pad:max(20px,4vw);--bt:clamp(18px,2.2vw,32px);--top:calc(58px + var(--bt))}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .menubtn{padding:0 16px;font:400 18px/1 var(--display);letter-spacing:.06em;gap:8px;padding-top:2px}
 .menubtn i{display:block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
 .menubtn[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
-.nav{position:fixed;z-index:29;top:calc(var(--bt) + 48px + env(safe-area-inset-top));right:max(var(--pad),env(safe-area-inset-right));min-width:230px;
+.nav{max-height:calc(100dvh - var(--bt) - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;position:fixed;z-index:29;top:calc(var(--bt) + 48px + env(safe-area-inset-top));right:max(var(--pad),env(safe-area-inset-right));min-width:230px;
  background:var(--menu);border-radius:18px;padding:10px 8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);
  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
@@ -61,31 +61,25 @@ main{padding:calc(var(--top) + env(safe-area-inset-top)) max(var(--pad),env(safe
 .prose a{text-underline-offset:3px}
 .label{font:400 18px/1 var(--display);letter-spacing:.08em;color:var(--mute);margin:0}
 
-/* work toolbar */
-.worktop{display:flex;justify-content:flex-end;align-items:center;margin:clamp(10px,1.6vw,22px) 0 18px;border-top:1px solid var(--line);padding-top:14px}
-.views{display:inline-flex;background:var(--menu);border-radius:18px;padding:3px}
-.views button{height:30px;padding:2px 14px 0;border-radius:15px;font:400 17px/1 var(--display);letter-spacing:.06em;color:var(--menu-fg)}
-.views button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-
 /* ring: the works as square album covers standing round a slowly turning ring, as on sebneil.com */
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .deck{display:flex;flex-direction:column;align-items:center;padding:0 0 64px}
 @media (max-width:700px){.deck{padding-bottom:40px}}
-.ring-wrap{position:relative;width:100%;perspective:2600px;perspective-origin:50% 40%;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.ring-wrap{position:relative;width:100%;perspective:2600px;perspective-origin:50% 40%;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
 .ring-wrap.drag{cursor:grabbing}
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .card{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
 .card .cv{display:block;width:100%;height:100%;border-radius:2px;overflow:hidden;background:#ddd;box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
 .card .cv img{width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%;pointer-events:none;-webkit-user-drag:none;display:block}
 [data-theme=dark] .card .cv{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-@media (hover:hover){.card:hover .cv{transform:translateY(-14%);filter:brightness(1.06)}}
+@media (hover:hover){.ring-wrap:not(.drag):not(:has(:focus-visible)) .card:hover .cv{transform:translateY(-14%);filter:brightness(1.06)}}
 .card:focus-visible{outline:none}.card:focus-visible .cv{outline:2px solid var(--fg);outline-offset:3px}
 .now{margin:6px 0 0;height:1em;font:400 30px/1 var(--display);letter-spacing:.03em;text-align:center}
 .now small{font:400 14px/1 var(--text);color:var(--mute);margin-left:.6em;letter-spacing:0}
 .hint{margin:12px 0 0;font-size:13px;color:var(--mute);text-align:center}
 
-/* the work's details, opened from the ring or the list */
+/* the work's details, opened from the ring */
 .shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
 .shade.on{opacity:1}
 .info{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--bg);color:var(--fg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
@@ -104,24 +98,6 @@ main{padding:calc(var(--top) + env(safe-area-inset-top)) max(var(--pad),env(safe
 .explore h3{font:400 30px/1 var(--display);letter-spacing:.03em;margin:0 0 10px}
 .explore p{font-size:14px;color:var(--mute);margin:0 0 14px}
 .go3d{display:inline-flex;align-items:center;gap:10px;height:46px;padding:3px 22px 0;border-radius:23px;background:var(--fg);color:var(--bg);text-decoration:none;font:400 21px/1 var(--display);letter-spacing:.05em}
-.go3d::after{content:"\2192";font-family:var(--text);font-size:17px;margin-top:-3px}
-.more{display:block;margin-top:14px;font-size:14px;color:var(--mute);text-underline-offset:3px}
-
-/* list */
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list a{display:grid;grid-template-columns:1fr 12em 14em 4em;gap:16px;align-items:baseline;text-decoration:none;padding:14px 0 12px;border-bottom:1px solid var(--line)}
-.list .nm{font:400 clamp(32px,4vw,56px)/.95 var(--display);letter-spacing:.01em;transition:transform .3s}
-.list .k,.list .pl,.list .yr{font-size:14px;color:var(--mute)}.list .yr{text-align:right;font-variant-numeric:tabular-nums}
-.list .th{display:none}
-@media (hover:hover){.list a:hover .nm{transform:translateX(12px)}}
-.peek{position:fixed;z-index:25;left:0;top:0;width:220px;height:220px;border-radius:3px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;box-shadow:0 0 0 1px var(--ring)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek img{width:100%;height:100%;object-fit:cover}
-@media (hover:none),(max-width:700px){.peek{display:none}
- .list a{grid-template-columns:1fr auto;grid-template-areas:"nm yr" "k k";row-gap:2px;align-items:center}
- .list .th{display:none;grid-area:th;width:64px;height:64px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--ring)}
- .list .th img{width:100%;height:100%;object-fit:cover}
- .list .nm{grid-area:nm}.list .yr{grid-area:yr}.list .k{grid-area:k}.list .pl{display:none}}
 
 /* rows on Archives and Playground */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -134,7 +110,12 @@ main{padding:calc(var(--top) + env(safe-area-inset-top)) max(var(--pad),env(safe
 .rows .soon .nm{color:var(--mute)}
 @media (max-width:700px){.rows li{grid-template-columns:1fr auto}.rows .dt{grid-column:1/3;order:-1}.rows p{grid-column:1/3}}
 
-@media (prefers-reduced-motion:reduce){.card .cv,.swap span,.list .nm,.nav,.peek,.info,.shade{transition:none}}
+@media (prefers-reduced-motion:reduce){body,.card .cv,.swap span,.nav,.info,.shade,.menubtn i{transition:none}}
+@media (max-width:440px){
+  .now{font-size:24px;height:2.1em;line-height:1.15}
+  .now small{display:block;margin:4px 0 0;font-size:13px}
+  .hint{margin-top:6px;max-width:32ch}
+}
 
 /* the home page's Gallery is one screen: no scrolling, the ring sizes itself to fit (home.js fit()) */
 html.one,html.one body{height:100%;overflow:hidden;overscroll-behavior:none}

@@ -1,14 +1,14 @@
 {
-  "name": "Design Studies — Andre Parrocho",
-  "short_name": "Design Studies",
-  "description": "Interactive 3D design studies: das Zuhause, Fernweh, Bergruhe, Denkraum, Geborgenheit, Sternweh, Durchfahrt and Endlich, and the Models that travel between them.",
+  "name": "Andre Parrocho — Portfolio",
+  "short_name": "Portfolio",
+  "description": "Interactive places, journeys and models by Andre Parrocho.",
   "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#d2cbbe",
-  "theme_color": "#24211c",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
